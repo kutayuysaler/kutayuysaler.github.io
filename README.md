@@ -1,14 +1,14 @@
-# Kutay Uysaler, selected work
+# Kutay Uysaler, interactive portfolio
 
-A two-minute tour: you order a bed, and every step on the way is something I built.
+A two-minute interactive tour of my work. It follows one example bed, and every stop is something I built and you can try.
 
 **See it: https://kutayuysaler.github.io**
 
-1. **Look it up.** The Midsummer Milano website in 2024 and today, one buyer's question at a time.
-2. **Ask the price.** A quoting tool, with pictures, options and discounts, and the price list behind it.
-3. **Get it made.** A stock and production tool.
-4. **Get a call.** A contacts tool.
-5. **Check the results.** What changed.
+1. **Website.** The Midsummer Milano website in 2024 and today, one buyer's question at a time.
+2. **Quotes and prices.** A quoting tool, with pictures, options and discounts, and the price list behind it.
+3. **Stock.** A stock and production tool.
+4. **Contacts.** A contacts tool, with a simulated HubSpot sync.
+5. **Analysis.** What changed.
 
 The spreadsheets these tools replaced are on the page too, redrawn with other names and numbers.
 
