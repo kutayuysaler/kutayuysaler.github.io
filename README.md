@@ -8,7 +8,7 @@ A two-minute tour: you order a bed, and every step on the way is something I bui
 2. **Ask the price.** A quoting tool, with pictures, options and discounts, and the price list behind it.
 3. **Get it made.** A stock and production tool.
 4. **Get a call.** A contacts tool.
-5. **Check the results.** What changed, in numbers.
+5. **Check the results.** What changed.
 
 The spreadsheets these tools replaced are on the page too, redrawn with other names and numbers.
 
