@@ -1,0 +1,3902 @@
+<!DOCTYPE html>
+<!-- (c) 2026 Kutay Uysaler. All rights reserved. This is a demo to look at and try. It is not licensed for use, copying or redistribution. Real versions: https://kutayuysaler.github.io -->
+<html lang="it"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lumina Atelier · Preventivi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Figtree:wght@300;400;500;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Figtree:wght@300;400;500;600;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0a0a0a;--white:#fff;--cream:#f3f4f4;--accent:#3b6e5c;--grey:#888;--border:#d7d9d8;--lgrey:#e3e5e4}
+body{font-family:'Figtree',sans-serif;background:var(--cream);color:var(--black);font-size:14.5px}
+header{background:var(--white);border-bottom:1px solid var(--border);padding:20px 36px;display:flex;align-items:center;justify-content:space-between}
+.htitle{font-size:13px;font-weight:500;color:var(--grey)}
+.tabs{background:var(--white);border-bottom:1px solid var(--border);padding:0 36px;display:flex}
+.tab{font-size:13px;font-weight:500;padding:14px 0;margin-right:36px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--grey);transition:all .2s}
+.tab.active{color:var(--black);border-bottom-color:var(--accent)}
+.main{display:grid;grid-template-columns:1fr 360px;gap:28px;max-width:1400px;margin:0 auto;padding:28px 36px}
+.panel{background:var(--white);border:1px solid var(--border);padding:24px;margin-bottom:18px}
+.ptitle{font-size:13px;font-weight:600;color:var(--grey);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+label{display:block;font-size:13px;font-weight:500;color:var(--grey);margin-bottom:5px;margin-top:14px}
+label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--border);background:var(--cream);font-family:'Figtree',sans-serif;font-size:14px;color:var(--black);outline:none;transition:border-color .2s;appearance:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);background:var(--white)}
+input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:18px;height:18px;padding:0;margin:0;border:1.5px solid var(--border);background:var(--white);cursor:pointer;position:relative;transition:all .15s;flex-shrink:0;border-radius:2px}
+input[type="checkbox"]:hover{border-color:var(--accent)}
+input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
+input[type="checkbox"]:checked::after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(45deg)}
+input[type="checkbox"]:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,110,92,.18)}
+textarea{resize:vertical;min-height:70px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.toggle{display:flex;border:1px solid var(--border);overflow:hidden;width:fit-content}
+.tbtn{padding:7px 18px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;background:var(--cream);color:var(--grey);transition:all .2s}
+.tbtn.active{background:var(--black);color:var(--white)}
+.tbtn.accent.active{background:var(--accent);color:var(--white)}
+.prow{border:1px solid var(--border);padding:14px;margin-bottom:10px;background:var(--cream)}
+.prow-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pnum{font-size:13px;font-weight:600;color:var(--grey);}
+.btn-x{background:none;border:none;cursor:pointer;color:var(--grey);font-size:18px;line-height:1;transition:color .2s}
+.btn-x:hover{color:#c0392b}
+.price-disp{margin-top:8px;padding:7px 10px;background:var(--white);border:1px solid var(--border);font-family:'Newsreader',serif;font-size:17px;text-align:right}
+.price-disp small{font-family:'Figtree',sans-serif;font-size:12.5px;color:var(--grey);display:block;text-align:right}
+.btn{font-family:'Figtree',sans-serif;font-weight:600;font-size:13px;padding:11px 20px;cursor:pointer;border:none;transition:all .2s;display:block;width:100%}
+.btn-add{background:none;border:1px dashed var(--border);color:var(--grey);padding:13px;text-align:center}
+.btn-add:hover{border-color:var(--accent);color:var(--accent)}
+.btn-dark{background:var(--black);color:var(--white)}
+.btn-dark:hover{background:#333}
+.btn-accent{background:var(--accent);color:var(--white)}
+.btn-accent:hover{background:#2f5748}
+.btn-out{background:var(--white);color:var(--black);border:1px solid var(--border);margin-top:7px}
+.btn-out:hover{border-color:var(--accent);color:var(--accent)}
+.sticky{position:sticky;top:28px}
+.sline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.slabel{color:var(--grey);font-size:13px}
+.sval{font-family:'Newsreader',serif;font-size:15px}
+.stotal{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px;border-top:2px solid var(--black);margin-top:6px}
+.stlabel{font-weight:600;font-size:13px;}
+.stval{font-family:'Newsreader',serif;font-size:26px}
+.empty{text-align:center;padding:36px;color:var(--grey);font-size:14px;font-style:italic}
+.page{display:none}.page.active{display:block}
+.full{max-width:1400px;margin:0 auto;padding:28px 36px}
+.atable{width:100%;border-collapse:collapse}
+.atable th{font-size:13px;font-weight:600;color:var(--grey);padding:7px 10px;border-bottom:2px solid var(--border);text-align:left}
+.atable td{padding:10px;border-bottom:1px solid var(--border);font-size:14px}
+.atable tr:hover td{background:var(--cream)}
+.amt{font-family:'Newsreader',serif;font-size:16px;text-align:right}
+.badge{font-size:12.5px;font-weight:600;padding:2px 7px;border:1px solid var(--border);color:var(--grey)}
+.badge.casa{border-color:var(--accent);color:var(--accent)}
+.badge.pro{border-color:#5a7ab8;color:#5a7ab8}
+.ccard{border:1px solid var(--border);padding:14px;margin-bottom:10px;background:var(--white);display:flex;justify-content:space-between;align-items:flex-start}
+.cname{font-weight:600;font-size:14.5px;margin-bottom:3px}
+.cmeta{font-size:13px;color:var(--grey)}
+.cdisc{font-family:'Newsreader',serif;font-size:22px;color:var(--accent)}
+.bsm{font-family:'Figtree',sans-serif;font-size:12.5px;font-weight:600;padding:4px 10px;cursor:pointer;border:1px solid var(--border);background:var(--cream);color:var(--grey);margin-top:6px;margin-right:5px}
+.bsm:hover{border-color:var(--accent);color:var(--accent)}
+.bsm.del:hover{border-color:#c0392b;color:#c0392b}
+.fuori-note{font-size:13px;color:var(--accent);margin-top:3px;font-style:italic;display:none}
+.sdot{width:8px;height:8px;border-radius:50%;background:#ccc;display:inline-block;margin-right:6px;transition:background .3s;}
+.sdot.saved{background:#4a9;}
+.sdot.unsaved{background:#c55;animation:sdpulse .9s infinite;}
+.sdot.saving{background:#c90;}
+.sdot.linked{background:#4a9;}
+@keyframes sdpulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.notif{position:fixed;bottom:28px;right:28px;background:var(--black);color:var(--white);padding:12px 22px;font-size:13px;display:none;z-index:999}
+.notif.show{display:block;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.nav-bar{background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 36px;gap:0}
+.nav-btn{font-family:'Figtree',sans-serif;font-size:13px;font-weight:600;padding:18px 0;margin-right:36px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--grey);transition:all .2s;white-space:nowrap}
+.nav-btn.active{color:var(--black);border-bottom-color:var(--accent)}
+.nav-btn:hover{color:var(--black)}
+.page{display:none}.page.active{display:block}
+.arch-hero{background:var(--black);color:#fff;padding:40px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.arch-hero-stat .lbl{font-size:12.5px;color:rgba(255,255,255,.5);margin-bottom:6px}
+.arch-hero-stat .val{font-family:'Newsreader',serif;font-size:38px;font-weight:300;line-height:1}
+.arch-hero-stat .sub{font-size:13px;color:rgba(255,255,255,.4);margin-top:4px}
+.arch-controls{padding:20px 48px;background:var(--cream);border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.arch-main{max-width:none;padding:0}
+.year-section{border-bottom:2px solid var(--border)}
+.year-header{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;cursor:pointer;background:var(--white);transition:background .15s}
+.year-header:hover{background:var(--cream)}
+.year-label{font-family:'Newsreader',serif;font-size:28px;font-weight:300}
+.year-stats{display:flex;gap:24px;align-items:center}
+.year-stat{font-size:13px;color:var(--grey);}
+.year-stat strong{color:var(--black);font-family:'Newsreader',serif;font-size:16px;font-weight:400}
+.year-arrow{font-size:14px;color:var(--grey);transition:transform .2s}
+.year-arrow.open{transform:rotate(90deg)}
+.year-body{display:none}
+.year-body.open{display:block}
+.client-group{border-top:1px solid var(--border)}
+.client-group-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 48px 12px 64px;cursor:pointer;transition:background .15s}
+.client-group-hdr:hover{background:#f8f9f9}
+.client-name-btn{font-size:14.5px;font-weight:600;border:none;background:none;cursor:pointer;color:var(--black);padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:transparent;transition:text-decoration-color .2s}
+.client-name-btn:hover{text-decoration-color:var(--accent)}
+.client-group-meta{display:flex;gap:16px;align-items:center}
+.client-group-vol{font-family:'Newsreader',serif;font-size:16px;color:var(--accent)}
+.client-docs-count{font-size:13px;color:var(--grey)}
+.client-rows{display:none;padding:0 48px 12px 80px}
+.client-rows.open{display:block}
+.doc-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #ebedec;gap:0}
+.doc-row:last-child{border:none}
+.doc-num{font-family:'Newsreader',serif;font-size:15px;width:140px;flex-shrink:0}
+.doc-date{font-size:13px;color:var(--grey);width:90px;flex-shrink:0}
+.doc-tipo{font-size:12.5px;font-weight:600;width:80px;flex-shrink:0}
+.doc-listino{width:50px;flex-shrink:0}
+.doc-amount{font-family:'Newsreader',serif;font-size:16px;margin-left:auto;color:var(--black)}
+.doc-del{margin-left:4px;background:none;border:none;color:var(--grey);cursor:pointer;font-size:14px;opacity:.4;transition:opacity .2s}
+.doc-del:hover{opacity:1;color:#c0392b}
+.doc-pdf{margin-left:auto;background:none;border:none;cursor:pointer;font-size:15px;color:#bbb;padding:2px 6px;opacity:.5;transition:opacity .15s}
+.doc-pdf:hover{opacity:1;color:var(--accent)}
+.doc-edit{background:none;border:none;cursor:pointer;font-size:14px;color:#bbb;padding:2px 6px;opacity:.5;transition:opacity .15s}
+.doc-edit:hover{opacity:1;color:var(--accent)}
+.cli-profile{max-width:900px;margin:0 auto;padding:48px}
+.cli-profile-back{font-size:13px;color:var(--grey);cursor:pointer;border:none;background:none;display:flex;align-items:center;gap:6px;margin-bottom:32px;padding:0}
+.cli-profile-back:hover{color:var(--black)}
+.cli-profile-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.cli-profile-name{font-family:'Newsreader',serif;font-size:42px;font-weight:300;line-height:1.1;margin-bottom:8px}
+.cli-profile-meta{font-size:13px;color:var(--grey);line-height:1.8}
+.cli-profile-stats{display:flex;gap:32px}
+.cli-profile-stat .lbl{font-size:12.5px;color:var(--grey);margin-bottom:4px}
+.cli-profile-stat .val{font-family:'Newsreader',serif;font-size:28px;font-weight:300}
+.cli-timeline{margin-top:24px}
+.cli-timeline-item{display:flex;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--border);gap:16px}
+.cli-timeline-item:last-child{border:none}
+.cli-timeline-year{font-size:13px;color:var(--grey);width:40px;flex-shrink:0}
+.cli-timeline-date{font-size:13px;color:var(--grey);width:80px;flex-shrink:0}
+.cli-timeline-num{font-family:'Newsreader',serif;font-size:15px;width:120px;flex-shrink:0}
+.cli-timeline-tipo{font-size:12.5px;color:var(--grey);width:80px;flex-shrink:0}
+.cli-timeline-amount{font-family:'Newsreader',serif;font-size:18px;margin-left:auto}
+.cli-timeline-del{background:none;border:none;color:var(--grey);cursor:pointer;opacity:.3;font-size:14px;transition:opacity .2s}
+.cli-timeline-del:hover{opacity:1;color:#c0392b}
+.cli-list{max-width:1200px;margin:0 auto;padding:32px 48px}
+.cli-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.cli-card{background:var(--white);border:1px solid var(--border);padding:20px;cursor:pointer;transition:all .2s;position:relative}
+.cli-card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.cli-card-name{font-weight:600;font-size:14.5px;margin-bottom:4px;padding-right:42px}
+.cli-card-addr{font-size:13px;color:var(--grey);margin-bottom:12px;min-height:16px}
+.cli-card-stats{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.cli-card-stat .lbl{font-size:12.5px;color:var(--grey)}
+.cli-card-stat .val{font-family:'Newsreader',serif;font-size:18px;margin-top:2px}
+.cli-new-btn{position:absolute;top:16px;right:16px;font-family:'Figtree',sans-serif;font-size:12px;font-weight:600;padding:4px 10px;border:1px solid var(--border);background:none;cursor:pointer;color:var(--grey);transition:all .2s}
+.cli-new-btn:hover{border-color:var(--accent);color:var(--accent)}
+.prod-search-wrap{position:relative;margin-bottom:12px}
+.prod-catalog-tabs{display:flex;gap:0;border:1px solid var(--border);margin-bottom:14px;overflow:hidden}
+.prod-catalog-tab{flex:1;padding:8px;font-family:'Figtree',sans-serif;font-size:12.5px;font-weight:600;border:none;background:var(--cream);color:var(--grey);cursor:pointer;transition:all .2s;border-right:1px solid var(--border)}
+.prod-catalog-tab:last-child{border-right:none}
+.prod-catalog-tab.active{background:var(--black);color:#fff}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:220px;overflow-y:auto;margin-bottom:12px}
+.prod-pill{padding:8px 10px;border:1px solid var(--border);font-size:13px;cursor:pointer;background:var(--cream);transition:all .15s;text-align:left;font-family:'Figtree',sans-serif}
+.prod-pill:hover{border-color:var(--accent);background:var(--white);color:var(--black)}
+.prod-pill .cat{font-size:12px;color:var(--grey);display:block;margin-bottom:2px}
+.mag-stock{font-size:12.5px;color:#4a9;margin-left:4px}
+@media(max-width:900px){
+.arch-hero{grid-template-columns:1fr 1fr;padding:28px 24px}
+.arch-controls{padding:16px 24px}
+.year-header,.client-group-hdr,.client-rows{padding-left:24px;padding-right:24px}
+.cli-profile{padding:28px 24px}
+.cli-list{padding:28px 24px}
+.cli-grid{grid-template-columns:1fr}
+}
+.year-body{display:none;overflow:hidden}
+.year-body.open{display:block;animation:slideDown .25s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.client-rows{display:none}
+.client-rows.open{display:block;animation:slideDown .2s ease}
+#docModal{transition:opacity .2s ease}
+#docModal .modal-panel{transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+#docModal{opacity:0;pointer-events:none}
+#docModal.open{opacity:1;pointer-events:all}
+#docModal.open .modal-panel{transform:translateX(0)!important}
+#docModal .modal-panel{transform:translateX(40px)}
+.prow{border:1px solid var(--border);padding:20px;margin-bottom:12px;background:#fff;
+border-radius:2px;transition:box-shadow .2s,border-color .2s}
+.prow:hover{box-shadow:0 2px 12px rgba(0,0,0,.06);border-color:#b5c3be}
+.prod-pill{padding:10px 12px;border:1px solid var(--border);font-size:13px;cursor:pointer;
+background:var(--cream);transition:all .15s;text-align:left;font-family:'Figtree',sans-serif;
+border-radius:2px}
+.prod-pill:hover{border-color:var(--accent);background:var(--white);color:var(--black);
+box-shadow:0 2px 8px rgba(0,0,0,.07);transform:translateY(-1px)}
+.prod-pill:active{transform:translateY(0)}
+.prod-pill.just-added{animation:pillPop .3s ease;border-color:var(--accent)}
+@keyframes pillPop{0%{transform:scale(1)}50%{transform:scale(.96)}100%{transform:scale(1)}}
+.prod-catalog-tab{transition:all .18s;position:relative}
+.prod-catalog-tab:hover:not(.active){background:var(--white)}
+.prod-catalog-tab.active{background:var(--black);color:#fff}
+.cli-card{background:var(--white);border:1px solid var(--border);padding:20px;cursor:pointer;
+transition:box-shadow .2s,border-color .2s,transform .15s;border-radius:2px}
+.cli-card:hover{border-color:var(--accent);box-shadow:0 4px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.cli-card:active{transform:translateY(0)}
+.doc-row{transition:background .12s}
+.doc-row:hover{background:#f3f5f4!important}
+.year-header{transition:background .15s}
+.client-group-hdr{transition:background .15s}
+.nav-btn{transition:color .15s,border-color .15s}
+input:focus,select:focus,textarea:focus{
+outline:none;border-color:var(--accent);
+box-shadow:0 0 0 3px rgba(61,113,94,.12);
+transition:box-shadow .15s,border-color .15s}
+.btn{transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.bsm{transition:all .15s}
+.bsm:hover{border-color:var(--accent);color:var(--accent)}
+.arch-hero-stat .val,.cli-stat-val{
+animation:countUp .4s ease both}
+@keyframes countUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.notif{transition:opacity .3s,transform .3s}
+.notif.show{animation:toastIn .3s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px) translateX(-50%)}
+to{opacity:1;transform:translateY(0) translateX(-50%)}}
+.doc-modal-inner{
+position:absolute;right:0;top:0;bottom:0;width:min(540px,100vw);
+background:#fff;overflow-y:auto;padding:40px 32px;
+box-shadow:-4px 0 40px rgba(0,0,0,.18);
+transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+</style>
+<style>.pic{display:inline-block;flex:none;width:78px;aspect-ratio:3/2;border-radius:4px;background:#efeee9 url(../img/items.webp) 0 0/400% 400%}.pic.none{background:#efeee9}
+.prow-head{gap:14px;align-items:center}.prow-head .pnum{margin-right:auto}
+#qp{position:fixed;inset:0;z-index:4000;background:#1a1c18b8;overflow:auto;padding:36px 16px;display:none}#qp.on{display:block}
+.qw{position:relative;max-width:720px;margin:0 auto;background:#fff;color:#22241f;padding:44px 48px;font:400 15px/1.5 Figtree,sans-serif;overflow:hidden;border-radius:4px;user-select:none;-webkit-user-select:none}
+.qw header{display:flex;justify-content:space-between;border-bottom:1.5px solid #22241f;padding:0 90px 18px 0;margin-bottom:18px}.qw header strong{font:400 32px/1.1 Newsreader,serif}
+.qw h4{font-size:15px;font-weight:600;color:#a5472a;margin:26px 0 8px;letter-spacing:0;text-transform:none}.qw table{width:100%;border-collapse:collapse}.qw td{padding:8px 0;border-top:1px solid #e2e0d9;vertical-align:middle}.qw td:first-child{width:96px}.qw td:nth-child(3){width:40px;text-align:center}.qw td:last-child{text-align:right;white-space:nowrap}.qw s,.qw small{color:#5c5f57}
+.qs{margin:8px 0 0 auto;max-width:300px}.qs div{display:flex;justify-content:space-between;padding:2px 0}.qs .tot{font:400 24px/1.4 Newsreader,serif}
+.qw footer{margin-top:30px;border-top:1px solid #e2e0d9;padding-top:14px;color:#5c5f57;font-size:14px}.qx{position:absolute;right:20px;top:20px;z-index:2;border:1px solid #c9c7be;background:#fff;border-radius:6px;padding:8px 14px;font:500 14px Figtree,sans-serif;cursor:pointer;color:#22241f}
+.qd{position:absolute;inset:0;display:grid;place-items:center;font:600 170px Figtree,sans-serif;color:#22241f0b;transform:rotate(-28deg);pointer-events:none;z-index:1}
+@media(max-width:640px){.qw{padding:60px 18px 28px}.qw header{padding-right:0}.pic{width:60px}.qw td:first-child{width:72px}}
+</style><style>#save-label,#save-dot,#saveDot,#saveLabel,.save-status{display:none!important}button,.btn,.tbtn,.bsm{letter-spacing:0!important}
+.toast{color:#fff!important;font-size:15px!important;padding:14px 20px!important;border-radius:6px}body{padding-bottom:70px}
+@media(max-width:720px){.header{padding:12px 16px}.header .htag,.header>div:nth-child(2){white-space:nowrap}.tabs{overflow-x:auto;scrollbar-width:none}.tabs>*{flex:none;white-space:nowrap}
+.dash-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-tile{padding:14px;min-width:0}.hero-val{font-size:21px!important;white-space:nowrap}.dash-2col,.dash-grid{grid-template-columns:minmax(0,1fr)}.dash-card{min-width:0}
+.prod-card-head{grid-template-columns:minmax(0,1fr) auto!important;row-gap:4px}.fg,.oe-head{grid-template-columns:minmax(0,1fr)}.oe-righe-head,.oe-riga,.oe-pag-head,.oe-pag,.db-row,.inline-db-row,.nuclei-row,.oe-dist-row{min-width:620px}.prod-card-body,.oe-body,.modal{overflow-x:auto}}
+@media(max-width:720px){.stats{flex-wrap:wrap!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.stat{min-width:0!important}}
+</style><meta name="robots" content="noindex"><meta name="author" content="Kutay Uysaler"><style>@media print{body{display:none!important}}</style></head>
+<body>
+<script>if(!/^(kutayuysaler\.github\.io|127\.0\.0\.1|localhost)$/.test(location.hostname)){location.replace('https://kutayuysaler.github.io/');throw 0}var _m={},LS={getItem:function(k){return k in _m?_m[k]:null},setItem:function(k,v){_m[k]=''+v},removeItem:function(k){delete _m[k]}};</script>
+<script id="lasnap">window.__PREV_SNAP__={"arch": [{"id": 20260605000, "num": "2026-014", "date": "2026-06-05", "year": 2026, "client": "Atelier Nord", "addr": "Irisstraße 111, 73657 Berlin, Germany", "listino": "PRO", "lang": "IT", "tipo": "Preventivo", "total": 1239.66, "lines": [{"desc": "Pebble Mattress — Double 160x200 (Removable Cover)", "qty": 1, "price": 1095, "disc": 10, "net": 985.5, "category": ""}, {"desc": "Cotton Topper — Double 160x200 (Warm)", "qty": 1, "price": 325, "disc": 10, "net": 292.5, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 3, "optionsMode": false, "categories": []}, {"id": 20260530001, "num": "2026-013", "date": "2026-05-30", "year": 2026, "client": "Maison Lumière", "addr": "90 Rue Roveri, 12018 Paris, France", "listino": "PRO", "lang": "EN", "tipo": "Preventivo", "total": 3616.8, "lines": [{"desc": "Willow Mattress — King 180x200 (Removable Cover)", "qty": 1, "price": 1925, "disc": 12, "net": 1694.0, "category": ""}, {"desc": "Harbour Bed — King 180x200 (Tall Headboard)", "qty": 1, "price": 2185, "disc": 12, "net": 1922.8, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 0, "optionsMode": false, "categories": []}, {"id": 20260524002, "num": "2026-012", "date": "2026-05-24", "year": 2026, "client": "Hotel Miraluna", "addr": "89 Rue Acacia, 84036 Paris, France", "listino": "CASA", "lang": "IT", "tipo": "Preventivo", "total": 22091.16, "lines": [{"desc": "Pebble Mattress — Double 160x200 (Fixed Cover)", "qty": 24, "price": 1105, "disc": 15, "net": 22542.0, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 2, "optionsMode": false, "categories": []}, {"id": 20260518003, "num": "2026-011", "date": "2026-05-18", "year": 2026, "client": "Northwind Homes", "addr": "Corso Glicine 81, 16052 Firenze, Italy", "listino": "PRO", "lang": "EN", "tipo": "Preventivo", "total": 6881.6, "lines": [{"desc": "Juniper Mattress — Super King 200x200 (Removable Cover)", "qty": 2, "price": 3135, "disc": 8, "net": 5768.4, "category": ""}, {"desc": "Down Topper — Super King 200x200 (Warm)", "qty": 2, "price": 605, "disc": 8, "net": 1113.2, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 0, "optionsMode": false, "categories": []}, {"id": 20260509004, "num": "2026-010", "date": "2026-05-09", "year": 2026, "client": "Studio Aria", "addr": "171 Magnolia Street, 51983 London, United Kingdom", "listino": "PRO", "lang": "IT", "tipo": "Preventivo", "total": 977.65, "lines": [{"desc": "Fern Mattress — Double 160x200 (Removable Cover)", "qty": 1, "price": 1395, "disc": 15, "net": 1185.75, "category": ""}], "notes": "", "iva": false, "discPct": 15, "discExtra": 3, "optionsMode": false, "categories": []}, {"id": 20260428005, "num": "2026-009", "date": "2026-04-28", "year": 2026, "client": "Casa Olmo", "addr": "Fontanalaan 161, 99552 Amsterdam, Netherlands", "listino": "CASA", "lang": "IT", "tipo": "Preventivo", "total": 3214.15, "lines": [{"desc": "Lantern Bed — King 180x200 (Tall Headboard)", "qty": 1, "price": 3155, "disc": 7, "net": 2934.15, "category": ""}, {"desc": "Percale Sheet Set", "qty": 2, "price": 140, "disc": 0, "net": 280.0, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 0, "optionsMode": false, "categories": []}, {"id": 20260419006, "num": "2026-008", "date": "2026-04-19", "year": 2026, "client": "Greco Interiors", "addr": "Platanilaan 147, 20715 Amsterdam, Netherlands", "listino": "PRO", "lang": "EN", "tipo": "Preventivo", "total": 2822.4, "lines": [{"desc": "Plain Base — Double 160x200 (On Legs)", "qty": 1, "price": 1005, "disc": 10, "net": 904.5, "category": ""}, {"desc": "Cedar Mattress — Double 160x200 (Removable Cover)", "qty": 1, "price": 2195, "disc": 10, "net": 1975.5, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 2, "optionsMode": false, "categories": []}, {"id": 20260403007, "num": "2026-007", "date": "2026-04-03", "year": 2026, "client": "Aurelia Hotels", "addr": "Corso Lavanda 31, 73121 Venezia, Italy", "listino": "CASA", "lang": "IT", "tipo": "Preventivo", "total": 23337.6, "lines": [{"desc": "Pebble Mattress — Double 160x200 (Fixed Cover)", "qty": 24, "price": 1105, "disc": 12, "net": 23337.6, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 0, "optionsMode": false, "categories": []}, {"id": 20260322008, "num": "2026-006", "date": "2026-03-22", "year": 2026, "client": "Brandt Architektur", "addr": "Giardinostraße 169, 25462 Berlin, Germany", "listino": "PRO", "lang": "EN", "tipo": "Preventivo", "total": 1020.05, "lines": [{"desc": "Pebble Mattress — King 180x200 (Removable Cover)", "qty": 1, "price": 1195, "disc": 12, "net": 1051.6, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 3, "optionsMode": false, "categories": []}, {"id": 20260308009, "num": "2026-005", "date": "2026-03-08", "year": 2026, "client": "Hofer Interiors", "addr": "Piazza Camelia 139, 22292 Bologna, Italy", "listino": "PRO", "lang": "EN", "tipo": "Preventivo", "total": 3415.0, "lines": [{"desc": "Willow Mattress — Double 160x200 (Removable Cover)", "qty": 2, "price": 1775, "disc": 10, "net": 3195.0, "category": ""}, {"desc": "Cotton Pillow", "qty": 4, "price": 55, "disc": 0, "net": 220.0, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 0, "optionsMode": false, "categories": []}, {"id": 20260220010, "num": "2026-004", "date": "2026-02-20", "year": 2026, "client": "Santos Decor", "addr": "Corso Camelia 142, 40515 Firenze, Italy", "listino": "CASA", "lang": "IT", "tipo": "Preventivo", "total": 1364.25, "lines": [{"desc": "Fern Mattress — King 180x200 (Fixed Cover)", "qty": 1, "price": 1605, "disc": 15, "net": 1364.25, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 0, "optionsMode": false, "categories": []}, {"id": 20260206011, "num": "2026-003", "date": "2026-02-06", "year": 2026, "client": "Visser Wonen", "addr": "Calle Acacia 95, 77584 Stockholm, Sweden", "listino": "PRO", "lang": "IT", "tipo": "Preventivo", "total": 1660.32, "lines": [{"desc": "Harbour Bed — Double 160x200 (Low Headboard)", "qty": 1, "price": 1635, "disc": 8, "net": 1504.2, "category": ""}, {"desc": "Cotton Blanket", "qty": 2, "price": 95, "disc": 0, "net": 190.0, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 2, "optionsMode": false, "categories": []}, {"id": 20260122012, "num": "2026-002", "date": "2026-01-22", "year": 2026, "client": "Ferrand Resorts", "addr": "Irisstraße 37, 58815 München, Germany", "listino": "PRO", "lang": "EN", "tipo": "Preventivo", "total": 30782.4, "lines": [{"desc": "Juniper Mattress — King 180x200 (Removable Cover)", "qty": 12, "price": 2915, "disc": 12, "net": 30782.4, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 0, "optionsMode": false, "categories": []}, {"id": 20260112013, "num": "2026-001", "date": "2026-01-12", "year": 2026, "client": "Dubois Architecture", "addr": "Carrer Mimosa 148, 85289 Lisbon, Portugal", "listino": "PRO", "lang": "IT", "tipo": "Preventivo", "total": 1071.6, "lines": [{"desc": "Cotton Topper — King 180x200 (Light)", "qty": 4, "price": 285, "disc": 6, "net": 1071.6, "category": ""}], "notes": "", "iva": false, "discPct": 0, "discExtra": 0, "optionsMode": false, "categories": []}], "cli": [{"name": "Atelier Nord", "addr": "Irisstraße 111, 73657 Berlin, Germany", "disc": 8, "listino": "PRO", "note": "", "vol": 135027, "docs": 4, "last": "2026-03-02", "years": [2025, 2026], "piva": "XX000000100", "tel": "+00 000 555 100", "email": "hello@atelier-nord.example"}, {"name": "Studio Aria", "addr": "171 Magnolia Street, 51983 London, United Kingdom", "disc": 0, "listino": "CASA", "note": "Trade account", "vol": 110191, "docs": 1, "last": "2026-04-15", "years": [2026], "piva": "XX000000101", "tel": "+00 000 555 101", "email": "hello@studio-aria.example"}, {"name": "Maison Lumière", "addr": "90 Rue Roveri, 12018 Paris, France", "disc": 0, "listino": "PRO", "note": "Trade account", "vol": 83498, "docs": 7, "last": "2025-12-10", "years": [2025, 2026], "piva": "XX000000102", "tel": "+00 000 555 102", "email": "hello@maison-lumiere.example"}, {"name": "Hotel Miraluna", "addr": "89 Rue Acacia, 84036 Paris, France", "disc": 10, "listino": "PRO", "note": "", "vol": 136808, "docs": 7, "last": "2026-04-15", "years": [2025, 2026], "piva": "XX000000103", "tel": "+00 000 555 103", "email": "hello@hotel-miraluna.example"}, {"name": "Northwind Homes", "addr": "Corso Glicine 81, 16052 Firenze, Italy", "disc": 15, "listino": "CASA", "note": "Trade account", "vol": 123021, "docs": 1, "last": "2026-02-18", "years": [2026], "piva": "XX000000104", "tel": "+00 000 555 104", "email": "hello@northwind-homes.example"}, {"name": "Casa Olmo", "addr": "Fontanalaan 161, 99552 Amsterdam, Netherlands", "disc": 8, "listino": "PRO", "note": "Trade account", "vol": 22253, "docs": 7, "last": "2025-12-10", "years": [2025, 2026], "piva": "XX000000105", "tel": "+00 000 555 105", "email": "hello@casa-olmo.example"}, {"name": "Greco Interiors", "addr": "Platanilaan 147, 20715 Amsterdam, Netherlands", "disc": 12, "listino": "PRO", "note": "", "vol": 13253, "docs": 7, "last": "2026-02-18", "years": [2025, 2026], "piva": "XX000000106", "tel": "+00 000 555 106", "email": "hello@greco-interiors.example"}, {"name": "Brandt Architektur", "addr": "Giardinostraße 169, 25462 Berlin, Germany", "disc": 10, "listino": "CASA", "note": "", "vol": 76987, "docs": 4, "last": "2026-03-02", "years": [2025, 2026], "piva": "XX000000107", "tel": "+00 000 555 107", "email": "hello@brandt-architektur.example"}, {"name": "Hofer Interiors", "addr": "Piazza Camelia 139, 22292 Bologna, Italy", "disc": 12, "listino": "PRO", "note": "", "vol": 29013, "docs": 3, "last": "2025-12-10", "years": [2025, 2026], "piva": "XX000000108", "tel": "+00 000 555 108", "email": "hello@hofer-interiors.example"}, {"name": "Lindqvist Form", "addr": "Carrer Tiglio 22, 13750 Stockholm, Sweden", "disc": 8, "listino": "PRO", "note": "Trade account", "vol": 35183, "docs": 7, "last": "2026-01-20", "years": [2025, 2026], "piva": "XX000000109", "tel": "+00 000 555 109", "email": "hello@lindqvist-form.example"}, {"name": "Galli & Partners", "addr": "156 Rue Lavanda, 41036 Paris, France", "disc": 12, "listino": "CASA", "note": "Trade account", "vol": 41695, "docs": 7, "last": "2026-05-28", "years": [2025, 2026], "piva": "XX000000110", "tel": "+00 000 555 110", "email": "hello@galli-partners.example"}, {"name": "Santos Decor", "addr": "Corso Camelia 142, 40515 Firenze, Italy", "disc": 0, "listino": "CASA", "note": "", "vol": 135492, "docs": 5, "last": "2026-01-20", "years": [2025, 2026], "piva": "XX000000111", "tel": "+00 000 555 111", "email": "hello@santos-decor.example"}, {"name": "Visser Wonen", "addr": "Calle Acacia 95, 77584 Stockholm, Sweden", "disc": 15, "listino": "PRO", "note": "Trade account", "vol": 74122, "docs": 3, "last": "2026-05-28", "years": [2025, 2026], "piva": "XX000000112", "tel": "+00 000 555 112", "email": "hello@visser-wonen.example"}, {"name": "Bellini Arredamenti", "addr": "172 Rue Glicine, 29702 Paris, France", "disc": 0, "listino": "PRO", "note": "Condizioni dedicate", "vol": 17536, "docs": 7, "last": "2026-03-02", "years": [2025, 2026], "piva": "XX000000113", "tel": "+00 000 555 113", "email": "hello@bellini-arredamenti.example"}, {"name": "Aurelia Hotels", "addr": "Corso Lavanda 31, 73121 Venezia, Italy", "disc": 8, "listino": "PRO", "note": "Trade account", "vol": 103946, "docs": 5, "last": "2026-05-28", "years": [2025, 2026], "piva": "XX000000114", "tel": "+00 000 555 114", "email": "hello@aurelia-hotels.example"}, {"name": "Dubois Architecture", "addr": "Carrer Mimosa 148, 85289 Lisbon, Portugal", "disc": 0, "listino": "PRO", "note": "Trade account", "vol": 110187, "docs": 5, "last": "2026-01-20", "years": [2025, 2026], "piva": "XX000000115", "tel": "+00 000 555 115", "email": "hello@dubois-architecture.example"}, {"name": "Cohen Design House", "addr": "165 Rue Camelia, 99590 Lyon, France", "disc": 15, "listino": "PRO", "note": "", "vol": 26991, "docs": 5, "last": "2026-05-28", "years": [2025, 2026], "piva": "XX000000116", "tel": "+00 000 555 116", "email": "hello@cohen-design-house.example"}, {"name": "Ferrand Resorts", "addr": "Irisstraße 37, 58815 München, Germany", "disc": 0, "listino": "PRO", "note": "", "vol": 91679, "docs": 2, "last": "2026-03-02", "years": [2026], "piva": "XX000000117", "tel": "+00 000 555 117", "email": "hello@ferrand-resorts.example"}], "_savedAt": 1780498025365};</script><script id="demolayer">
+(function() {
+var K = "prev", D = {
+"Salva": "Save",
+"↓ Salva": "↓ Save",
+"Annulla": "Cancel",
+"Chiudi": "Close",
+"Modifica": "Edit",
+"Apri": "Open",
+"Data": "Date",
+"Note": "Notes",
+"Nome": "Name",
+"Descrizione": "Description",
+"Misura": "Size",
+"Quantità": "Quantity",
+"Q.tà": "Qty",
+"Qtà": "Qty",
+"Prezzo": "Price",
+"Totale": "Total",
+"Tipo": "Type",
+"Categoria": "Category",
+"Esporta CSV": "Export CSV",
+"Tutti gli anni": "All years",
+"Non collegato": "Not linked to a file",
+"Azioni": "Actions",
+"Prodotti": "Products",
+"Letti": "Beds",
+"Topper": "Toppers",
+"Materassi": "Mattresses",
+"totale": "total",
+"Tutti": "All",
+"Altro": "Other",
+"Altra": "Other",
+"Indirizzo": "Address",
+"Volume": "Volume",
+"Cliente": "Client",
+"Clienti": "Clients",
+"Documenti": "Documents",
+"Preventivi": "Quotes",
+"Non collegato — clicca Salva": "Not linked to a file",
+"+ Nuovo preventivo": "+ New quote",
+"+ Nuovo Preventivo": "+ New quote",
+"Archivio": "Archive",
+"↺ Nuovo Preventivo": "↺ New quote",
+"Impostazioni": "Settings",
+"Lingua": "PDF language",
+"Listino": "Price list",
+"Tipo Documento": "Document type",
+"Preventivo": "Quote",
+"Proforma": "Proforma",
+"Pro Forma": "Proforma",
+"Conferma": "Order confirmation",
+"N° Documento": "Document no.",
+"Preventivo con opzioni / alternative": "Quote with options",
+"Raggruppa i prodotti in categorie con totali separati": "Group products so each option has its own total",
+"Categorie / Opzioni": "Categories / options",
+"Definisci le opzioni che il cliente puo' scegliere (es.": "Define the options the client can choose from (e.g.",
+"Opzione A": "Option A",
+"Set Notte": "Bedroom set",
+"Bagno": "Bathroom",
+"). Ogni categoria mostra il proprio totale.": "). Each category shows its own total.",
+"+ Aggiungi categoria": "+ Add category",
+"Seleziona cliente salvato": "Choose a saved client",
+"— Seleziona cliente —": "— Choose a client —",
+"Salva cliente": "Save client",
+"Nome / Ragione Sociale": "Name / company",
+"Note interne": "Internal notes",
+"Aggiungi dal catalogo": "Add from the catalogue",
+"Complementi": "Extras",
+"+ Prodotto custom / misura personalizzata": "+ Custom product or size",
+"Note / Condizioni": "Notes / terms",
+"Riepilogo": "Summary",
+"Nessun prodotto": "No products yet",
+"Sconto globale %": "Overall discount %",
+"Sconto aggiuntivo %": "Extra discount %",
+"IVA 22%": "VAT 22%",
+"Totale (IVA esclusa)": "Total (excl. VAT)",
+"Totale IVA inclusa": "Total incl. VAT",
+"↓ PDF + Archivia": "↓ PDF + archive",
+"Solo PDF": "PDF only",
+"Solo Archivia": "Archive only",
+"in archivio": "in the archive",
+"Voce aggiornata ✓": "Entry updated ✓",
+"unici": "unique",
+"Volume filtrato": "Filtered volume",
+"IVA esclusa": "excl. VAT",
+"Per cliente": "By client",
+"Cronologico": "By date",
+"↑ Importa": "↑ Import",
+"Clienti totali": "Clients",
+"Volume storico": "All-time volume",
+"Per nome A–Z": "By name A–Z",
+"Per volume ↓": "By volume ↓",
+"Per documenti": "By documents",
+"Ultimo documento": "Latest document",
+"⊞ Griglia": "⊞ Grid",
+"≡ Lista": "≡ List",
+"+ Nuovo Cliente": "+ New client",
+"Nuovo Cliente": "New client",
+"Nome *": "Name *",
+"Sconto %": "Discount %",
+"P. IVA": "VAT no.",
+"Telefono": "Phone",
+"Salva Cliente": "Save client",
+"Sconto": "Discount",
+"Doc.": "Docs",
+"Ultimo": "Latest",
+"+ Preventivo": "+ Quote",
+"Condizioni dedicate": "Contract terms",
+"Prodotto 1": "Product 1",
+"Collezione": "Collection",
+"— Seleziona —": "— Choose —",
+"⚡ Prodotto custom (prezzo libero)": "⚡ Custom product (free price)",
+"Letti con Testata": "Beds with headboard",
+"Modello": "Model",
+"— Prima seleziona collezione —": "— Choose a collection first —",
+"— Seleziona modello —": "— Choose a model —",
+"Descrizione prodotto": "Product description",
+"Variante": "Variant",
+"Misura di riferimento (per il prezzo base + 15%)": "Reference size (for base price + 15%)",
+"— Seleziona misura base —": "— Choose a base size —",
+"Dimensioni effettive (cm)": "Actual size (cm)",
+"Sconto riga %": "Line discount %",
+"Prezzo €": "Price €",
+"Nota aggiuntiva (opzionale)": "Extra note (optional)",
+"⚠ Fuori misura — prezzo +15% sulla misura più simile": "⚠ Non-standard size: +15% on the closest size",
+"Modifica preventivo": "Edit quote",
+"Tipo documento": "Document type",
+"Voci / Prodotti": "Lines / products",
+"Tot. righe:": "Lines total:",
+"+ Aggiungi riga vuota": "+ Add empty line",
+"Listino €": "List €",
+"Sc. %": "Disc. %",
+"Netto €": "Net €",
+"IVA": "VAT",
+"Totale finale documento": "Document total",
+"Salva + PDF": "Save + PDF",
+"Salva modifiche": "Save changes",
+"Importa / Aggiungi voce archivio": "Import / add to archive",
+"Importa da PDF o testo": "Import from PDF or text",
+"Carica un PDF (formato Lumina Atelier o foglio Preventivi)": "Upload a PDF quote",
+"oppure": "or",
+"incolla qui sotto il testo copiato dal PDF / Excel. Il parser riempie automaticamente i campi qui sotto.": "paste the text copied from the PDF or Excel. The parser fills in the fields below.",
+"↓ Incolla testo": "↓ Paste text",
+"Analizza": "Read it",
+"Voce archivio": "Archive entry",
+"N° documento": "Document no.",
+"Cliente *": "Client *",
+"Totale netto €": "Net total €",
+"Righe (anteprima)": "Lines (preview)",
+"Nessuna riga — usa \"Analizza\" o aggiungi solo l'intestazione": "No lines yet: use “Read it” or add only the header",
+"Aggiungi all'archivio": "Add to archive",
+"Avanzato · Importa da JSON": "Advanced · import JSON",
+"Importa JSON": "Import JSON",
+"— Seleziona misura —": "— Choose a size —",
+"Fuori misura (+15%)": "Non-standard size (+15%)",
+"Custom (prezzo a richiesta)": "Custom (price on request)",
+"Categoria / Opzione": "Category / option",
+"Somma di tutte le opzioni": "Sum of all options",
+"Prodotto custom": "Custom product",
+"Elimina": "Delete",
+"Duplica": "Duplicate",
+"Stampa": "Print",
+"Senza categoria": "No category",
+"Anno": "Year",
+"Totale netto": "Net total",
+"Netto": "Net",
+"Subtotale": "Subtotal",
+"↓ Scarica PDF": "↓ Download PDF",
+"Scarica PDF": "Download PDF",
+"Variazione": "New version",
+"⎘ Variazione": "⎘ New version",
+"Extra": "Extras",
+"CASA": "Home",
+"PRO": "Trade",
+"Listino CASA": "Home price list",
+"Listino PRO": "Trade price list",
+"Lampada da terra": "Floor lamp",
+"Comodino di prova": "Trial bedside table",
+"Specchio tondo": "Round mirror",
+"Panca da esposizione": "Display bench",
+"Materasso Pebble 160": "Pebble mattress 160",
+"Topper Cotone 160": "Cotton topper 160",
+"Coperta in cotone": "Cotton blanket",
+"Lenzuola in percalle": "Percale sheets",
+"Condizioni dedicate": "Agreed terms"
+}, PH = {
+"Studio Esempio / Nome Cognome": "Company / full name",
+"Via ..., Città": "Street, city",
+"es. rivenditore, progetto, condizioni speciali": "e.g. reseller, project, special terms",
+"Cerca prodotto...": "Search products...",
+"es. Consegna 8 settimane. Acconto 30% all'ordine. Spedizione da definire.": "e.g. Delivery in 8 weeks. 30% deposit with the order.",
+"es. Consegna 8 settimane. Acconto 30% all'ordine.": "e.g. Delivery in 8 weeks. 30% deposit with the order.",
+"Cerca cliente, numero, anno…": "Search client, number, year…",
+"Cerca nome, indirizzo…": "Search name, address…",
+"Nome cliente": "Client name",
+"Indirizzo": "Address",
+"Note": "Notes",
+"(opzionale)": "(optional)",
+"es. Testata custom in tessuto cliente, dimensione 180x120": "e.g. Custom headboard in the client's fabric, 180x120",
+"es. 170x200": "e.g. 170x200",
+"es. tessuto, colore, misura speciale...": "e.g. fabric, colour, special size...",
+"NOME CLIENTE": "CLIENT NAME",
+"Incolla qui il testo del PDF (Copia tutto dal PDF → incolla qui)...": "Paste the PDF text here...",
+"Nome opzione": "Option name"
+}, RX = [ [ "^Gennaio (\\d{4})$", "January $1" ], [ "^Febbraio (\\d{4})$", "February $1" ], [ "^Marzo (\\d{4})$", "March $1" ], [ "^Aprile (\\d{4})$", "April $1" ], [ "^Maggio (\\d{4})$", "May $1" ], [ "^Giugno (\\d{4})$", "June $1" ], [ "^Luglio (\\d{4})$", "July $1" ], [ "^Agosto (\\d{4})$", "August $1" ], [ "^Settembre (\\d{4})$", "September $1" ], [ "^Ottobre (\\d{4})$", "October $1" ], [ "^Novembre (\\d{4})$", "November $1" ], [ "^Dicembre (\\d{4})$", "December $1" ], [ "^(\\d+) document[oi] ·$", "$1 documents ·" ], [ "^(\\d+) document[oi]$", "$1 documents" ], [ "^(\\d+) client[ei]$", "$1 clients" ], [ "^(\\d+) / (\\d+) clienti$", "$1 of $2 clients" ], [ "^IVA 22%: (.+)$", "VAT 22%: $1" ], [ "^\\+ Nuovo preventivo per (.+)$", "+ New quote for $1" ], [ "^Prodotto (\\d+)$", "Product $1" ], [ "^Sconto aggiuntivo (.+)$", "Extra discount $1" ], [ "^Sconto globale (.+)$", "Overall discount $1" ], [ "^(\\S) Variazione$", "$1 New version" ], [ "^(\\S) Scarica PDF$", "$1 Download PDF" ] ].map(function(r) {
+return [ new RegExp(r[0]), r[1] ];
+});
+var lang = 'en';
+try {
+lang = /[?&]lang=it/.test(location.search) ? 'it' : 'en';
+} catch (e) {}
+var day = 864e5, iso = function(d) {
+return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+var now = new Date;
+now.setHours(12, 0, 0, 0);
+function mover(anchor) {
+var n = Math.round((now - new Date(anchor + 'T12:00:00')) / day);
+return function(s) {
+return s && /^\d{4}-\d\d-\d\d/.test(s) ? iso(new Date(+new Date(s.slice(0, 10) + 'T12:00:00') + n * day)) : s;
+};
+}
+if (K === 'crm') {
+var c = window.__D, a = mover('2026-06-29'), b = mover('2026-06-13');
+c.contacts.forEach(function(x) {
+(x.interactions || []).forEach(function(i) {
+i.data = a(i.data);
+});
+(x.tasks || []).forEach(function(t) {
+t.due = b(t.due);
+t.created = a(t.created);
+if (t.completedAt) t.completedAt = a(t.completedAt);
+});
+});
+c.campaigns.concat(c.templates).forEach(function(x) {
+x.created = a(x.created);
+});
+c._savedAt = (new Date).toISOString();
+}
+if (K === 'mag') {
+var s = window.__SNAP__, m = mover('2026-04-14'), n = {};
+s.ordini.items.forEach(function(o) {
+[ 'dataOrdine', 'dataPrevista', 'dataConsegna' ].forEach(function(k) {
+o[k] = m(o[k]);
+});
+});
+s.ordini.items.sort(function(x, y) {
+return x.dataOrdine < y.dataOrdine ? -1 : 1;
+}).forEach(function(o) {
+var y = o.dataOrdine.slice(2, 4), t = o.tipo === 'acquisto' ? 'OA' : 'OL', k = t + y;
+n[k] = (n[k] || 0) + 1;
+o.numero = t + '-' + y + '-' + String(100 + n[k]);
+});
+if (lang === 'en') s.ordini.items.forEach(function(o) {
+o.righe.forEach(function(r) {
+r.desc = D[r.desc] || r.desc;
+r.unita = D[r.unita] || r.unita;
+});
+});
+var Y = now.getFullYear() - 1;
+s.oggetti.items.forEach(function(o) {
+if (/^dic\./.test(o.note)) o.note = 'dic. ' + Y;
+});
+}
+if (K === 'prev') {
+var p = window.__PREV_SNAP__, q = mover('2026-06-08'), z = {};
+p.arch.slice().sort(function(x, y) {
+return x.date < y.date ? -1 : 1;
+}).forEach(function(d) {
+d.date = q(d.date);
+d.year = +d.date.slice(0, 4);
+z[d.year] = (z[d.year] || 0) + 1;
+d.num = d.year + '-' + String(z[d.year]).padStart(3, '0');
+});
+var by = {};
+p.arch.forEach(function(d) {
+var c = by[d.client] = by[d.client] || {
+v: 0,
+n: 0,
+l: '',
+y: {}
+};
+c.v += d.total;
+c.n++;
+c.y[d.year] = 1;
+if (d.date > c.l) c.l = d.date;
+});
+p.cli.forEach(function(c) {
+var x = by[c.name] || {
+v: 0,
+n: 0,
+l: '',
+y: {}
+};
+c.vol = Math.round(x.v);
+c.docs = x.n;
+c.last = x.l;
+c.years = Object.keys(x.y).map(Number);
+});
+p._savedAt = Date.now() + 1e3;
+}
+function tr(t) {
+var k = t.replace(/\s+/g, ' ').trim();
+if (!k) return null;
+if (Object.prototype.hasOwnProperty.call(D, k)) return t.replace(t.trim(), function() {
+return D[k];
+});
+for (var i = 0; i < RX.length; i++) {
+var g = k.match(RX[i][0]);
+if (g) {
+var z = RX[i][1].replace(/%(\d)/g, function(_, n) {
+return D[g[n]] || g[n];
+}).replace(/\$(\d)/g, function(_, n) {
+return g[n];
+});
+return t.replace(t.trim(), function() {
+return z;
+});
+}
+}
+if (k.indexOf(' · ') > 0) {
+var ps = k.split(' · '), ch = 0, o = ps.map(function(x) {
+if (Object.prototype.hasOwnProperty.call(D, x)) {
+ch = 1;
+return D[x];
+}
+return x;
+});
+if (ch) return o.join(' · ');
+}
+return null;
+}
+function walk(r) {
+if (r.nodeType === 3) {
+one(r);
+return;
+}
+if (r.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(r.tagName)) return;
+var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), a = [];
+while (w.nextNode()) a.push(w.currentNode);
+a.forEach(one);
+(r.matches && r.matches('[placeholder]') ? [ r ] : []).concat([].slice.call(r.querySelectorAll('[placeholder]'))).forEach(function(e) {
+if (PH[e.placeholder]) e.placeholder = PH[e.placeholder];
+});
+[].slice.call(r.querySelectorAll('[title]')).forEach(function(e) {
+var x = tr(e.title);
+if (x) e.title = x;
+});
+}
+function one(t) {
+var p = t.parentElement;
+if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.isContentEditable) return;
+var x = tr(t.nodeValue);
+if (x === null || x === t.nodeValue) return;
+if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', p.text);
+t.nodeValue = x;
+}
+addEventListener('DOMContentLoaded', function() {
+if (K !== 'crm' && lang === 'en') {
+document.documentElement.lang = 'en';
+walk(document.body);
+new MutationObserver(function(ms) {
+ms.forEach(function(m) {
+if (m.type === 'characterData') one(m.target); else m.addedNodes.forEach(walk);
+});
+}).observe(document.body, {
+childList: true,
+subtree: true,
+characterData: true
+});
+}
+var b = document.createElement('div');
+b.id = 'demoBar';
+b.setAttribute('style', 'position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;gap:14px;align-items:center;background:#111514;color:#fff;font:500 13px/1.2 Figtree,system-ui,sans-serif;padding:11px 16px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.28);letter-spacing:0;text-transform:none');
+var it = lang === 'it', L = 'color:#fff;text-decoration:underline;text-underline-offset:3px';
+b.innerHTML = '<span>' + (it ? 'Demo, dati inventati' : 'Demo, made-up data') + '</span>' + (K === 'crm' ? '' : '<a style="' + L + '" href="?lang=' + (it ? 'en' : 'it') + '">' + (it ? 'English' : 'Italiano') + '</a>') + '<a style="' + L + '" href="../index.html#quotes">' + (it ? 'Il progetto' : 'About this tool') + '</a>';
+document.body.appendChild(b);
+});
+addEventListener('load', function() {
+setTimeout(function() {
+try {
+if (K === 'crm') setView('dashboard');
+if (K === 'prev') {
+setArchView('clienti', document.querySelector('[onclick*="setArchView(\'clienti"]'));
+var tab = function(t) {
+showProdTab(t, document.querySelector('[onclick*="showProdTab(\'' + t + '\'"]'));
+}, add = function(n) {
+addPillItem(document.querySelectorAll('#page-nuovo .prod-pill')[n]);
+var i = prods.length - 1, z = document.getElementById('size-' + i), o = z && [].slice.call(z.options).filter(function(x) {
+return /180x200/.test(x.value);
+})[0];
+if (o) {
+z.value = o.value;
+onSize(i);
+calcPrice(i);
+}
+};
+gotoView('nuovo');
+var c = document.getElementById('selClient'), o = [].slice.call(c.options).filter(function(x) {
+return /Dubois/.test(x.text);
+})[0];
+if (o) {
+c.value = o.value;
+loadClient();
+}
+openSample(tab, add, lang);
+if (lang === 'en') setVal('lang', 'EN', document.querySelector('#tgl-lang [data-v=EN]'));
+renderSum();
+scrollTo(0, 0);
+setTimeout(function() {
+scrollTo(0, 0);
+}, 700);
+}
+} catch (e) {
+console.warn('demo start', e);
+}
+}, 60);
+});
+})();
+</script>
+<header>
+<div style="font-family:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:20px;color:#0a0a0a;white-space:nowrap">Lumina Atelier</div>
+<div style="display:flex;align-items:center;gap:12px">
+<span class="htitle">Preventivi</span>
+<span id="save-dot" class="sdot saving"></span>
+<span id="save-label" style="font-size:13px;color:#999;min-width:120px">Salvataggio...</span>
+<button class="btn btn-accent" onclick="salvaVersione()" title="Ctrl+S" style="font-size:12.5px;padding:7px 16px;display:inline-block;width:auto">↓ Salva</button>
+</div>
+</header>
+<div class="nav-bar">
+<button class="nav-btn" id="nav-nuovo" onclick="gotoView('nuovo')">+ Nuovo preventivo</button>
+<button class="nav-btn" id="nav-archivio" onclick="gotoView('archivio')">Archivio</button>
+<button class="nav-btn" id="nav-clienti" onclick="gotoView('clienti')">Clienti</button>
+</div>
+<div class="page" id="page-nuovo">
+<div style="padding:8px 48px;background:var(--cream);border-bottom:1px solid var(--border);display:flex;justify-content:flex-end">
+<button class="bsm" onclick="resetForm()" style="padding:8px 14px;font-size:13px">↺ Nuovo Preventivo</button>
+</div>
+<div class="main" style="max-width:1400px;margin:0 auto;padding:28px 36px">
+<div>
+<div class="panel">
+<div class="ptitle">Impostazioni</div>
+<div class="g2">
+<div>
+<label>Lingua</label>
+<div class="toggle" id="tgl-lang">
+<button class="tbtn active" data-v="IT" onclick="setVal('lang','IT',this)">IT</button>
+<button class="tbtn" data-v="EN" onclick="setVal('lang','EN',this)">EN</button>
+</div>
+</div>
+<div>
+<label>Listino</label>
+<div class="toggle" id="tgl-listino">
+<button class="tbtn accent active" data-v="CASA" onclick="setVal('listino','CASA',this)">CASA</button>
+<button class="tbtn accent" data-v="PRO" onclick="setVal('listino','PRO',this)">PRO</button>
+</div>
+</div>
+</div>
+<div class="g2" style="margin-top:14px">
+<div>
+<label>Tipo Documento</label>
+<div class="toggle" id="tgl-tipo">
+<button class="tbtn active" data-v="Preventivo" onclick="setVal('tipo','Preventivo',this)">Preventivo</button>
+<button class="tbtn" data-v="Proforma" onclick="setVal('tipo','Proforma',this)">Proforma</button>
+<button class="tbtn" data-v="Conferma" onclick="setVal('tipo','Conferma',this)">Conferma</button>
+</div>
+</div>
+<div></div>
+</div>
+<div class="g2" style="margin-top:14px">
+<div><label>N° Documento</label><input type="text" id="docNum" placeholder="2026-001"></div>
+<div><label>Data</label><input type="date" id="docDate"></div>
+</div>
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px">
+<input type="checkbox" id="optionsMode" onchange="toggleOptionsMode(this.checked)">
+<label style="margin:0;cursor:pointer" for="optionsMode">Preventivo con opzioni / alternative</label>
+<span style="font-size:13px;color:var(--grey);font-style:italic">Raggruppa i prodotti in categorie con totali separati</span>
+</div>
+</div>
+<div class="panel" id="categoriesPanel" style="display:none">
+<div class="ptitle">Categorie / Opzioni</div>
+<div style="font-size:13px;color:var(--grey);margin-bottom:12px;line-height:1.5">Definisci le opzioni che il cliente puo' scegliere (es. <em>Opzione A</em>, <em>Set Notte</em>, <em>Bagno</em>). Ogni categoria mostra il proprio totale.</div>
+<div id="catList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+<button class="btn btn-add" onclick="addCategory()" style="padding:10px">+ Aggiungi categoria</button>
+</div>
+<div class="panel">
+<div class="ptitle">Cliente</div>
+<div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:14px">
+<div style="flex:1">
+<label>Seleziona cliente salvato</label>
+<select id="selClient" onchange="loadClient()"></select>
+</div>
+<button class="bsm" style="margin:0;white-space:nowrap" onclick="saveClient()">Salva cliente</button>
+</div>
+<div class="g2">
+<div>
+<label>Nome / Ragione Sociale</label>
+<input type="text" id="cliName" list="cli-datalist" placeholder="Studio Esempio / Nome Cognome" oninput="onCliNameInput()">
+<datalist id="cli-datalist"></datalist>
+</div>
+<div><label>Indirizzo</label><input type="text" id="cliAddr" placeholder="Via ..., Città"></div>
+</div>
+<div style="margin-top:10px">
+<label>Note interne</label>
+<input type="text" id="cliNote" placeholder="es. rivenditore, progetto, condizioni speciali">
+</div>
+</div>
+<div class="panel">
+<div class="ptitle">Prodotti</div>
+<div style="background:var(--cream);border:1px solid var(--border);padding:16px;margin-bottom:16px">
+<div style="font-size:13px;font-weight:600;color:var(--grey);margin-bottom:12px">Aggiungi dal catalogo</div>
+<div class="prod-catalog-tabs">
+<button class="prod-catalog-tab active" onclick="showProdTab('mattresses',this)">Materassi</button>
+<button class="prod-catalog-tab" onclick="showProdTab('beds',this)">Letti</button>
+<button class="prod-catalog-tab" onclick="showProdTab('topper',this)">Topper</button>
+<button class="prod-catalog-tab" onclick="showProdTab('extras',this)">Extra</button>
+</div>
+<input type="text" id="prodSearch" placeholder="Cerca prodotto..." style="margin-bottom:10px" oninput="filterProdGrid()">
+<div id="prodGrid" class="prod-grid"></div>
+</div>
+<div id="prodList"></div>
+<button class="btn btn-add" onclick="addProduct()">+ Prodotto custom / misura personalizzata</button>
+</div>
+<div class="panel">
+<div class="ptitle">Note / Condizioni</div>
+<textarea id="notes" placeholder="es. Consegna 8 settimane. Acconto 30% all'ordine. Spedizione da definire."></textarea>
+</div>
+</div>
+<div class="sticky">
+<div class="panel">
+<div class="ptitle">Riepilogo</div>
+<div id="sumLines"><div class="empty">Nessun prodotto</div></div>
+<div style="margin-top:16px">
+<label>Sconto globale %</label>
+<input type="number" id="discPct" value="0" min="0" max="100" style="width:90px" oninput="renderSum()">
+</div>
+<div style="margin-top:10px">
+<label>Sconto aggiuntivo %</label>
+<input type="number" id="discExtra" value="0" min="0" max="100" style="width:90px" oninput="renderSum()">
+</div>
+<div style="margin-top:10px;display:flex;align-items:center;gap:10px">
+<input type="checkbox" id="ivaChk" onchange="renderSum()">
+<label style="margin:0;cursor:pointer" for="ivaChk">IVA 22%</label>
+</div>
+<div id="sumTotal" style="display: none;">
+<div class="stotal">
+<span class="stlabel" id="lbl-total">Totale (IVA esclusa)</span>
+<span class="stval" id="val-total">€ 0</span>
+</div>
+<div id="iva-line" style="display: none; font-size:13px; color: var(--grey); text-align: right; padding-bottom: 6px;"></div>
+<div id="grand-block" style="display: none;">
+<div class="stotal">
+<span class="stlabel" id="lbl-grand">Totale IVA inclusa</span>
+<span class="stval" id="val-grand">€ 0</span>
+</div>
+</div>
+</div>
+<div style="margin-top:20px">
+<button class="btn btn-accent" onclick="archiviaEStampa()" style="margin-bottom:8px">↓ PDF + Archivia</button>
+<div style="display:flex;gap:8px">
+<button class="btn btn-out" onclick="stampa()" style="flex:1;font-size:13px;padding:10px 8px">Solo PDF</button>
+<button class="btn btn-out" onclick="archivia()" style="flex:1;font-size:13px;padding:10px 8px">Solo Archivia</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="page" id="page-archivio">
+<div class="arch-hero" id="archHero"></div>
+<div class="arch-controls">
+<input type="text" id="archSearch" placeholder="Cerca cliente, numero, anno…" style="margin:0;flex:1;max-width:320px" oninput="renderArchivio()">
+<select id="archListino" style="margin:0;width:90px" onchange="renderArchivio()">
+<option value="">Listino</option>
+<option value="CASA">CASA</option>
+<option value="PRO">PRO</option>
+</select>
+<select id="archYear" style="margin:0;width:100px" onchange="renderArchivio()">
+<option value="">Tutti gli anni</option>
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+</select>
+<div class="toggle" id="archViewToggle" style="margin:0">
+<button type="button" class="tbtn" onclick="setArchView('clienti',this)">Per cliente</button>
+<button type="button" class="tbtn active" onclick="setArchView('cronologico',this)">Cronologico</button>
+</div>
+<button class="bsm" onclick="esportaCSV()" style="margin:0">Esporta CSV</button>
+<button class="bsm" onclick="openImportArchivio()" style="margin:0">↑ Importa</button>
+<button class="bsm" onclick="gotoView('nuovo');resetForm()" style="margin:0">+ Nuovo Preventivo</button>
+</div>
+<div class="arch-main" id="archBody"></div>
+</div>
+<div class="page active" id="page-cliente">
+<div id="cliProfileInner"></div>
+</div>
+<div class="page" id="page-clienti">
+<div style="background:var(--black);color:#fff;padding:32px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px">
+<div><div style="font-size:12.5px;color:rgba(255,255,255,.4);margin-bottom:6px">Clienti totali</div><div id="cliStatCount" style="font-family:'Newsreader',serif;font-size:38px;font-weight:300"></div></div>
+<div><div style="font-size:12.5px;color:rgba(255,255,255,.4);margin-bottom:6px">Volume storico</div><div id="cliStatVol" style="font-family:'Newsreader',serif;font-size:38px;font-weight:300"></div></div>
+<div><div style="font-size:12.5px;color:rgba(255,255,255,.4);margin-bottom:6px">Listino CASA</div><div id="cliStatCasa" style="font-family:'Newsreader',serif;font-size:38px;font-weight:300"></div></div>
+<div><div style="font-size:12.5px;color:rgba(255,255,255,.4);margin-bottom:6px">Listino PRO</div><div id="cliStatPro" style="font-family:'Newsreader',serif;font-size:38px;font-weight:300"></div></div>
+</div>
+<div style="padding:16px 48px;background:var(--cream);border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<input id="cliSearch" type="text" placeholder="Cerca nome, indirizzo…" style="margin:0;flex:1;max-width:260px" oninput="renderClienti()">
+<select id="cliListino" style="margin:0;width:100px" onchange="renderClienti()">
+<option value="">Tutti</option>
+<option value="CASA">CASA</option>
+<option value="PRO">PRO</option>
+</select>
+<select id="cliSort" style="margin:0;width:155px" onchange="renderClienti()">
+<option value="name">Per nome A–Z</option>
+<option value="vol">Per volume ↓</option>
+<option value="docs">Per documenti</option>
+<option value="last">Ultimo documento</option>
+</select>
+<div style="display:flex;gap:4px;margin-left:4px">
+<button id="btnViewGrid" class="bsm" onclick="setCliView('grid')" style="padding: 7px 12px; background: var(--black); color: rgb(255, 255, 255);">⊞ Griglia</button>
+<button id="btnViewList" class="bsm" onclick="setCliView('list')" style="padding: 7px 12px; background: var(--cream); color: var(--grey);">≡ Lista</button>
+</div>
+<span id="cliListCount" style="font-size:13px;color:var(--grey);margin-left:auto">18 / 18 clienti</span>
+<button class="bsm" onclick="toggleNewClientForm()" style="margin:0">+ Nuovo Cliente</button>
+<button class="bsm" onclick="importInvoiceDeskClients()" style="margin:0" title="Importa dati da InvoiceDesk">↑ InvoiceDesk</button>
+</div>
+<div id="cliEditForm" style="display: none; padding: 20px 48px; background: var(--white); border-bottom: 2px solid var(--accent);">
+<div style="font-size:13px;font-weight:600;margin-bottom:14px" id="cliEditTitle">Nuovo Cliente</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 120px 120px;gap:12px;max-width:900px">
+<div><label>Nome *</label><input type="text" id="cef-name" placeholder="Nome cliente"></div>
+<div><label>Indirizzo</label><input type="text" id="cef-addr" placeholder="Indirizzo"></div>
+<div><label>Sconto %</label><input type="number" id="cef-disc" value="0" min="0" max="100"></div>
+<div><label>Listino</label><select id="cef-listino"><option value="CASA">CASA</option><option value="PRO">PRO</option></select></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:900px;margin-top:10px">
+<div><label>P. IVA</label><input type="text" id="cef-piva" placeholder="IT00000000000"></div>
+<div><label>Telefono</label><input type="text" id="cef-tel" placeholder="+39 ..."></div>
+<div><label>Email</label><input type="email" id="cef-email" placeholder="email@..."></div>
+</div>
+<div style="margin-top:10px;max-width:900px"><label>Note interne</label><input type="text" id="cef-note" placeholder="Note"></div>
+<div style="margin-top:14px;display:flex;gap:8px">
+<button class="btn btn-accent" onclick="saveClientFromForm()" style="padding:10px 24px;font-size:13px">Salva Cliente</button>
+<button class="btn btn-out" onclick="document.getElementById('cliEditForm').style.display='none'" style="padding:10px 20px;font-size:13px">Annulla</button>
+</div>
+</div>
+<div style="padding:24px 48px">
+<div id="cliGrid" class="cli-grid" style=""></div>
+<div id="cliTable" style="display: none; overflow-x: auto;"></div>
+</div>
+</div>
+<div class="notif" id="notif"></div>
+<script>
+var SCLOSED = '<' + '/script>';
+var _unsaved = false;
+var _fsa = false;
+var ST = {
+lang: 'IT',
+listino: 'CASA',
+tipo: 'Preventivo',
+optionsMode: false,
+categories: []
+};
+var prods = [], prodCount = 0;
+var archive = [], clients = [];
+var currentView = 'nuovo';
+var currentCliId = null;
+var DEFAULT_ARCH = [];
+var DEFAULT_CLI = [];
+var MAG_ITEMS = [ {
+"id": 500,
+"desc": "Lampada da terra",
+"misura": "",
+"cat": "arredi",
+"loc": "Showroom",
+"qty": 1,
+"val": 240
+}, {
+"id": 501,
+"desc": "Comodino di prova",
+"misura": "",
+"cat": "arredi",
+"loc": "Atelier",
+"qty": 2,
+"val": 95
+}, {
+"id": 502,
+"desc": "Specchio tondo",
+"misura": "90x90",
+"cat": "arredi",
+"loc": "Showroom",
+"qty": 1,
+"val": 210
+}, {
+"id": 503,
+"desc": "Panca da esposizione",
+"misura": "",
+"cat": "arredi",
+"loc": "Showroom",
+"qty": 1,
+"val": 380
+}, {
+"id": 504,
+"desc": "Materasso Pebble 160",
+"misura": "160x200",
+"cat": "materasso",
+"loc": "Magazzino",
+"qty": 3,
+"val": 610
+}, {
+"id": 505,
+"desc": "Topper Cotone 160",
+"misura": "160x200",
+"cat": "materasso",
+"loc": "Magazzino",
+"qty": 4,
+"val": 170
+}, {
+"id": 506,
+"desc": "Coperta in cotone",
+"misura": "200x220",
+"cat": "coperte",
+"loc": "Magazzino",
+"qty": 6,
+"val": 75
+}, {
+"id": 507,
+"desc": "Lenzuola in percalle",
+"misura": "",
+"cat": "lenzuola",
+"loc": "Magazzino",
+"qty": 10,
+"val": 64
+} ];
+var L = {};
+L.CASA = {
+"MATTRESSES": {
+"Pebble Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 1055,
+"FC": 875
+},
+"Double 160x200": {
+"RC": 1285,
+"FC": 1105
+},
+"King 180x200": {
+"RC": 1405,
+"FC": 1225
+},
+"Super King 200x200": {
+"RC": 1505,
+"FC": 1325
+}
+}
+},
+"Fern Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 1345,
+"FC": 1165
+},
+"Double 160x200": {
+"RC": 1645,
+"FC": 1465
+},
+"King 180x200": {
+"RC": 1785,
+"FC": 1605
+},
+"Super King 200x200": {
+"RC": 1915,
+"FC": 1735
+}
+}
+},
+"Willow Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 1705,
+"FC": 1525
+},
+"Double 160x200": {
+"RC": 2085,
+"FC": 1905
+},
+"King 180x200": {
+"RC": 2265,
+"FC": 2085
+},
+"Super King 200x200": {
+"RC": 2435,
+"FC": 2255
+}
+}
+},
+"Cedar Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 2125,
+"FC": 1945
+},
+"Double 160x200": {
+"RC": 2585,
+"FC": 2405
+},
+"King 180x200": {
+"RC": 2825,
+"FC": 2645
+},
+"Super King 200x200": {
+"RC": 3035,
+"FC": 2855
+}
+}
+},
+"Juniper Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 2585,
+"FC": 2405
+},
+"Double 160x200": {
+"RC": 3145,
+"FC": 2965
+},
+"King 180x200": {
+"RC": 3435,
+"FC": 3255
+},
+"Super King 200x200": {
+"RC": 3685,
+"FC": 3505
+}
+}
+}
+},
+"BEDS": {
+"Harbour Bed": {
+"variants": [ "Tall Headboard", "Low Headboard" ],
+"sizes": {
+"Single 90x200": {
+"TH": 1925,
+"LH": 1495
+},
+"Double 160x200": {
+"TH": 2345,
+"LH": 1925
+},
+"King 180x200": {
+"TH": 2565,
+"LH": 2135
+},
+"Super King 200x200": {
+"TH": 2745,
+"LH": 2315
+}
+}
+},
+"Lantern Bed": {
+"variants": [ "Tall Headboard", "Low Headboard" ],
+"sizes": {
+"Single 90x200": {
+"TH": 2365,
+"LH": 1935
+},
+"Double 160x200": {
+"TH": 2885,
+"LH": 2465
+},
+"King 180x200": {
+"TH": 3155,
+"LH": 2725
+},
+"Super King 200x200": {
+"TH": 3385,
+"LH": 2955
+}
+}
+}
+},
+"BASES": {
+"Plain Base": {
+"variants": [ "On Legs", "On Wheels" ],
+"sizes": {
+"Single 90x200": {
+"OL": 965,
+"OW": 1055
+},
+"Double 160x200": {
+"OL": 1185,
+"OW": 1265
+},
+"King 180x200": {
+"OL": 1285,
+"OW": 1375
+},
+"Super King 200x200": {
+"OL": 1385,
+"OW": 1475
+}
+}
+}
+},
+"TOPPERS": {
+"Cotton Topper": {
+"variants": [ "Light", "Warm" ],
+"sizes": {
+"Single 90x200": {
+"LI": 255,
+"WA": 325
+},
+"Double 160x200": {
+"LI": 305,
+"WA": 385
+},
+"King 180x200": {
+"LI": 335,
+"WA": 405
+},
+"Super King 200x200": {
+"LI": 365,
+"WA": 435
+}
+}
+},
+"Down Topper": {
+"variants": [ "Light", "Warm" ],
+"sizes": {
+"Single 90x200": {
+"LI": 425,
+"WA": 535
+},
+"Double 160x200": {
+"LI": 525,
+"WA": 625
+},
+"King 180x200": {
+"LI": 565,
+"WA": 675
+},
+"Super King 200x200": {
+"LI": 605,
+"WA": 715
+}
+}
+}
+},
+"EXTRAS": {
+"Cotton Pillow": {
+"price": 65
+},
+"Percale Sheet Set": {
+"price": 140
+},
+"Cotton Blanket": {
+"price": 110
+}
+}
+};
+var SECTION_LABELS = {
+'MATTRESSES': 'Materassi',
+'BEDS': 'Letti',
+'BASES': 'Basi',
+'TOPPERS': 'Topper',
+'EXTRAS': 'Extra'
+};
+L.PRO = {
+"MATTRESSES": {
+"Pebble Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 895,
+"FC": 745
+},
+"Double 160x200": {
+"RC": 1095,
+"FC": 935
+},
+"King 180x200": {
+"RC": 1195,
+"FC": 1045
+},
+"Super King 200x200": {
+"RC": 1275,
+"FC": 1125
+}
+}
+},
+"Fern Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 1145,
+"FC": 995
+},
+"Double 160x200": {
+"RC": 1395,
+"FC": 1245
+},
+"King 180x200": {
+"RC": 1515,
+"FC": 1365
+},
+"Super King 200x200": {
+"RC": 1625,
+"FC": 1475
+}
+}
+},
+"Willow Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 1445,
+"FC": 1295
+},
+"Double 160x200": {
+"RC": 1775,
+"FC": 1615
+},
+"King 180x200": {
+"RC": 1925,
+"FC": 1775
+},
+"Super King 200x200": {
+"RC": 2065,
+"FC": 1915
+}
+}
+},
+"Cedar Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 1805,
+"FC": 1655
+},
+"Double 160x200": {
+"RC": 2195,
+"FC": 2045
+},
+"King 180x200": {
+"RC": 2405,
+"FC": 2245
+},
+"Super King 200x200": {
+"RC": 2575,
+"FC": 2425
+}
+}
+},
+"Juniper Mattress": {
+"variants": [ "Removable Cover", "Fixed Cover" ],
+"sizes": {
+"Single 90x200": {
+"RC": 2195,
+"FC": 2045
+},
+"Double 160x200": {
+"RC": 2675,
+"FC": 2525
+},
+"King 180x200": {
+"RC": 2915,
+"FC": 2765
+},
+"Super King 200x200": {
+"RC": 3135,
+"FC": 2975
+}
+}
+}
+},
+"BEDS": {
+"Harbour Bed": {
+"variants": [ "Tall Headboard", "Low Headboard" ],
+"sizes": {
+"Single 90x200": {
+"TH": 1635,
+"LH": 1275
+},
+"Double 160x200": {
+"TH": 1995,
+"LH": 1635
+},
+"King 180x200": {
+"TH": 2185,
+"LH": 1815
+},
+"Super King 200x200": {
+"TH": 2335,
+"LH": 1965
+}
+}
+},
+"Lantern Bed": {
+"variants": [ "Tall Headboard", "Low Headboard" ],
+"sizes": {
+"Single 90x200": {
+"TH": 2015,
+"LH": 1645
+},
+"Double 160x200": {
+"TH": 2455,
+"LH": 2095
+},
+"King 180x200": {
+"TH": 2685,
+"LH": 2315
+},
+"Super King 200x200": {
+"TH": 2875,
+"LH": 2515
+}
+}
+}
+},
+"BASES": {
+"Plain Base": {
+"variants": [ "On Legs", "On Wheels" ],
+"sizes": {
+"Single 90x200": {
+"OL": 825,
+"OW": 895
+},
+"Double 160x200": {
+"OL": 1005,
+"OW": 1075
+},
+"King 180x200": {
+"OL": 1095,
+"OW": 1165
+},
+"Super King 200x200": {
+"OL": 1175,
+"OW": 1255
+}
+}
+}
+},
+"TOPPERS": {
+"Cotton Topper": {
+"variants": [ "Light", "Warm" ],
+"sizes": {
+"Single 90x200": {
+"LI": 215,
+"WA": 275
+},
+"Double 160x200": {
+"LI": 255,
+"WA": 325
+},
+"King 180x200": {
+"LI": 285,
+"WA": 345
+},
+"Super King 200x200": {
+"LI": 315,
+"WA": 365
+}
+}
+},
+"Down Topper": {
+"variants": [ "Light", "Warm" ],
+"sizes": {
+"Single 90x200": {
+"LI": 365,
+"WA": 455
+},
+"Double 160x200": {
+"LI": 445,
+"WA": 535
+},
+"King 180x200": {
+"LI": 485,
+"WA": 575
+},
+"Super King 200x200": {
+"LI": 515,
+"WA": 605
+}
+}
+}
+},
+"EXTRAS": {
+"Cotton Pillow": {
+"price": 55
+},
+"Percale Sheet Set": {
+"price": 115
+},
+"Cotton Blanket": {
+"price": 95
+}
+}
+};
+function setSS(cls, txt) {
+var d = document.getElementById('save-dot'), l = document.getElementById('save-label');
+if (d) d.className = 'sdot ' + (cls || '');
+if (l) l.textContent = txt || '';
+}
+function salvaVersione(){off()}
+function scheduleSave(){}
+function loadDB() {
+var snap = window.__PREV_SNAP__;
+var lsArch = null, lsCli = null, lsTs = 0;
+try {
+var a = LS.getItem('la_arch');
+if (a) lsArch = JSON.parse(a);
+var c = LS.getItem('la_cli');
+if (c) lsCli = JSON.parse(c);
+lsTs = parseInt(LS.getItem('la_ts') || '0', 10) || 0;
+} catch (e) {}
+if (snap) {
+var snapTs = parseInt(snap._savedAt || 0, 10) || 0;
+var useLS = lsArch && lsArch.length && (lsTs > snapTs + 1e3 || !(snap.arch && snap.arch.length));
+if (useLS) {
+archive = lsArch;
+clients = lsCli && lsCli.length ? lsCli : snap.cli && snap.cli.length ? snap.cli : JSON.parse(JSON.stringify(DEFAULT_CLI));
+window.__USING_LOCAL_CHANGES__ = true;
+} else {
+archive = snap.arch && snap.arch.length ? snap.arch : JSON.parse(JSON.stringify(DEFAULT_ARCH));
+clients = snap.cli && snap.cli.length ? snap.cli : JSON.parse(JSON.stringify(DEFAULT_CLI));
+try {
+LS.setItem('la_arch', JSON.stringify(archive));
+LS.setItem('la_cli', JSON.stringify(clients));
+LS.setItem('la_ts', String(snapTs || Date.now()));
+} catch (e) {}
+}
+return;
+}
+try {
+archive = lsArch ? lsArch : JSON.parse(JSON.stringify(DEFAULT_ARCH));
+clients = lsCli ? lsCli : JSON.parse(JSON.stringify(DEFAULT_CLI));
+} catch (e) {
+archive = JSON.parse(JSON.stringify(DEFAULT_ARCH));
+clients = JSON.parse(JSON.stringify(DEFAULT_CLI));
+}
+}
+function _migrateArchiveDiscounts() {
+var changed = 0;
+(archive || []).forEach(function(e) {
+var dP = parseFloat(e.discPct) || 0, dE = parseFloat(e.discExtra) || 0;
+if (dP === 0 && dE === 0) return;
+var lines = e.lines || [];
+if (!lines.length) return;
+var factor = (1 - dP / 100) * (1 - dE / 100);
+if (factor >= 1 || factor <= 0) return;
+var hasBaked = false, hasRowOnly = false;
+lines.forEach(function(l) {
+var price = +l.price || 0, qty = +l.qty || 1, disc = +l.disc || 0, net = +l.net || 0;
+var row = price * qty * (1 - disc / 100);
+var isRow = Math.abs(net - row) < .5;
+var isBaked = Math.abs(net - row * factor) < .5;
+if (isBaked && !isRow) hasBaked = true;
+if (isRow && !isBaked) hasRowOnly = true;
+});
+if (hasBaked && !hasRowOnly) {
+lines.forEach(function(l) {
+var price = +l.price || 0, qty = +l.qty || 1, disc = +l.disc || 0;
+l.net = Math.round(price * qty * (1 - disc / 100) * 100) / 100;
+});
+changed++;
+}
+});
+if (changed) {
+try {
+LS.setItem('la_arch', JSON.stringify(archive));
+LS.setItem('la_ts', String(Date.now()));
+} catch (e) {}
+scheduleSave();
+}
+return changed;
+}
+function gotoView(v) {
+currentView = v;
+document.querySelectorAll('.page').forEach(function(p) {
+p.classList.remove('active');
+});
+document.querySelectorAll('.nav-btn').forEach(function(b) {
+b.classList.remove('active');
+});
+document.getElementById('page-' + v).classList.add('active');
+var nb = document.getElementById('nav-' + v);
+if (nb) nb.classList.add('active');
+document.body.style.overflow = '';
+if (v === 'archivio') renderArchivio();
+if (v === 'clienti') renderClienti();
+}
+function gotoClienteProfile(clientName) {
+currentCliId = clientName;
+document.querySelectorAll('.page').forEach(function(p) {
+p.classList.remove('active');
+});
+document.querySelectorAll('.nav-btn').forEach(function(b) {
+b.classList.remove('active');
+});
+document.getElementById('page-cliente').classList.add('active');
+renderClienteProfile(clientName);
+}
+function fmt(n) {
+return Number(n || 0).toLocaleString('it-IT', {
+minimumFractionDigits: 0,
+maximumFractionDigits: 0
+});
+}
+function fmtDate(d) {
+if (!d) return '—';
+var p = d.split('-');
+return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d;
+}
+function pad(n) {
+return n < 10 ? '00' + n : n < 100 ? '0' + n : '' + n;
+}
+function off(){var m=document.documentElement.lang==='en'?'Switched off in this public demo. In the real tool it works.':'Disattivato in questa demo pubblica. Nello strumento vero funziona.';notify(m)}
+function _pic(p,cat){var t=(p.col||'')+' '+(p.model||p.desc||''),r=/topper/i.test(t)?2:/bed|headboard|base|lett|testat|sommier/i.test(t)&&!/pillow|sheet/i.test(t)?3:/mattress|materass/i.test(t)?0:-1;return r<0?'':'<span class="pic" style="background-position:'+(cat||0)*100/3+'% '+r*100/3+'%"></span>'}
+function _pics(){prods.forEach(function(p,i){var h=p&&document.querySelector('#pr-'+i+' .prow-head');if(!h)return;var o=h.querySelector('.pic'),n=_pic(p,0);if(o)o.remove();if(n)h.insertAdjacentHTML('afterbegin',n)})}
+function openSample(tab,add,lang){var en=lang==='en',box=document.getElementById('optionsMode');box.checked=true;toggleOptionsMode(true);addCategory();ST.categories[0].name=en?'Only the mattress':'Solo il materasso';ST.categories[1].name=en?'The complete bed':'Il letto completo';renderCategories();
+tab('mattresses');add(1);tab('beds');add(0);tab('mattresses');add(1);tab('topper');add(1);tab('mattresses');
+[0,1,1,1].forEach(function(k,i){if(prods[i])prods[i].category=ST.categories[k].id;refreshProdCategoryUI(i)});
+document.getElementById('discPct').value=15;var x=document.getElementById('discExtra');x.value=3;document.getElementById('ivaChk').checked=true;_pics()}
+function _renderLuminaAtelierPDF(o){var it=o.isIT,f=function(n){return '€ '+fmt(n)},k=function(n){return n*(1-(+o.disc||0)/100)*(1-(+o.discExtra||0)/100)};
+function row(p){var n=p.net!==undefined?+p.net:p.price*(p.qty||1);return '<tr><td>'+(_pic(p,0)||'<span class="pic none"></span>')+'</td><td><b>'+escHTML(p.desc)+'</b>'+(p.note?'<br><small>'+escHTML(p.note)+'</small>':'')+'</td><td>'+(p.qty||1)+'</td><td>'+(p.disc?'<s>'+f(p.price*(p.qty||1))+'</s><br>':'')+f(n)+'</td></tr>'}
+function sum(ps){var g=ps.reduce(function(s,p){return s+(p.net!==undefined?+p.net:p.price*(p.qty||1))},0),t=k(g),h='';if(o.disc)h+='<div><span>'+(it?'Sconto ':'Discount ')+o.disc+'%'+(o.discExtra?' + '+o.discExtra+'%':'')+'</span><span>− '+f(g-t)+'</span></div>';if(o.iva)h+='<div><span>'+(it?'Senza IVA':'Without VAT')+'</span><span>'+f(t)+'</span></div><div><span>'+(it?'IVA':'VAT')+' 22%</span><span>'+f(t*.22)+'</span></div>';return '<div class="qs">'+h+'<div class="tot"><span>'+(it?'Totale':'Total')+'</span><span>'+f(o.iva?t*1.22:t)+'</span></div></div>'}
+var c=o.optionsMode&&o.categories.length?o.categories.map(function(g,i){var ps=o.products.filter(function(p){return p.category===g.id});return ps.length?'<h4>'+(it?'Opzione ':'Option ')+String.fromCharCode(65+i)+': '+escHTML(g.name.replace(/^Opzione [A-Z]$/,''))+'</h4><table>'+ps.map(row).join('')+'</table>'+sum(ps):''}).join('')+(function(){var r=o.products.filter(function(p){return !o.categories.some(function(g){return g.id===p.category})});return r.length?'<table>'+r.map(row).join('')+'</table>'+sum(r):''})():'<table>'+o.products.map(row).join('')+'</table>'+sum(o.products);
+var d=document.getElementById('qp')||document.body.appendChild(document.createElement('div'));d.id='qp';d.innerHTML='<div class="qw" role="dialog" aria-modal="true"><button class="qx" onclick="_qpClose()">'+(it?'Chiudi':'Close')+'</button><div class="qd" aria-hidden="true">DEMO</div><header><strong>Lumina Atelier</strong><div><b>'+escHTML(o.docTitle.charAt(0)+o.docTitle.slice(1).toLowerCase())+'</b><br>'+escHTML(''+o.docNum)+'<br>'+fmtDate(o.docDate)+'</div></header><p>'+(it?'Cliente: ':'Client: ')+'<b>'+escHTML(o.cliName||'')+'</b>'+(o.cliAddr?'<br>'+escHTML(o.cliAddr):'')+'</p>'+c+(o.notes?'<p>'+escHTML(o.notes)+'</p>':'')+'<footer>'+(it?'Nello strumento vero questo è un PDF pronto da spedire. Qui resta sullo schermo.':'In the real tool this is a PDF, ready to send. In the demo it stays on the screen.')+'</footer></div>';d.className='on';d.onclick=function(e){if(e.target===d)_qpClose()};d.querySelector('.qx').focus()}
+function _qpClose(){document.getElementById('qp').className=''}
+addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('qp'))_qpClose()});
+function notify(msg) {
+var el = document.getElementById('notif');
+el.textContent = msg;
+el.classList.add('show');
+setTimeout(function() {
+el.classList.remove('show');
+}, 2800);
+}
+function showDocDetail(id) {
+var e = archive.find(function(x) {
+return String(x.id) === String(id);
+});
+if (!e) return;
+var tipo = e.tipo || 'Preventivo';
+var tCol = tipo === 'Conferma' ? '#2d5a3d' : tipo.includes('Forma') ? '#213e34' : 'var(--grey)';
+var html = '<div style="font-size:13px;font-weight:600;color:' + tCol + ';margin-bottom:8px">' + tipo + '</div>';
+html += '<div style="font-family:Newsreader,serif;font-size:32px;font-weight:300;line-height:1.1;margin-bottom:4px">' + (e.num || e.sheet || '—') + '</div>';
+html += '<div style="font-size:14px;color:var(--grey);margin-bottom:24px">' + fmtDate(e.date) + '</div>';
+html += '<div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:16px">';
+html += dRow('Cliente', escHTML(e.client || '—'));
+html += dRow('Listino', '<span class="badge ' + (e.listino === 'PRO' ? 'pro' : 'casa') + '">' + (e.listino || 'CASA') + '</span>');
+html += dRow('Anno', String(e.year || '—'));
+html += dRow('Totale netto', '<strong style="font-family:Newsreader,serif;font-size:22px">€ ' + fmt(e.total || 0) + '</strong>');
+html += '</div>';
+var lines = e.lines || e.prodLines || [];
+var dDocP = parseFloat(e.discPct) || 0, dDocE = parseFloat(e.discExtra) || 0;
+function applyDocDiscs(x) {
+var t = x;
+if (dDocP > 0) t = t * (1 - dDocP / 100);
+if (dDocE > 0) t = t * (1 - dDocE / 100);
+return t;
+}
+if (lines.length) {
+html += '<div style="font-size:13px;font-weight:600;color:var(--grey);margin-bottom:12px;border-top:1px solid var(--border);padding-top:16px">Prodotti</div>';
+var inOpt = !!e.optionsMode && Array.isArray(e.categories) && e.categories.length;
+var groups = {};
+if (inOpt) {
+e.categories.forEach(function(c) {
+groups[c.id] = {
+name: c.name,
+items: [],
+sub: 0
+};
+});
+groups['__none__'] = {
+name: 'Senza categoria',
+items: [],
+sub: 0
+};
+lines.forEach(function(l) {
+var k = l.category && groups[l.category] ? l.category : '__none__';
+var price = l.price || 0, qty = l.qty || 1, disc = l.disc || 0;
+var net = l.net !== undefined ? l.net : price * qty * (1 - disc / 100);
+groups[k].items.push({
+l: l,
+price: price,
+qty: qty,
+disc: disc,
+net: net
+});
+groups[k].sub += net;
+});
+}
+html += '<div style="background:var(--cream);border:1px solid var(--border)">';
+function renderHeader() {
+return '<div style="display:grid;grid-template-columns:1fr 36px 72px 72px;padding:8px 10px;border-bottom:1px solid var(--border);font-size:12.5px;font-weight:600;color:var(--grey)"><span>Descrizione</span><span style="text-align:center">Qtà</span><span style="text-align:right">Listino</span><span style="text-align:right">Netto</span></div>';
+}
+function renderRow(l, price, qty, disc, net) {
+return '<div style="display:grid;grid-template-columns:1fr 36px 72px 72px;gap:6px;padding:10px;border-bottom:1px solid #ebedec;align-items:start"><div style="font-size:13px;line-height:1.5">' + escHTML(l.desc || '') + (disc ? '<br><span style="font-size:12.5px;color:var(--accent)">-' + disc + '%</span>' : '') + '</div><div style="font-size:13px;text-align:center;color:var(--grey)">' + qty + '</div><div style="font-size:13px;text-align:right;color:var(--grey)">€ ' + fmt(price) + '</div><div style="font-family:Newsreader,serif;font-size:15px;text-align:right">€ ' + fmt(net) + '</div></div>';
+}
+if (inOpt) {
+e.categories.forEach(function(c) {
+var g = groups[c.id];
+if (!g.items.length) return;
+html += '<div style="padding:10px 12px;font-size:13px;font-weight:600;color:var(--accent);background:#fff;border-top:1px solid var(--accent)">Opzione &mdash; ' + escHTML(g.name) + '</div>';
+html += renderHeader();
+g.items.forEach(function(it) {
+html += renderRow(it.l, it.price, it.qty, it.disc, it.net);
+});
+html += '<div style="display:flex;justify-content:space-between;padding:8px 12px;background:#f8f9f9;font-size:13px;font-weight:700;"><span>Totale ' + escHTML(g.name) + '</span><span style="font-family:Newsreader,serif;font-size:16px">€ ' + fmt(applyDocDiscs(g.sub)) + '</span></div>';
+});
+if (groups['__none__'].items.length) {
+html += '<div style="padding:10px 12px;font-size:13px;font-weight:600;color:var(--grey);background:#fff;border-top:1px solid var(--border)">Senza categoria</div>';
+html += renderHeader();
+groups['__none__'].items.forEach(function(it) {
+html += renderRow(it.l, it.price, it.qty, it.disc, it.net);
+});
+}
+} else {
+html += renderHeader();
+lines.forEach(function(l) {
+var price = l.price || 0, qty = l.qty || 1, disc = l.disc || 0;
+var net = l.net !== undefined ? l.net : price * qty * (1 - disc / 100);
+html += renderRow(l, price, qty, disc, net);
+});
+var sub = lines.reduce(function(s, l) {
+return s + (l.net !== undefined ? l.net : l.price * (l.qty || 1) * (1 - (l.disc || 0) / 100));
+}, 0);
+var dRowCss = 'display:flex;justify-content:space-between;padding:6px 10px;font-size:13px;color:var(--grey)';
+if (dDocP > 0 || dDocE > 0) {
+html += '<div style="' + dRowCss + ';border-top:1px solid var(--border)"><span>Subtotale</span><span>€ ' + fmt(sub) + '</span></div>';
+var run = sub;
+if (dDocP > 0) {
+var da = run * dDocP / 100;
+run -= da;
+html += '<div style="' + dRowCss + ';color:#c0392b"><span>Sconto ' + dDocP + '%</span><span>− € ' + fmt(da) + '</span></div>';
+}
+if (dDocE > 0) {
+var dea = run * dDocE / 100;
+run -= dea;
+html += '<div style="' + dRowCss + ';color:#c0392b"><span>Sconto aggiuntivo ' + dDocE + '%</span><span>− € ' + fmt(dea) + '</span></div>';
+}
+}
+var tot = applyDocDiscs(sub);
+html += '<div style="display:flex;justify-content:space-between;padding:10px;border-top:2px solid var(--border);font-size:13px;font-weight:600;"><span>Totale</span><span style="font-family:Newsreader,serif;font-size:18px">€ ' + fmt(tot) + '</span></div>';
+}
+html += '</div>';
+if (e.notes) {
+html += '<div style="margin-top:18px;padding:12px 14px;background:#f8f9f9;border:1px solid var(--border);font-size:13px;line-height:1.6"><div style="font-size:12.5px;font-weight:600;color:var(--grey);margin-bottom:6px">Note / Condizioni</div>' + escHTML(e.notes).replace(/\n/g, '<br>') + '</div>';
+}
+if (e.iva) {
+html += '<div style="margin-top:6px;font-size:13px;color:var(--accent);text-align:right;font-style:italic">IVA 22% applicata al totale</div>';
+}
+} else {
+html += '<div style="font-size:13px;color:var(--grey);font-style:italic;padding:16px 0;border-top:1px solid var(--border)">Dettaglio righe non disponibile per questo documento.</div>';
+}
+html += '<div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">';
+html += '<button class="btn btn-accent" style="width:auto;padding:10px 16px;font-size:12.5px;" onclick="stampaDaArchivio(\'' + e.id + '\')">↓ Scarica PDF</button>';
+if (e.client) html += '<button class="btn btn-out" style="width:auto;padding:10px 14px;font-size:12.5px" onclick="nuovoPerCliente(\'' + escJS(e.client) + '\');closeDocModal()">+ Nuovo preventivo</button>';
+html += '<button class="btn btn-out" style="width:auto;padding:10px 14px;font-size:12.5px" onclick="openEditArch(\'' + e.id + '\')">Modifica</button>';
+html += '<button class="btn btn-out" style="width:auto;padding:10px 14px;font-size:12.5px;color:var(--accent);border-color:var(--accent)" onclick="closeDocModal();openVariation(\'' + e.id + '\')" title="Duplica e modifica come nuovo preventivo">⧉ Variazione</button>';
+html += '<button class="btn btn-out" style="width:auto;padding:10px 14px;font-size:12.5px;color:#c0392b" onclick="if(confirm(\'Eliminare questo documento?\'))delArch(\'' + e.id + '\');closeDocModal()">Elimina</button>';
+html += '</div>';
+document.getElementById('docModalContent').innerHTML = html;
+var dm = document.getElementById('docModal');
+dm.style.display = 'block';
+requestAnimationFrame(function() {
+dm.classList.add('open');
+});
+document.body.style.overflow = 'hidden';
+}
+function dRow(l, v) {
+return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f2f3f3"><span style="font-size:13px;color:var(--grey)">' + l + '</span><span>' + v + '</span></div>';
+}
+function closeDocModal() {
+var dm = document.getElementById('docModal');
+dm.classList.remove('open');
+setTimeout(function() {
+dm.style.display = 'none';
+}, 200);
+document.body.style.overflow = '';
+}
+var _archView = 'clienti';
+function setArchView(view, btn) {
+_archView = view;
+var c = document.getElementById('archViewToggle');
+if (c) c.querySelectorAll('.tbtn').forEach(function(b) {
+b.classList.remove('active');
+});
+if (btn) btn.classList.add('active');
+renderArchivio();
+}
+function renderArchivio() {
+var q = (document.getElementById('archSearch').value || '').toLowerCase();
+var fL = document.getElementById('archListino').value;
+var fY = document.getElementById('archYear').value;
+var filtered = archive.filter(function(e) {
+return (!q || (e.client || '').toLowerCase().includes(q) || (e.num || '').toLowerCase().includes(q) || (e.date || '').includes(q)) && (!fL || e.listino === fL) && (!fY || String(e.year) === fY || String(e.date || '').startsWith(fY));
+});
+var totalVol = filtered.reduce(function(s, e) {
+return s + (e.total || 0);
+}, 0);
+var yr26 = archive.filter(function(e) {
+return (e.date || '').startsWith('2026');
+}).reduce(function(s, e) {
+return s + (e.total || 0);
+}, 0);
+var uniqueCli = new Set(filtered.map(function(e) {
+return e.client || '';
+}).filter(Boolean)).size;
+document.getElementById('archHero').innerHTML = heroStat('Documenti', filtered.length, 'in archivio') + heroStat('Clienti', uniqueCli, 'unici') + heroStat('Volume filtrato', '€ ' + fmt(totalVol), 'IVA esclusa') + heroStat('Volume 2026', '€ ' + fmt(yr26), 'IVA esclusa');
+if (!filtered.length) {
+document.getElementById('archBody').innerHTML = '<div class="empty" style="padding:48px">Nessun documento trovato</div>';
+return;
+}
+if (_archView === 'cronologico') {
+var sorted = filtered.slice().sort(function(a, b) {
+return (b.date || '') > (a.date || '') ? 1 : (b.date || '') < (a.date || '') ? -1 : 0;
+});
+var MNAMES = [ 'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre' ];
+var html2 = '<div style="padding:0 48px 24px">';
+var lastKey = '';
+sorted.forEach(function(e) {
+var d = (e.date || '').split('-');
+var key = d.length >= 2 ? d[0] + '-' + d[1] : 'unknown';
+if (key !== lastKey) {
+if (lastKey) html2 += '</div>';
+var label = d.length >= 2 ? MNAMES[parseInt(d[1]) - 1] + ' ' + d[0] : 'Senza data';
+var monthDocs = sorted.filter(function(x) {
+var dd = (x.date || '').split('-');
+return (dd.length >= 2 ? dd[0] + '-' + dd[1] : 'unknown') === key;
+});
+var monthVol = monthDocs.reduce(function(s, x) {
+return s + (x.total || 0);
+}, 0);
+html2 += '<div style="display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 8px;border-bottom:1px solid var(--border);margin-top:18px">' + '<span style="font-family:\'Newsreader\',serif;font-size:24px;font-weight:300;color:var(--accent)">' + escHTML(label) + '</span>' + '<span style="font-size:13px;color:var(--grey)">' + monthDocs.length + ' documenti &middot; <strong style="color:var(--black);font-family:\'Newsreader\',serif;font-size:15px;font-weight:400">€ ' + fmt(monthVol) + '</strong></span>' + '</div><div>';
+lastKey = key;
+}
+var tipo = e.tipo || 'Preventivo';
+var tCol = tipo === 'Conferma' ? '#2d5a3d' : tipo.includes('Forma') ? '#213e34' : 'var(--grey)';
+html2 += '<div class="doc-row" onclick="showDocDetail(\'' + e.id + '\')" style="cursor:pointer;padding:10px 0;display:flex;align-items:center;gap:8px;border-bottom:1px solid #ebedec;width:100%;box-sizing:border-box" title="Apri dettaglio">' + '<span class="doc-num" style="width:90px;flex-shrink:0;font-size:14.5px">' + (e.num || e.sheet || '—') + '</span>' + '<span class="doc-date" style="width:74px;flex-shrink:0;font-size:13px">' + fmtDate(e.date) + '</span>' + '<button class="client-name-btn" style="flex:1 1 0%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:14px" onclick="event.stopPropagation();gotoClienteProfile(\'' + escJS(e.client || '') + '\')" title="Apri profilo cliente">' + escHTML(e.client || '—') + '</button>' + '<span style="width:78px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px">' + '<span class="doc-tipo" style="color:' + tCol + ';font-size:12px">' + tipo + '</span>' + '<span class="badge ' + (e.listino === 'PRO' ? 'pro' : 'casa') + '" style="font-size:12px">' + (e.listino || 'CASA') + '</span>' + '</span>' + '<span class="doc-amount" style="margin-left:0;width:88px;flex-shrink:0;text-align:right;font-size:14px">€ ' + fmt(e.total || 0) + '</span>' + '<span style="display:flex;gap:2px;flex-shrink:0">' + '<button class="doc-pdf" onclick="event.stopPropagation();stampaDaArchivio(\'' + e.id + '\')" title="Scarica PDF">&#8659;</button>' + '<button class="doc-edit" onclick="event.stopPropagation();openEditArch(\'' + e.id + '\')" title="Modifica">&#9998;</button>' + '<button class="doc-edit" onclick="event.stopPropagation();openVariation(\'' + e.id + '\')" title="Variazione (duplica e modifica)" style="color:#2b4f42">&#10087;</button>' + '<button class="doc-del" onclick="event.stopPropagation();delArch(\'' + e.id + '\')" title="Elimina">&#10005;</button>' + '</span>' + '</div>';
+});
+if (lastKey) html2 += '</div>';
+html2 += '</div>';
+document.getElementById('archBody').innerHTML = html2;
+return;
+}
+var byYear = {};
+filtered.forEach(function(e) {
+var yr = e.year || parseInt((e.date || '2023').split('-')[0]);
+if (!byYear[yr]) byYear[yr] = {};
+var cn = e.client || '—';
+if (!byYear[yr][cn]) byYear[yr][cn] = [];
+byYear[yr][cn].push(e);
+});
+var html = '';
+var years = Object.keys(byYear).sort(function(a, b) {
+return b - a;
+});
+years.forEach(function(yr) {
+var yrEntries = filtered.filter(function(e) {
+return (e.year || parseInt((e.date || '').split('-')[0])) == yr;
+});
+var yrVol = yrEntries.reduce(function(s, e) {
+return s + (e.total || 0);
+}, 0);
+var yrCli = new Set(yrEntries.map(function(e) {
+return e.client || '';
+}).filter(Boolean)).size;
+html += '<div class="year-section" id="ys-' + yr + '">';
+html += '<div class="year-header" onclick="toggleYear(' + yr + ')">';
+html += '<span class="year-label">' + yr + '</span>';
+html += '<div class="year-stats">';
+html += '<span class="year-stat">' + yrEntries.length + ' documenti</span>';
+html += '<span class="year-stat">' + yrCli + ' clienti</span>';
+html += '<span class="year-stat"><strong>€ ' + fmt(yrVol) + '</strong> totale</span>';
+html += '<span class="year-arrow" id="ya-' + yr + '">&#9654;</span>';
+html += '</div></div>';
+html += '<div class="year-body" id="yb-' + yr + '">';
+var cliNames = Object.keys(byYear[yr]).sort(function(a, b) {
+return a.localeCompare(b, 'it', {
+sensitivity: 'base'
+});
+});
+cliNames.forEach(function(cn) {
+var docs = byYear[yr][cn].sort(function(a, b) {
+return (b.date || '') > (a.date || '') ? 1 : -1;
+});
+var cVol = docs.reduce(function(s, e) {
+return s + (e.total || 0);
+}, 0);
+var cgId = 'cg-' + yr + '-' + cn.replace(/[^a-zA-Z0-9]/g, '_');
+html += '<div class="client-group">';
+html += '<div class="client-group-hdr" onclick="toggleClientGroup(\'' + cgId + '\')">';
+html += '<button class="client-name-btn" onclick="event.stopPropagation();gotoClienteProfile(\'' + escJS(cn) + '\')" title="Vedi profilo cliente">' + cn + '</button>';
+html += '<div class="client-group-meta">';
+html += '<span class="client-docs-count">' + docs.length + ' doc</span>';
+html += '<span class="client-group-vol">€ ' + fmt(cVol) + '</span>';
+html += '<span style="font-size:13px;color:var(--grey)">&#9654;</span>';
+html += '</div></div>';
+html += '<div class="client-rows" id="' + cgId + '">';
+docs.forEach(function(e) {
+var tipo = e.tipo || 'Preventivo';
+var tCol = tipo === 'Conferma' ? '#2d5a3d' : tipo.includes('Forma') ? '#213e34' : 'var(--grey)';
+html += '<div class="doc-row" onclick="showDocDetail(\'' + e.id + '\')" style="cursor:pointer" title="Apri dettaglio">';
+html += '<span class="doc-num">' + (e.num || e.sheet || '—') + '</span>';
+html += '<span class="doc-date">' + fmtDate(e.date) + '</span>';
+html += '<span class="doc-tipo" style="color:' + tCol + '">' + tipo + '</span>';
+html += '<span class="doc-listino"><span class="badge ' + (e.listino === 'PRO' ? 'pro' : 'casa') + '">' + (e.listino || 'CASA') + '</span></span>';
+html += '<span class="doc-amount">€ ' + fmt(e.total || 0) + '</span>';
+html += '<button class="doc-pdf" onclick="event.stopPropagation();stampaDaArchivio(\'' + e.id + '\')" title="Scarica PDF">&#8659;</button>';
+html += '<button class="doc-edit" onclick="event.stopPropagation();openEditArch(\'' + e.id + '\')" title="Modifica">✎</button>';
+html += '<button class="doc-edit" onclick="event.stopPropagation();openVariation(\'' + e.id + '\')" title="Variazione (duplica e modifica)" style="color:#2b4f42">⧉</button>';
+html += '<button class="doc-del" onclick="event.stopPropagation();delArch(\'' + e.id + '\')" title="Elimina">&#10005;</button>';
+html += '</div>';
+});
+html += '<div style="padding:8px 0"><button class="bsm" onclick="nuovoPerCliente(\'' + escJS(cn) + '\')">+ Nuovo preventivo per ' + escHTML(cn) + '</button></div>';
+html += '</div></div>';
+});
+html += '</div></div>';
+});
+document.getElementById('archBody').innerHTML = html;
+var currentYr = (new Date).getFullYear();
+if (byYear[currentYr] && !fY) {
+openYear(currentYr);
+}
+}
+function heroStat(l, v, sub) {
+return '<div class="arch-hero-stat"><div class="lbl">' + l + '</div><div class="val">' + v + '</div><div class="sub">' + sub + '</div></div>';
+}
+function escJS(s) {
+return (s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+function escHTML(s) {
+return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function toggleYear(yr) {
+var body = document.getElementById('yb-' + yr);
+var arrow = document.getElementById('ya-' + yr);
+if (!body) return;
+var open = body.classList.contains('open');
+body.classList.toggle('open', !open);
+if (arrow) {
+arrow.classList.toggle('open', !open);
+arrow.innerHTML = !open ? '&#9660;' : '&#9654;';
+}
+}
+function openYear(yr) {
+var body = document.getElementById('yb-' + yr);
+var arrow = document.getElementById('ya-' + yr);
+if (!body) return;
+body.classList.add('open');
+if (arrow) {
+arrow.classList.add('open');
+arrow.innerHTML = '&#9660;';
+}
+}
+function toggleClientGroup(id) {
+var el = document.getElementById(id);
+if (!el) return;
+el.classList.toggle('open');
+}
+function renderClienteProfile(clientName) {
+var cliObj = clients.find(function(c) {
+return c.name === clientName;
+});
+var cliEntries = archive.filter(function(e) {
+return (e.client || '') === clientName;
+}).sort(function(a, b) {
+return (b.date || '') > (a.date || '') ? 1 : -1;
+});
+var totalVol = cliEntries.reduce(function(s, e) {
+return s + (e.total || 0);
+}, 0);
+var years = [ ...new Set(cliEntries.map(function(e) {
+return e.year || parseInt((e.date || '').split('-')[0]);
+}).filter(Boolean)) ].sort().reverse();
+var html = '<div class="cli-profile">';
+html += '<button class="cli-profile-back" onclick="history.go(-1)||gotoView(\'archivio\')">&#8592; Indietro</button>';
+html += '<div class="cli-profile-header">';
+html += '<div><div class="cli-profile-name">' + escHTML(clientName) + '</div>';
+if (cliObj && cliObj.addr) html += '<div class="cli-profile-meta">' + escHTML(cliObj.addr) + '</div>';
+if (cliObj && cliObj.note) html += '<div class="cli-profile-meta" style="color:var(--accent);font-style:italic">' + escHTML(cliObj.note) + '</div>';
+html += '</div>';
+html += '<div class="cli-profile-stats">';
+html += profStat('Documenti', cliEntries.length);
+html += profStat('Volume totale', '€ ' + fmt(totalVol));
+html += profStat('Anni attivi', years.slice(0, 3).join(', ') + (years.length > 3 ? '…' : ''));
+if (cliObj && cliObj.disc) html += profStat('Sconto tipico', (cliObj.disc || 0) + '%');
+html += '</div></div>';
+html += '<div style="display:flex;gap:10px;margin-bottom:28px">';
+html += '<button class="btn btn-accent" style="width:auto;padding:10px 20px;font-size:13px" onclick="nuovoPerCliente(\'' + escJS(clientName) + '\')">+ Nuovo preventivo</button>';
+if (cliObj) html += '<button class="btn btn-out" style="width:auto;padding:10px 20px;font-size:13px" onclick="editCliente(\'' + escJS(clientName) + '\')">Modifica dati cliente</button>';
+html += '</div>';
+html += '<div class="cli-timeline">';
+var prevYr = null;
+cliEntries.forEach(function(e) {
+var yr = e.year || parseInt((e.date || '').split('-')[0]);
+var tipo = e.tipo || 'Preventivo';
+var tCol = tipo === 'Conferma' ? '#2d5a3d' : tipo.includes('Forma') ? '#213e34' : 'var(--grey)';
+html += '<div class="cli-timeline-item" onclick="showDocDetail(\'' + e.id + '\')" style="cursor:pointer" title="Apri dettaglio">';
+html += '<span class="cli-timeline-year">' + (yr !== prevYr ? yr : '') + '</span>';
+prevYr = yr;
+html += '<span class="cli-timeline-date">' + fmtDate(e.date) + '</span>';
+html += '<span class="cli-timeline-num">' + (e.num || e.sheet || '—') + '</span>';
+html += '<span class="cli-timeline-tipo" style="color:' + tCol + '">' + tipo + '</span>';
+html += '<span class="cli-timeline-amount">€ ' + fmt(e.total || 0) + '</span>';
+html += '<button class="cli-timeline-del" onclick="delArch(\'' + e.id + '\');renderClienteProfile(\'' + escJS(clientName) + '\')">&#10005;</button>';
+html += '</div>';
+});
+if (!cliEntries.length) html += '<div class="empty">Nessun documento registrato</div>';
+html += '</div></div>';
+document.getElementById('cliProfileInner').innerHTML = html;
+}
+function profStat(l, v) {
+return '<div class="cli-profile-stat"><div class="lbl">' + l + '</div><div class="val">' + v + '</div></div>';
+}
+function nuovoPerCliente(name) {
+var c = clients.find(function(x) {
+return x.name === name;
+});
+gotoView('nuovo');
+document.getElementById('cliName').value = name;
+if (c) {
+document.getElementById('cliAddr').value = c.addr || '';
+if (c.disc) document.getElementById('discPct').value = c.disc;
+if (c.note && document.getElementById('cliNote')) document.getElementById('cliNote').value = c.note;
+if (c.listino) {
+ST.listino = c.listino;
+document.getElementById('tgl-listino').querySelectorAll('.tbtn').forEach(function(b) {
+b.classList.toggle('active', (b.dataset.v || b.textContent.trim()) === c.listino);
+});
+}
+}
+renderSum();
+notify('Nuovo preventivo per ' + name);
+}
+var _cliView = 'grid';
+function setCliView(v) {
+_cliView = v;
+var gg = document.getElementById('cliGrid');
+var gt = document.getElementById('cliTable');
+var bg = document.getElementById('btnViewGrid');
+var bl = document.getElementById('btnViewList');
+if (gg) gg.style.display = v === 'grid' ? '' : 'none';
+if (gt) gt.style.display = v === 'list' ? 'block' : 'none';
+if (bg) {
+bg.style.background = v === 'grid' ? 'var(--black)' : 'var(--cream)';
+bg.style.color = v === 'grid' ? '#fff' : 'var(--grey)';
+}
+if (bl) {
+bl.style.background = v === 'list' ? 'var(--black)' : 'var(--cream)';
+bl.style.color = v === 'list' ? '#fff' : 'var(--grey)';
+}
+renderClienti();
+}
+function renderClienti() {
+var q = (document.getElementById('cliSearch') ? document.getElementById('cliSearch').value || '' : '').toLowerCase();
+var fL = document.getElementById('cliListino') ? document.getElementById('cliListino').value : '';
+var sort = document.getElementById('cliSort') ? document.getElementById('cliSort').value : 'name';
+var list = clients.filter(function(c) {
+return (!q || c.name.toLowerCase().indexOf(q) >= 0 || (c.addr || '').toLowerCase().indexOf(q) >= 0 || (c.note || '').toLowerCase().indexOf(q) >= 0) && (!fL || (c.listino || 'CASA') === fL);
+});
+list = list.map(function(c) {
+var docs = archive.filter(function(e) {
+return (e.client || '') === c.name;
+});
+var vol = docs.reduce(function(s, e) {
+return s + (e.total || 0);
+}, 0);
+var sd = docs.slice().sort(function(a, b) {
+return (b.date || '') > (a.date || '') ? 1 : -1;
+});
+return Object.assign({}, c, {
+_d: docs.length,
+_v: Math.round(vol),
+_l: sd.length ? sd[0].date : ''
+});
+});
+var byName = sort === 'name';
+if (sort === 'vol') list.sort(function(a, b) {
+return b._v - a._v;
+}); else if (sort === 'name') list.sort(function(a, b) {
+return a.name.localeCompare(b.name, 'it');
+}); else if (sort === 'docs') list.sort(function(a, b) {
+return b._d - a._d;
+}); else if (sort === 'last') list.sort(function(a, b) {
+return (b._l || '') > (a._l || '') ? 1 : -1;
+});
+var totVol = clients.reduce(function(s, c) {
+return s + archive.filter(function(e) {
+return (e.client || '') === c.name;
+}).reduce(function(t, e) {
+return t + (e.total || 0);
+}, 0);
+}, 0);
+var itaN = clients.filter(function(c) {
+return (c.listino || 'CASA') === 'CASA';
+}).length;
+var extN = clients.filter(function(c) {
+return c.listino === 'PRO';
+}).length;
+[ [ 'cliStatCount', clients.length ], [ 'cliStatVol', '€ ' + fmt(totVol) ], [ 'cliStatCasa', itaN ], [ 'cliStatPro', extN ] ].forEach(function(x) {
+var el = document.getElementById(x[0]);
+if (el) el.textContent = x[1];
+});
+var cnt = document.getElementById('cliListCount');
+if (cnt) cnt.textContent = list.length + ' / ' + clients.length + ' clienti';
+var pal = [ '#608074', '#6b8e8b', '#8b6b8e', '#6b8b6b', '#72877f', '#6b7b8e', '#72877f', '#7b6b8e' ];
+function ac(n) {
+return pal[(n.length * 7 + (n.charCodeAt(0) || 0)) % pal.length];
+}
+function ini(n) {
+return n.split(' ').slice(0, 2).map(function(w) {
+return (w[0] || '').toUpperCase();
+}).join('');
+}
+function card(c) {
+return '<div class="cli-card" onclick="gotoClienteProfile(\'' + escJS(c.name) + '\')">' + '<button class="cli-new-btn" onclick="event.stopPropagation();nuovoPerCliente(\'' + escJS(c.name) + '\')" title="Nuovo preventivo">+</button>' + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">' + '<div style="width:42px;height:42px;border-radius:50%;background:' + ac(c.name) + ';display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:600;color:#fff;flex-shrink:0;">' + ini(c.name) + '</div>' + '<div style="flex:1;min-width:0">' + '<div class="cli-card-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="' + escHTML(c.name) + '">' + escHTML(c.name) + '</div>' + '<div style="display:flex;gap:6px;margin-top:3px;align-items:center">' + '<span class="badge ' + (c.listino === 'PRO' ? 'pro' : 'casa') + '" style="font-size:12px">' + (c.listino || 'CASA') + '</span>' + (c.disc ? '<span style="font-size:13px;color:var(--grey)">· ' + c.disc + '%</span>' : '') + '</div></div></div>' + (c.addr ? '<div class="cli-card-addr" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="' + escHTML(c.addr) + '">' + escHTML(c.addr.split(',')[0]) + '</div>' : '<div class="cli-card-addr"></div>') + '<div class="cli-card-stats">' + '<div class="cli-card-stat"><div class="lbl">Documenti</div><div class="val">' + c._d + '</div></div>' + '<div class="cli-card-stat"><div class="lbl">Volume</div><div class="val">€ ' + fmt(c._v) + '</div></div>' + (c._l ? '<div class="cli-card-stat"><div class="lbl">Ultimo</div><div class="val" style="font-size:14px">' + fmtDate(c._l) + '</div></div>' : '') + '</div>' + (c.note ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:13px;color:var(--accent);font-style:italic">' + escHTML(c.note) + '</div>' : '') + '</div>';
+}
+var gg = document.getElementById('cliGrid');
+if (gg) {
+if (!list.length) {
+gg.innerHTML = '<div class="empty">Nessun cliente trovato</div>';
+} else if (byName) {
+var out = '';
+var prevL = '';
+list.forEach(function(c) {
+var L = (c.name[0] || '').toUpperCase();
+if (L !== prevL) {
+out += '<div style="grid-column:1/-1;margin-top:16px;padding-bottom:6px;border-bottom:2px solid var(--border);display:flex;align-items:baseline;gap:8px">' + '<span style="font-family:\'Newsreader\',serif;font-size:28px;font-weight:300;color:var(--accent)">' + L + '</span>' + '<span style="font-size:12.5px;color:var(--grey)">' + list.filter(function(x) {
+return (x.name[0] || '').toUpperCase() === L;
+}).length + ' clienti</span>' + '</div>';
+prevL = L;
+}
+out += card(c);
+});
+gg.innerHTML = out;
+} else {
+gg.innerHTML = list.map(card).join('');
+}
+}
+var gt = document.getElementById('cliTable');
+if (gt) {
+if (!list.length) {
+gt.innerHTML = '<div class="empty">Nessun cliente trovato</div>';
+return;
+}
+var thStyle = 'padding:8px 12px;text-align:left;font-size:12.5px;font-weight:600;color:var(--grey);border-bottom:2px solid var(--border)';
+var thead = '<thead><tr>' + '<th style="' + thStyle + '">Cliente</th>' + '<th style="' + thStyle + '">Listino</th>' + '<th style="' + thStyle + ';text-align:center">Sconto</th>' + '<th style="' + thStyle + ';text-align:center">Doc.</th>' + '<th style="' + thStyle + ';text-align:right">Volume</th>' + '<th style="' + thStyle + '">Ultimo</th>' + '<th></th>' + '</tr></thead>';
+var rows = '';
+var prevL2 = '';
+list.forEach(function(c) {
+if (byName) {
+var L = (c.name[0] || '').toUpperCase();
+if (L !== prevL2) {
+rows += '<tr><td colspan="7" style="padding:10px 12px 4px;font-family:\'Newsreader\',serif;font-size:22px;font-weight:300;color:var(--accent);border-top:2px solid var(--border)">' + L + '</td></tr>';
+prevL2 = L;
+}
+}
+rows += '<tr onclick="gotoClienteProfile(\'' + escJS(c.name) + '\')" style="cursor:pointer;border-bottom:1px solid var(--border)" onmouseover="this.style.background=\'#f8f9f9\'" onmouseout="this.style.background=\'\'">' + '<td style="padding:10px 12px"><div style="display:flex;align-items:center;gap:10px">' + '<div style="width:32px;height:32px;border-radius:50%;background:' + ac(c.name) + ';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">' + ini(c.name) + '</div>' + '<div><div style="font-weight:600;font-size:14px">' + escHTML(c.name) + '</div>' + (c.addr ? '<div style="font-size:13px;color:var(--grey)">' + escHTML(c.addr.split(',')[0]) + '</div>' : '') + (c.note ? '<div style="font-size:13px;color:var(--accent);font-style:italic">' + escHTML(c.note.slice(0, 50)) + '</div>' : '') + '</div></div></td>' + '<td style="padding:10px 12px"><span class="badge ' + (c.listino === 'PRO' ? 'pro' : 'casa') + '">' + (c.listino || 'CASA') + '</span></td>' + '<td style="padding:10px 12px;text-align:center;font-size:13px;color:var(--grey)">' + (c.disc ? c.disc + '%' : '—') + '</td>' + '<td style="padding:10px 12px;text-align:center;font-family:\'Newsreader\',serif;font-size:18px">' + c._d + '</td>' + '<td style="padding:10px 12px;text-align:right;font-family:\'Newsreader\',serif;font-size:18px">€ ' + fmt(c._v) + '</td>' + '<td style="padding:10px 12px;font-size:13px;color:var(--grey)">' + (c._l ? fmtDate(c._l) : '—') + '</td>' + '<td style="padding:10px 12px;text-align:right"><button class="bsm" style="white-space:nowrap" onclick="event.stopPropagation();nuovoPerCliente(\'' + escJS(c.name) + '\')">+ Preventivo</button></td>' + '</tr>';
+});
+gt.innerHTML = '<table style="width:100%;border-collapse:collapse">' + thead + '<tbody>' + rows + '</tbody></table>';
+}
+}
+function editCliente(name) {
+gotoView('clienti');
+setTimeout(function() {
+openEditClientForm(name);
+}, 100);
+}
+function saveClientFromForm() {
+var name = (document.getElementById('cef-name').value || '').trim();
+if (!name) {
+notify('Inserisci il nome cliente');
+return;
+}
+var entry = {
+name: name,
+addr: (document.getElementById('cef-addr').value || '').trim(),
+piva: document.getElementById('cef-piva') ? document.getElementById('cef-piva').value.trim() : '',
+tel: document.getElementById('cef-tel') ? document.getElementById('cef-tel').value.trim() : '',
+email: document.getElementById('cef-email') ? document.getElementById('cef-email').value.trim() : '',
+disc: parseFloat(document.getElementById('cef-disc').value) || 0,
+listino: document.getElementById('cef-listino').value,
+note: document.getElementById('cef-note') ? document.getElementById('cef-note').value.trim() : '',
+docs: 0,
+vol: 0,
+last: '',
+years: []
+};
+var ex = clients.findIndex(function(cx) {
+return cx.name.toLowerCase() === name.toLowerCase();
+});
+if (ex >= 0) {
+var old = clients[ex];
+entry.docs = old.docs;
+entry.vol = old.vol;
+entry.last = old.last;
+entry.years = old.years;
+clients[ex] = Object.assign({}, old, entry);
+notify('Cliente aggiornato ✓');
+} else {
+clients.push(entry);
+notify('Cliente aggiunto ✓');
+}
+LS.setItem('la_cli', JSON.stringify(clients));
+scheduleSave();
+renderClientSel();
+renderClienti();
+document.getElementById('cliEditForm').style.display = 'none';
+}
+function openEditClientForm(name) {
+var cx = clients.find(function(x) {
+return x.name === name;
+});
+if (!cx) return;
+document.getElementById('cef-name').value = cx.name;
+document.getElementById('cef-addr').value = cx.addr || '';
+document.getElementById('cef-disc').value = cx.disc || 0;
+document.getElementById('cef-note').value = cx.note || '';
+document.getElementById('cef-listino').value = cx.listino || 'CASA';
+if (document.getElementById('cef-piva')) document.getElementById('cef-piva').value = cx.piva || '';
+if (document.getElementById('cef-tel')) document.getElementById('cef-tel').value = cx.tel || '';
+if (document.getElementById('cef-email')) document.getElementById('cef-email').value = cx.email || '';
+document.getElementById('cliEditTitle').textContent = 'Modifica: ' + name;
+var f = document.getElementById('cliEditForm');
+f.style.display = 'block';
+f.scrollIntoView({
+behavior: 'smooth'
+});
+}
+function renderClientSel() {
+var sel = document.getElementById('selClient');
+var sorted = [].concat(clients).sort(function(a, b) {
+return a.name.localeCompare(b.name, 'it');
+});
+var opts = '<option value="">— Seleziona cliente —</option>';
+sorted.forEach(function(c) {
+var i = clients.indexOf(c);
+opts += '<option value="' + i + '">' + c.name + '</option>';
+});
+sel.innerHTML = opts;
+var dl = document.getElementById('cli-datalist');
+if (dl) dl.innerHTML = sorted.map(function(c) {
+return '<option value="' + c.name.replace(/"/g, '&quot;') + '">';
+}).join('');
+}
+function loadClient() {
+var idx = document.getElementById('selClient').value;
+if (idx === '') return;
+var c = clients[parseInt(idx)];
+if (!c) return;
+document.getElementById('cliName').value = c.name || '';
+document.getElementById('cliAddr').value = c.addr || '';
+if (c.disc !== undefined) document.getElementById('discPct').value = c.disc;
+var ne = document.getElementById('cliNote');
+if (ne) ne.value = c.note || '';
+if (c.listino) {
+ST.listino = c.listino;
+document.getElementById('tgl-listino').querySelectorAll('.tbtn').forEach(function(b) {
+b.classList.toggle('active', (b.dataset.v || b.textContent.trim()) === c.listino);
+});
+}
+renderSum();
+}
+function saveClient() {
+var name = (document.getElementById('cliName').value || '').trim();
+if (!name) {
+notify('Inserisci il nome cliente');
+return;
+}
+var disc = parseFloat(document.getElementById('discPct').value) || 0;
+var note = document.getElementById('cliNote') ? document.getElementById('cliNote').value.trim() : '';
+var entry = {
+name: name,
+addr: (document.getElementById('cliAddr').value || '').trim(),
+disc: disc,
+listino: ST.listino,
+note: note,
+docs: 0,
+vol: 0,
+last: '',
+years: []
+};
+var ex = clients.findIndex(function(c) {
+return c.name.toLowerCase() === name.toLowerCase();
+});
+if (ex >= 0) {
+Object.assign(clients[ex], entry);
+notify('Cliente aggiornato');
+} else {
+clients.push(entry);
+notify('Cliente aggiunto ✓');
+}
+LS.setItem('la_cli', JSON.stringify(clients));
+scheduleSave();
+renderClientSel();
+renderClienti();
+}
+function onCliNameInput() {
+var val = (document.getElementById('cliName').value || '').trim();
+var m = clients.find(function(c) {
+return c.name.toLowerCase() === val.toLowerCase();
+});
+if (!m) return;
+document.getElementById('cliAddr').value = m.addr || '';
+if (m.disc !== undefined) document.getElementById('discPct').value = m.disc;
+var ne = document.getElementById('cliNote');
+if (ne) ne.value = m.note || '';
+if (m.listino) {
+ST.listino = m.listino;
+document.getElementById('tgl-listino').querySelectorAll('.tbtn').forEach(function(b) {
+b.classList.toggle('active', (b.dataset.v || b.textContent.trim()) === m.listino);
+});
+}
+renderSum();
+}
+function archivia() {
+var cliName = (document.getElementById('cliName').value || '').trim();
+var cliAddr = (document.getElementById('cliAddr').value || '').trim();
+var docNum = document.getElementById('docNum').value || '—';
+var docDate = document.getElementById('docDate').value || '—';
+var disc = parseFloat(document.getElementById('discPct').value) || 0;
+var discExtra = parseFloat(document.getElementById('discExtra').value) || 0;
+var ivaOn = !!document.getElementById('ivaChk').checked;
+var notesV = document.getElementById('notes') ? document.getElementById('notes').value || '' : '';
+var active = prods.filter(function(p) {
+return p && p.price > 0;
+});
+if (!active.length) {
+notify('Aggiungi almeno un prodotto');
+return;
+}
+function applyDiscs(x) {
+var t = x;
+if (disc > 0) t = t * (1 - disc / 100);
+if (discExtra > 0) t = t * (1 - discExtra / 100);
+return t;
+}
+var grossSub = active.reduce(function(s, p) {
+return s + p.price * (p.qty || 1) * (1 - (p.rowDisc || 0) / 100);
+}, 0);
+var totalDoc = Math.round(applyDiscs(grossSub));
+var yr = parseInt((docDate || '').split('-')[0]) || (new Date).getFullYear();
+var lines = active.map(function(p) {
+var net = p.price * (p.qty || 1) * (1 - (p.rowDisc || 0) / 100);
+var dsc = p.freeText || p.model || 'Custom';
+if (p.measure) dsc += '—' + p.measure; else if (p.size && p.size !== '__std__' && p.size !== '__fuori__' && p.size !== 'custom' && p.size !== '__custom__') dsc += '—' + p.size;
+if (p.variant) dsc += ' (' + p.variant + ')';
+return {
+desc: dsc,
+qty: p.qty || 1,
+price: p.price,
+disc: p.rowDisc || 0,
+net: Math.round(net * 100) / 100,
+category: p.category || ''
+};
+});
+archive.unshift({
+id: Date.now(),
+num: docNum,
+date: docDate,
+year: yr,
+client: cliName || 'N/D',
+addr: cliAddr,
+listino: ST.listino,
+lang: ST.lang,
+tipo: ST.tipo,
+total: totalDoc,
+lines: lines,
+notes: notesV,
+iva: ivaOn,
+discPct: disc,
+discExtra: discExtra,
+optionsMode: !!ST.optionsMode,
+categories: ST.categories.slice()
+});
+LS.setItem('la_arch', JSON.stringify(archive));
+scheduleSave();
+if (cliName) {
+var exists = clients.some(function(c) {
+return c.name.toLowerCase() === cliName.toLowerCase();
+});
+if (!exists) {
+var note = document.getElementById('cliNote') ? document.getElementById('cliNote').value.trim() : '';
+clients.push({
+name: cliName,
+addr: cliAddr,
+disc: disc,
+listino: ST.listino,
+note: note,
+docs: 0,
+vol: 0,
+last: '',
+years: []
+});
+LS.setItem('la_cli', JSON.stringify(clients));
+renderClientSel();
+notify('Archiviato + cliente salvato ✓');
+} else {
+notify('Salvato in archivio ✓');
+}
+} else {
+notify('Salvato in archivio ✓');
+}
+}
+var _eaLines = [];
+var _eaLockNet = [];
+var _eaState = {
+lang: 'IT',
+listino: 'CASA',
+tipo: 'Preventivo',
+iva: false,
+optionsMode: false,
+categories: []
+};
+var _eaProdTab = 'mattresses';
+var _eaVariationMode = false;
+function eaSetToggle(key, val, btn) {
+_eaState[key] = val;
+var tglId = 'ea-tgl-' + key;
+var c = document.getElementById(tglId);
+if (c) {
+c.querySelectorAll('.tbtn').forEach(function(b) {
+b.classList.remove('active');
+});
+if (btn) btn.classList.add('active');
+}
+if (key === 'listino') eaRenderProdGrid();
+}
+function eaShowProdTab(tab, btn) {
+_eaProdTab = tab;
+document.querySelectorAll('#eaCatalogTabs .prod-catalog-tab').forEach(function(b) {
+b.classList.remove('active');
+});
+if (btn) btn.classList.add('active');
+var ps = document.getElementById('eaProdSearch');
+if (ps) ps.value = '';
+eaRenderProdGrid();
+}
+function eaRenderProdGrid() {
+var q = (document.getElementById('eaProdSearch').value || '').toLowerCase();
+var L_cur = _eaState.listino === 'CASA' ? L.CASA : L.PRO;
+var items = [];
+var secs = PROD_TABS[_eaProdTab] || [];
+secs.forEach(function(sec) {
+var secData = L_cur[sec];
+if (!secData) return;
+Object.keys(secData).forEach(function(pname) {
+if (!q || pname.toLowerCase().includes(q)) items.push({
+name: pname,
+cat: sec,
+data: secData[pname]
+});
+});
+});
+var html = items.slice(0, 40).map(function(item) {
+var encoded = encodeURIComponent(JSON.stringify(item));
+return '<button type="button" class="prod-pill" onclick="eaAddPillItem(this)" data-item="' + encoded + '">' + '<span class="cat">' + item.cat + '</span>' + escHTML(item.name) + '</button>';
+}).join('');
+var grid = document.getElementById('eaProdGrid');
+if (grid) grid.innerHTML = html || '<div style="font-size:13px;color:var(--grey);padding:8px">Nessun prodotto trovato</div>';
+}
+function eaAddPillItem(btn) {
+try {
+var item = JSON.parse(decodeURIComponent(btn.dataset.item));
+var price = 0, desc = item.name;
+if (item.data) {
+if (item.data.price !== undefined) {
+price = item.data.price;
+} else if (item.data.sizes) {
+var skeys = Object.keys(item.data.sizes);
+if (skeys.length) {
+var first = skeys[0];
+var v = item.data.sizes[first];
+if (typeof v === 'number') price = v; else if (typeof v === 'object') {
+var vk = Object.keys(v);
+price = v[vk[0]];
+}
+desc = item.name + ' — ' + first;
+}
+}
+}
+_eaLines.push({
+desc: desc,
+qty: 1,
+price: price,
+disc: 0,
+net: price,
+category: _eaCurrentCategory()
+});
+_eaLockNet.push(false);
+eaRenderLines();
+notify('Aggiunto: ' + item.name);
+} catch (e) {
+console.warn('eaAddPillItem', e);
+}
+}
+function _eaCurrentCategory() {
+if (!_eaState.optionsMode || !_eaState.categories.length) return '';
+return _eaState.categories[0].id;
+}
+function eaRecalcLine(i) {
+var l = _eaLines[i];
+if (!l) return;
+if (!_eaLockNet[i]) {
+var p = +l.price || 0, q = +l.qty || 1, d = +l.disc || 0;
+l.net = Math.round(p * q * (1 - d / 100) * 100) / 100;
+var netInp = document.getElementById('ea-net-' + i);
+if (netInp) netInp.value = l.net;
+}
+}
+function eaRenderLines() {
+var c2 = document.getElementById('ea-lines');
+if (!c2) return;
+c2.innerHTML = '';
+var headers = document.getElementById('ea-col-headers');
+var tmpl = _eaState.optionsMode ? '110px 1fr 86px 46px 80px 50px 80px 22px' : '1fr 86px 46px 80px 50px 80px 22px';
+if (headers) {
+headers.style.gridTemplateColumns = tmpl;
+headers.innerHTML = (_eaState.optionsMode ? '<span>Categoria</span>' : '') + '<span>Descrizione</span>' + '<span>Misura</span>' + '<span style="text-align:center">Q.t&agrave;</span>' + '<span style="text-align:right">Listino &euro;</span>' + '<span style="text-align:center">Sc. %</span>' + '<span style="text-align:right">Netto &euro;</span>' + '<span></span>';
+}
+_eaLines.forEach(function(l, i) {
+var row = document.createElement('div');
+row.style.cssText = 'display:grid;grid-template-columns:' + tmpl + ';gap:6px;align-items:center';
+var catCell = '';
+if (_eaState.optionsMode) {
+var opts = '<option value="">— senza —</option>';
+_eaState.categories.forEach(function(c) {
+var sel = l.category === c.id ? ' selected' : '';
+opts += '<option value="' + c.id + '"' + sel + '>' + escHTML(c.name) + '</option>';
+});
+catCell = '<select id="ea-cat-' + i + '" style="font-size:13px;padding:4px 6px" onchange="_eaLines[' + i + '].category=this.value;eaRecalc()">' + opts + '</select>';
+}
+var dim = _eaExtractMeasure(l.desc || '');
+row.innerHTML = catCell + '<input type="text" id="ea-desc-' + i + '" value="' + escHTML(l.desc || '') + '" style="font-size:13px;padding:6px 8px" placeholder="Descrizione prodotto" oninput="_eaLines[' + i + '].desc=this.value;var mi=document.getElementById(\'ea-meas-' + i + '\');if(mi)mi.value=_eaExtractMeasure(this.value)">' + '<input type="text" id="ea-meas-' + i + '" value="' + escHTML(dim) + '" style="font-size:13px;padding:6px 6px" placeholder="es. 180x200" title="Misura — modifica per aggiornare la descrizione" oninput="_eaApplyMeasure(' + i + ',this.value)">' + '<input type="number" id="ea-qty-' + i + '" value="' + (l.qty || 1) + '" style="font-size:13px;padding:6px 4px;text-align:center" min="1" step="1" oninput="_eaLines[' + i + '].qty=+this.value||1;_eaLockNet[' + i + ']=false;eaRecalcLine(' + i + ');eaRecalc()">' + '<input type="number" id="ea-price-' + i + '" value="' + (l.price || 0) + '" style="font-size:13px;padding:6px 4px;text-align:right" min="0" step="0.01" placeholder="Listino" oninput="_eaLines[' + i + '].price=+this.value||0;_eaLockNet[' + i + ']=false;eaRecalcLine(' + i + ');eaRecalc()">' + '<input type="number" id="ea-disc-' + i + '" value="' + (l.disc || 0) + '" style="font-size:13px;padding:6px 4px;text-align:center" min="0" max="100" step="0.1" placeholder="0" oninput="_eaLines[' + i + '].disc=+this.value||0;_eaLockNet[' + i + ']=false;eaRecalcLine(' + i + ');eaRecalc()">' + '<input type="number" id="ea-net-' + i + '" value="' + (l.net !== undefined ? l.net : 0) + '" style="font-size:13px;padding:6px 4px;text-align:right;background:var(--cream)" min="0" step="0.01" placeholder="Netto" oninput="_eaLines[' + i + '].net=+this.value||0;_eaLockNet[' + i + ']=true;eaRecalc()" title="Modifica per fissare il netto manualmente (override calcolo)">' + '<button type="button" onclick="eaRemoveLine(' + i + ')" style="background:none;border:none;cursor:pointer;color:#bbb;font-size:16px;line-height:1;padding:0" title="Rimuovi riga">×</button>';
+c2.appendChild(row);
+});
+eaRecalc();
+}
+function _eaExtractMeasure(desc) {
+if (!desc) return '';
+var m = String(desc).match(/\d{2,3}\s*[xX]\s*\d{2,3}(?:\s*[xX]\s*\d{1,3})?/);
+return m ? m[0].replace(/\s/g, '') : '';
+}
+function _eaApplyMeasure(i, newMeas) {
+var l = _eaLines[i];
+if (!l) return;
+var desc = l.desc || '';
+var cleaned = newMeas ? String(newMeas).replace(/\s/g, '') : '';
+var dimRe = /\d{2,3}\s*[xX]\s*\d{2,3}(?:\s*[xX]\s*\d{1,3})?/;
+if (dimRe.test(desc)) {
+desc = desc.replace(dimRe, cleaned);
+desc = desc.replace(/\s*[—\-]\s*$/, '');
+} else if (cleaned) {
+desc = desc.trim().replace(/[—\-]\s*$/, '').trim();
+desc = desc + (desc ? ' — ' : '') + cleaned;
+}
+l.desc = desc;
+var di = document.getElementById('ea-desc-' + i);
+if (di) di.value = desc;
+}
+function eaAddLine() {
+_eaLines.push({
+desc: '',
+qty: 1,
+price: 0,
+disc: 0,
+net: 0
+});
+_eaLockNet.push(false);
+eaRenderLines();
+var rows = document.getElementById('ea-lines').children;
+if (rows.length) {
+var firstInput = rows[rows.length - 1].querySelector('input');
+if (firstInput) firstInput.focus();
+}
+}
+function eaRemoveLine(i) {
+_eaLines.splice(i, 1);
+_eaLockNet.splice(i, 1);
+eaRenderLines();
+}
+function eaRecalc() {
+var subTotal = _eaLines.reduce(function(s, l) {
+return s + (+l.net || 0);
+}, 0);
+var elTot = document.getElementById('ea-total-preview');
+if (elTot) elTot.textContent = '€ ' + fmt(subTotal);
+var gd = parseFloat((document.getElementById('ea-discpct') || {}).value) || 0;
+var ge = parseFloat((document.getElementById('ea-discextra') || {}).value) || 0;
+var grand = subTotal;
+if (gd > 0) grand = grand * (1 - gd / 100);
+if (ge > 0) grand = grand * (1 - ge / 100);
+var elGrand = document.getElementById('ea-grand-preview');
+if (elGrand) elGrand.textContent = '€ ' + fmt(grand);
+var ivaEl = document.getElementById('ea-iva');
+var ivaOn = !!(ivaEl && ivaEl.checked);
+var ivaLine = document.getElementById('ea-iva-line');
+var grandIvaLine = document.getElementById('ea-grand-iva-line');
+if (ivaOn && ivaLine && grandIvaLine) {
+var ivaAmt = grand * .22;
+ivaLine.style.display = 'block';
+ivaLine.textContent = 'IVA 22%: € ' + fmt(ivaAmt);
+grandIvaLine.style.display = 'block';
+grandIvaLine.textContent = 'IVA inclusa: € ' + fmt(grand + ivaAmt);
+} else {
+if (ivaLine) ivaLine.style.display = 'none';
+if (grandIvaLine) grandIvaLine.style.display = 'none';
+}
+var bar = document.getElementById('ea-cat-bar');
+if (bar) {
+if (_eaState.optionsMode && _eaState.categories.length) {
+var byCat = {};
+_eaLines.forEach(function(l) {
+var k = l.category || '__none__';
+byCat[k] = (byCat[k] || 0) + (+l.net || 0);
+});
+var parts = _eaState.categories.map(function(c) {
+var v = byCat[c.id] || 0;
+var withDisc = v;
+if (gd > 0) withDisc = withDisc * (1 - gd / 100);
+if (ge > 0) withDisc = withDisc * (1 - ge / 100);
+return '<strong>' + escHTML(c.name) + '</strong>: € ' + fmt(withDisc);
+});
+if (byCat['__none__']) parts.push('<em>Senza categoria</em>: € ' + fmt(byCat['__none__']));
+bar.innerHTML = 'Opzioni &mdash; ' + parts.join(' &nbsp;|&nbsp; ');
+bar.style.display = 'block';
+} else {
+bar.style.display = 'none';
+}
+}
+return grand;
+}
+function openEditArch(id) {
+var e = archive.find(function(x) {
+return String(x.id) === String(id);
+});
+if (!e) {
+notify('Voce non trovata');
+return;
+}
+_eaVariationMode = false;
+document.getElementById('ea-id').value = id;
+document.getElementById('ea-num').value = e.num || '';
+document.getElementById('ea-date').value = e.date || '';
+document.getElementById('ea-client').value = e.client || '';
+var cliMatch = clients.find(function(c) {
+return c.name === (e.client || '');
+});
+document.getElementById('ea-addr').value = e.addr || cliMatch && cliMatch.addr || '';
+document.getElementById('ea-discpct').value = e.discPct || 0;
+document.getElementById('ea-discextra').value = e.discExtra || 0;
+document.getElementById('ea-iva').checked = !!e.iva;
+document.getElementById('ea-notes').value = e.notes || '';
+_eaState.lang = e.lang || 'IT';
+_eaState.listino = e.listino || 'CASA';
+_eaState.tipo = e.tipo || 'Preventivo';
+_eaState.optionsMode = !!e.optionsMode;
+_eaState.categories = Array.isArray(e.categories) ? e.categories.map(function(c) {
+return {
+id: c.id,
+name: c.name
+};
+}) : [];
+_eaSyncTogglesFromState();
+var ts = document.getElementById('ea-tipo');
+var tv = e.tipo || 'Preventivo';
+for (var i = 0; i < ts.options.length; i++) {
+if (ts.options[i].value === tv) ts.selectedIndex = i;
+}
+_eaLines = (e.lines || []).map(function(l) {
+var price = l.price !== undefined ? +l.price : 0;
+var qty = l.qty !== undefined ? +l.qty : 1;
+var disc = l.disc !== undefined ? +l.disc : 0;
+var net = l.net !== undefined ? +l.net : price * qty * (1 - disc / 100);
+return {
+desc: l.desc || '',
+qty: qty,
+price: price,
+disc: disc,
+net: Math.round(net * 100) / 100,
+category: l.category || ''
+};
+});
+_eaLockNet = _eaLines.map(function(l) {
+var calc = Math.round(l.price * l.qty * (1 - l.disc / 100) * 100) / 100;
+return Math.abs(calc - l.net) > .01;
+});
+var ban = document.getElementById('ea-banner');
+if (ban) ban.style.display = 'none';
+eaRenderLines();
+eaRenderProdGrid();
+document.getElementById('editArchModal').style.display = 'flex';
+}
+function _eaSyncTogglesFromState() {
+[ 'lang', 'listino' ].forEach(function(k) {
+var c = document.getElementById('ea-tgl-' + k);
+if (!c) return;
+c.querySelectorAll('.tbtn').forEach(function(b) {
+b.classList.toggle('active', (b.dataset.v || b.textContent.trim()) === _eaState[k]);
+});
+});
+}
+function openVariation(id) {
+var src = archive.find(function(x) {
+return String(x.id) === String(id);
+});
+if (!src) {
+notify('Voce non trovata');
+return;
+}
+openEditArch(id);
+_eaVariationMode = true;
+document.getElementById('ea-id').value = '';
+document.getElementById('ea-num').value = nextDocNum();
+document.getElementById('ea-date').value = (new Date).toISOString().split('T')[0];
+var ban = document.getElementById('ea-banner');
+if (ban) {
+ban.style.display = 'block';
+ban.innerHTML = 'Variazione di <strong>' + escHTML(src.num || '') + '</strong> — modifica e salva come nuovo preventivo';
+}
+}
+function closeEditArch() {
+document.getElementById('editArchModal').style.display = 'none';
+_eaLines = [];
+_eaLockNet = [];
+_eaVariationMode = false;
+}
+function _eaCollectPayload() {
+var date = document.getElementById('ea-date').value;
+_eaLines.forEach(function(l, i) {
+var d = document.getElementById('ea-desc-' + i);
+if (d) l.desc = d.value;
+var q = document.getElementById('ea-qty-' + i);
+if (q) l.qty = +q.value || 1;
+var p = document.getElementById('ea-price-' + i);
+if (p) l.price = +p.value || 0;
+var s = document.getElementById('ea-disc-' + i);
+if (s) l.disc = +s.value || 0;
+var n = document.getElementById('ea-net-' + i);
+if (n) l.net = +n.value || 0;
+var cat = document.getElementById('ea-cat-' + i);
+if (cat) l.category = cat.value;
+});
+var keptLines = _eaLines.filter(function(l) {
+return l.desc && l.desc.trim() || +l.net > 0 || +l.price > 0;
+});
+var grandTotal = eaRecalc();
+var discPct = parseFloat(document.getElementById('ea-discpct').value) || 0;
+var discExtra = parseFloat(document.getElementById('ea-discextra').value) || 0;
+return {
+num: document.getElementById('ea-num').value,
+date: date,
+year: parseInt((date || '').split('-')[0]) || (new Date).getFullYear(),
+client: document.getElementById('ea-client').value,
+addr: document.getElementById('ea-addr').value,
+listino: _eaState.listino,
+lang: _eaState.lang,
+tipo: document.getElementById('ea-tipo').value,
+notes: document.getElementById('ea-notes').value,
+iva: document.getElementById('ea-iva').checked,
+discPct: discPct,
+discExtra: discExtra,
+optionsMode: _eaState.optionsMode,
+categories: _eaState.categories.slice(),
+lines: keptLines.map(function(l) {
+return {
+desc: l.desc || '',
+qty: +l.qty || 1,
+price: +l.price || 0,
+disc: +l.disc || 0,
+net: Math.round((+l.net || 0) * 100) / 100,
+category: l.category || ''
+};
+}),
+total: keptLines.length ? Math.round(grandTotal * 100) / 100 : 0
+};
+}
+function saveEditArch() {
+var payload = _eaCollectPayload();
+var newId;
+if (_eaVariationMode) {
+newId = Date.now();
+archive.unshift(Object.assign({
+id: newId
+}, payload));
+notify('Variazione salvata come nuovo preventivo ✓');
+} else {
+var id = document.getElementById('ea-id').value;
+var idx = archive.findIndex(function(x) {
+return String(x.id) === String(id);
+});
+if (idx < 0) {
+notify('Voce non trovata');
+return;
+}
+if (!payload.lines.length) payload.total = archive[idx].total;
+archive[idx] = Object.assign({}, archive[idx], payload);
+newId = archive[idx].id;
+notify('Voce aggiornata ✓');
+}
+LS.setItem('la_arch', JSON.stringify(archive));
+scheduleSave();
+closeEditArch();
+if (currentView === 'archivio') renderArchivio();
+return newId;
+}
+function saveEditArchAndPrint() {
+var id = saveEditArch();
+if (id) setTimeout(function() {
+stampaDaArchivio(id);
+}, 150);
+}
+function delArch(id) {
+archive = archive.filter(function(e) {
+return String(e.id) !== String(id);
+});
+LS.setItem('la_arch', JSON.stringify(archive));
+scheduleSave();
+if (currentView === 'archivio') renderArchivio();
+notify('Eliminato');
+}
+function esportaCSV(){off()}
+var _prodTab = 'mattresses';
+var PROD_TABS = {
+mattresses: [ 'MATTRESSES' ],
+beds: [ 'BEDS', 'BASES' ],
+topper: [ 'TOPPERS' ],
+extras: [ 'EXTRAS' ]
+};
+function showProdTab(tab, btn) {
+_prodTab = tab;
+document.querySelectorAll('.prod-catalog-tab').forEach(function(b) {
+b.classList.remove('active');
+});
+if (btn) btn.classList.add('active');
+document.getElementById('prodSearch').value = '';
+renderProdGrid();
+}
+function filterProdGrid() {
+renderProdGrid();
+}
+function renderProdGrid() {
+var q = (document.getElementById('prodSearch').value || '').toLowerCase();
+var L_cur = ST.listino === 'CASA' ? L.CASA : L.PRO;
+var items = [];
+if (_prodTab === 'magazzino') {
+MAG_ITEMS.forEach(function(m) {
+if (!q || m.desc.toLowerCase().includes(q)) items.push({
+name: m.desc,
+cat: m.cat,
+price: m.val,
+mag: true,
+misura: m.misura,
+qty: m.qty
+});
+});
+} else {
+var secs = PROD_TABS[_prodTab] || [];
+secs.forEach(function(sec) {
+var secData = L_cur[sec];
+if (!secData) return;
+Object.keys(secData).forEach(function(pname) {
+if (!q || pname.toLowerCase().includes(q)) items.push({
+name: pname,
+cat: sec,
+data: secData[pname],
+mag: false
+});
+});
+});
+}
+var html = items.slice(0, 60).map(function(item) {
+var stockBadge = item.mag && item.qty > 0 ? '<span class="mag-stock">✓ ' + item.qty + '</span>' : '';
+var encoded = encodeURIComponent(JSON.stringify(item));
+return '<button class="prod-pill" onclick="this.classList.add(\'just-added\');addPillItem(this)" data-item="' + encoded + '">' + '<span class="cat">' + item.cat + '</span>' + escHTML(item.name) + stockBadge + '</button>';
+}).join('');
+document.getElementById('prodGrid').innerHTML = html || '<div style="font-size:13px;color:var(--grey);padding:8px">Nessun prodotto trovato</div>';
+}
+function addCatalogProd(item) {
+addProduct(item);
+}
+function addPillItem(btn) {
+try {
+var item = JSON.parse(decodeURIComponent(btn.dataset.item));
+addProduct(item);
+} catch (e) {}
+}
+function resetForm() {
+prods = [];
+prodCount = 0;
+document.getElementById('prodList').innerHTML = '';
+document.getElementById('cliName').value = '';
+document.getElementById('cliAddr').value = '';
+document.getElementById('selClient').value = '';
+document.getElementById('discPct').value = 0;
+document.getElementById('discExtra').value = 0;
+document.getElementById('ivaChk').checked = false;
+document.getElementById('notes').value = '';
+var ne = document.getElementById('cliNote');
+if (ne) ne.value = '';
+ST.lang = 'IT';
+ST.listino = 'CASA';
+ST.tipo = 'Preventivo';
+ST.optionsMode = false;
+ST.categories = [];
+setActiveToggle('tgl-lang', 'IT');
+setActiveToggle('tgl-listino', 'CASA');
+setActiveToggle('tgl-tipo', 'Preventivo');
+var om = document.getElementById('optionsMode');
+if (om) om.checked = false;
+var cp = document.getElementById('categoriesPanel');
+if (cp) cp.style.display = 'none';
+var cl = document.getElementById('catList');
+if (cl) cl.innerHTML = '';
+document.getElementById('docNum').value = nextDocNum();
+document.getElementById('docDate').value = (new Date).toISOString().split('T')[0];
+var ivl = document.getElementById('iva-line');
+if (ivl) ivl.style.display = 'none';
+var gb = document.getElementById('grand-block');
+if (gb) gb.style.display = 'none';
+renderSum();
+notify('Form pulito — nuovo preventivo');
+}
+function addProduct(item) {
+var idx = prodCount++;
+prods[idx] = {
+col: '',
+model: '',
+size: '',
+variant: '',
+qty: 1,
+price: 0,
+rowDisc: 0,
+custom: false,
+freeText: '',
+desc: '',
+measure: '',
+fuoriRef: '',
+category: _currentDefaultCategory()
+};
+var colOpts = '<option value="">— Seleziona —</option><option value="__FREE__">&#9889; Prodotto custom (prezzo libero)</option>';
+var cols = Object.keys(L[ST.listino]);
+for (var ci = 0; ci < cols.length; ci++) {
+colOpts += '<option value="' + cols[ci] + '">' + (SECTION_LABELS[cols[ci]] || cols[ci]) + '</option>';
+}
+var html = '<div id="cat-wrap-' + idx + '" style="display:none;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--border)"></div>' + '<div class="prow-head">' + '<span class="pnum">Prodotto ' + (idx + 1) + '</span>' + '<button class="btn-x" onclick="removeProd(' + idx + ')">&#215;</button>' + '</div>' + '<div class="g2">' + '<div><label>Collezione</label><select id="col-' + idx + '" onchange="onCol(' + idx + ')">' + colOpts + '</select></div>' + '<div id="mod-wrap-' + idx + '"><label>Modello</label><select id="mod-' + idx + '" disabled onchange="onMod(' + idx + ')"><option value="">— Prima seleziona collezione —</option></select></div>' + '</div>' + '<div id="freetext-' + idx + '" style="display:none;margin-top:10px">' + '<label>Descrizione prodotto</label>' + '<input type="text" id="freeDesc-' + idx + '" placeholder="es. Testata custom in tessuto cliente, dimensione 180x120" onchange="onFreeDesc(' + idx + ', this.value)">' + '</div>' + '<div class="g2" style="margin-top:10px">' + '<div id="size-wrap-' + idx + '"><label>Misura</label><select id="size-' + idx + '" disabled onchange="onSize(' + idx + ')"><option value="">—</option></select></div>' + '<div id="var-wrap-' + idx + '" style="display:none"><label>Variante</label><select id="var-' + idx + '" onchange="onVar(' + idx + ')"><option value="">—</option></select></div>' + '</div>' + '<div id="fuori-ref-wrap-' + idx + '" style="display:none;margin-top:10px"><label>Misura di riferimento (per il prezzo base + 15%)</label><select id="fuori-ref-' + idx + '" onchange="onFuoriRef(' + idx + ')"><option value="">— Seleziona misura base —</option></select></div>' + '<div id="meas-wrap-' + idx + '" style="display:none;margin-top:10px"><label>Dimensioni effettive (cm)</label><input type="text" id="meas-' + idx + '" placeholder="es. 170x200" onchange="onMeas(' + idx + ', this.value)"></div>' + '<div class="g3" style="margin-top:10px">' + '<div><label>Qt&#224;</label><input type="number" id="qty-' + idx + '" value="1" min="1" onchange="onQty(' + idx + ', this.value)"></div>' + '<div><label>Sconto riga %</label><input type="number" id="disc-' + idx + '" value="0" min="0" max="100" onchange="onDisc(' + idx + ', this.value)"></div>' + '<div><label>Prezzo &#8364;</label><input type="number" id="custprice-' + idx + '" placeholder="—" min="0" step="1" onchange="onCustPrice(' + idx + ', this.value)"></div>' + '</div>' + '<div style="margin-top:10px"><label>Nota aggiuntiva (opzionale)</label><input type="text" id="note-' + idx + '" placeholder="es. tessuto, colore, misura speciale..." onchange="onNote(' + idx + ', this.value)"></div>' + '<div id="fuori-' + idx + '" class="fuori-note">&#9888; Fuori misura — prezzo +15% sulla misura pi&#249; simile</div>';
+var div = document.createElement('div');
+div.className = 'prow';
+div.id = 'pr-' + idx;
+div.innerHTML = html;
+document.getElementById('prodList').appendChild(div);
+refreshProdCategoryUI(idx);
+setTimeout(function() {
+div.style.transition = 'box-shadow .3s';
+div.style.boxShadow = '0 0 0 2px var(--accent)';
+setTimeout(function() {
+div.style.boxShadow = '';
+}, 600);
+}, 50);
+if (item && item.cat && item.name && !item.mag) {
+var colSel = document.getElementById('col-' + idx);
+var modSel = document.getElementById('mod-' + idx);
+if (colSel) {
+colSel.value = item.cat;
+prods[idx].col = item.cat;
+var mods = item.cat && L[ST.listino][item.cat] ? Object.keys(L[ST.listino][item.cat]) : [];
+var mOpts = '<option value="">— Seleziona modello —</option>';
+for (var mi = 0; mi < mods.length; mi++) mOpts += '<option value="' + mods[mi] + '">' + mods[mi] + '</option>';
+modSel.innerHTML = mOpts;
+modSel.disabled = false;
+modSel.value = item.name;
+if (modSel.value === item.name) {
+prods[idx].model = item.name;
+var freeWrap = document.getElementById('freetext-' + idx);
+var sizeWrap = document.getElementById('size-wrap-' + idx);
+var varWrap = document.getElementById('var-wrap-' + idx);
+if (freeWrap) freeWrap.style.display = 'none';
+if (sizeWrap) sizeWrap.style.display = '';
+var data = L[ST.listino][item.cat] && L[ST.listino][item.cat][item.name];
+if (data) {
+if (data.price !== undefined) {
+var sizeSel = document.getElementById('size-' + idx);
+if (sizeSel) {
+sizeSel.innerHTML = '<option value="__std__">Standard</option>';
+sizeSel.disabled = true;
+}
+prods[idx].size = '__std__';
+prods[idx].price = data.price;
+setDisp(idx, data.price, '');
+} else if (data.sizes) {
+var sizeSel2 = document.getElementById('size-' + idx);
+var skeys = Object.keys(data.sizes);
+var sopts2 = '<option value="">— Seleziona misura —</option>';
+for (var si = 0; si < skeys.length; si++) sopts2 += '<option value="' + skeys[si] + '">' + skeys[si] + '</option>';
+sopts2 += '<option value="__fuori__">Fuori misura (+15%)</option>';
+sopts2 += '<option value="__custom__">Custom (prezzo a richiesta)</option>';
+if (sizeSel2) {
+sizeSel2.innerHTML = sopts2;
+sizeSel2.disabled = false;
+}
+if (skeys.length === 1) {
+if (sizeSel2) sizeSel2.value = skeys[0];
+prods[idx].size = skeys[0];
+prods[idx].price = getPrice(data.sizes[skeys[0]], prods[idx].variant);
+setDisp(idx, prods[idx].price, '');
+}
+if (data.variants && varWrap) {
+varWrap.style.display = 'block';
+var varSel = document.getElementById('var-' + idx);
+if (varSel) {
+var vopts = '';
+for (var vi = 0; vi < data.variants.length; vi++) vopts += '<option value="' + data.variants[vi] + '">' + data.variants[vi] + '</option>';
+varSel.innerHTML = vopts;
+prods[idx].variant = data.variants[0];
+}
+}
+}
+}
+}
+}
+renderSum();
+} else {
+renderSum();
+}
+div.scrollIntoView({
+behavior: 'smooth',
+block: 'nearest'
+});
+}
+function removeProd(idx) {
+var el = document.getElementById('pr-' + idx);
+if (el) el.remove();
+prods[idx] = null;
+renderSum();
+}
+function onCol(idx) {
+var col = document.getElementById('col-' + idx).value;
+prods[idx].col = col;
+prods[idx].model = '';
+prods[idx].size = '';
+prods[idx].variant = '';
+prods[idx].price = 0;
+prods[idx].custom = false;
+prods[idx].fuoriRef = '';
+prods[idx].measure = '';
+var modSel = document.getElementById('mod-' + idx);
+var sizeWrap = document.getElementById('size-wrap-' + idx);
+var varWrap = document.getElementById('var-wrap-' + idx);
+var freeWrap = document.getElementById('freetext-' + idx);
+varWrap.style.display = 'none';
+document.getElementById('fuori-' + idx).style.display = 'none';
+var fr = document.getElementById('fuori-ref-wrap-' + idx);
+if (fr) fr.style.display = 'none';
+var mw = document.getElementById('meas-wrap-' + idx);
+if (mw) mw.style.display = 'none';
+if (col === '__FREE__') {
+modSel.innerHTML = '<option value="__free__">Prodotto custom</option>';
+modSel.disabled = true;
+sizeWrap.style.display = 'none';
+freeWrap.style.display = 'block';
+prods[idx].custom = true;
+prods[idx].model = '';
+prods[idx].size = 'custom';
+setDisp(idx, 0, 'Inserisci descrizione e prezzo');
+renderSum();
+return;
+}
+freeWrap.style.display = 'none';
+sizeWrap.style.display = '';
+modSel.disabled = false;
+var models = col ? Object.keys(L[ST.listino][col]) : [];
+var opts = '<option value="">— Seleziona modello —</option>';
+for (var i = 0; i < models.length; i++) {
+opts += '<option value="' + models[i] + '">' + models[i] + '</option>';
+}
+modSel.innerHTML = opts;
+document.getElementById('size-' + idx).innerHTML = '<option value="">—</option>';
+document.getElementById('size-' + idx).disabled = true;
+setDisp(idx, 0, '');
+renderSum();
+}
+function onMod(idx) {
+var col = prods[idx].col;
+var mod = document.getElementById('mod-' + idx).value;
+prods[idx].model = mod;
+prods[idx].size = '';
+prods[idx].variant = '';
+prods[idx].price = 0;
+var sizeSel = document.getElementById('size-' + idx);
+var varWrap = document.getElementById('var-wrap-' + idx);
+if (!mod || !col) {
+sizeSel.innerHTML = '<option value="">—</option>';
+return;
+}
+var data = L[ST.listino][col][mod];
+if (data.price !== undefined) {
+sizeSel.innerHTML = '<option value="__std__">Standard</option>';
+sizeSel.disabled = true;
+varWrap.style.display = 'none';
+prods[idx].size = '__std__';
+prods[idx].price = data.price;
+setDisp(idx, data.price, '');
+renderSum();
+return;
+}
+var sizeKeys = Object.keys(data.sizes);
+var sopts = '<option value="">— Seleziona misura —</option>';
+for (var i = 0; i < sizeKeys.length; i++) {
+sopts += '<option value="' + sizeKeys[i] + '">' + sizeKeys[i] + '</option>';
+}
+sopts += '<option value="__fuori__">Fuori misura (+15%)</option>';
+sopts += '<option value="__custom__">Custom (prezzo a richiesta)</option>';
+sizeSel.innerHTML = sopts;
+sizeSel.disabled = false;
+if (data.variants) {
+varWrap.style.display = 'block';
+var varSel = document.getElementById('var-' + idx);
+var vopts = '';
+for (var v = 0; v < data.variants.length; v++) {
+vopts += '<option value="' + data.variants[v] + '">' + data.variants[v] + '</option>';
+}
+varSel.innerHTML = vopts;
+prods[idx].variant = data.variants[0];
+} else {
+varWrap.style.display = 'none';
+prods[idx].variant = '';
+}
+setDisp(idx, 0, '');
+renderSum();
+}
+function onSize(idx) {
+var size = document.getElementById('size-' + idx).value;
+prods[idx].size = size;
+var fuoriNote = document.getElementById('fuori-' + idx);
+var measWrap = document.getElementById('meas-wrap-' + idx);
+var measEl = document.getElementById('meas-' + idx);
+var fuoriRefWrap = document.getElementById('fuori-ref-wrap-' + idx);
+if (fuoriRefWrap) fuoriRefWrap.style.display = 'none';
+if (size !== '__fuori__') prods[idx].fuoriRef = '';
+if (measWrap && size && size !== '__std__') {
+if (size === '__fuori__' || size === '__custom__') {
+if (measEl) measEl.value = '';
+prods[idx].measure = '';
+} else {
+var dimMatch = size.match(/(\d+x\d+(?:x\d+)?)/i);
+if (measEl) measEl.value = dimMatch ? dimMatch[1] : size;
+prods[idx].measure = measEl ? measEl.value : '';
+}
+measWrap.style.display = '';
+} else if (measWrap) {
+measWrap.style.display = 'none';
+if (measEl) measEl.value = '';
+prods[idx].measure = '';
+}
+if (size === '__custom__') {
+fuoriNote.style.display = 'none';
+prods[idx].price = 0;
+setDisp(idx, 0, 'Inserisci dimensioni + prezzo manualmente');
+renderSum();
+return;
+}
+if (size === '__fuori__') {
+fuoriNote.style.display = 'block';
+var data = L[ST.listino][prods[idx].col] && L[ST.listino][prods[idx].col][prods[idx].model];
+if (fuoriRefWrap && data && data.sizes) {
+var refSel = document.getElementById('fuori-ref-' + idx);
+if (refSel) {
+var keys = Object.keys(data.sizes);
+var opts = '<option value="">— Seleziona misura base —</option>';
+for (var i = 0; i < keys.length; i++) opts += '<option value="' + keys[i] + '">' + keys[i] + '</option>';
+refSel.innerHTML = opts;
+refSel.value = '';
+}
+fuoriRefWrap.style.display = '';
+}
+prods[idx].price = 0;
+setDisp(idx, 0, 'Seleziona misura di riferimento');
+renderSum();
+return;
+}
+fuoriNote.style.display = 'none';
+calcPrice(idx);
+}
+function onFuoriRef(idx) {
+var refSel = document.getElementById('fuori-ref-' + idx);
+var ref = refSel ? refSel.value : '';
+prods[idx].fuoriRef = ref;
+if (!ref) {
+prods[idx].price = 0;
+setDisp(idx, 0, 'Seleziona misura di riferimento');
+renderSum();
+return;
+}
+var p = calcFuori(idx);
+prods[idx].price = p;
+setDisp(idx, p, 'Fuori misura (+15% su ' + ref + ')');
+renderSum();
+}
+function onVar(idx) {
+prods[idx].variant = document.getElementById('var-' + idx).value;
+if (prods[idx].size === '__fuori__') {
+var p = calcFuori(idx);
+prods[idx].price = p;
+setDisp(idx, p, prods[idx].fuoriRef ? 'Fuori misura (+15% su ' + prods[idx].fuoriRef + ')' : 'Seleziona misura di riferimento');
+renderSum();
+} else {
+calcPrice(idx);
+}
+}
+function onQty(idx, val) {
+prods[idx].qty = parseInt(val) || 1;
+renderSum();
+}
+function onDisc(idx, val) {
+prods[idx].rowDisc = parseFloat(val) || 0;
+renderSum();
+}
+function onNote(idx, val) {
+prods[idx].desc = val;
+}
+function onFreeDesc(idx, val) {
+prods[idx].freeText = val;
+}
+function onCustPrice(idx, val) {
+prods[idx].price = parseFloat(val) || 0;
+renderSum();
+}
+function onMeas(idx, val) {
+prods[idx].measure = val;
+}
+var VMAP = {
+"Removable Cover": "RC",
+"Fixed Cover": "FC",
+"Tall Headboard": "TH",
+"Low Headboard": "LH",
+"On Legs": "OL",
+"On Wheels": "OW",
+"Light": "LI",
+"Warm": "WA"
+};
+function getPrice(sizeData, variant) {
+if (typeof sizeData === 'number') return sizeData;
+var k = VMAP[variant] || Object.keys(sizeData)[0];
+return sizeData[k] !== undefined ? sizeData[k] : Object.values(sizeData)[0];
+}
+function calcPrice(idx) {
+var p = prods[idx];
+if (!p || p.custom) return;
+if (!p.col || !p.model || !p.size || p.size === '__fuori__' || p.size === '__custom__') return;
+var data = L[ST.listino][p.col] && L[ST.listino][p.col][p.model];
+if (!data) return;
+if (data.price !== undefined) {
+p.price = data.price;
+setDisp(idx, p.price, '');
+renderSum();
+return;
+}
+var sd = data.sizes[p.size];
+if (sd === undefined) return;
+p.price = getPrice(sd, p.variant);
+setDisp(idx, p.price, '');
+renderSum();
+}
+function calcFuori(idx) {
+var p = prods[idx];
+var data = L[ST.listino][p.col] && L[ST.listino][p.col][p.model];
+if (!data || !data.sizes) return 0;
+var keys = Object.keys(data.sizes);
+if (!keys.length) return 0;
+if (!p.fuoriRef || !data.sizes[p.fuoriRef]) return 0;
+return Math.round(getPrice(data.sizes[p.fuoriRef], p.variant) * 1.15);
+}
+function setDisp(idx, price, note) {
+var el = document.getElementById('custprice-' + idx);
+if (!el) return;
+if (!price) {
+el.value = '';
+el.placeholder = note || '—';
+} else {
+el.value = price;
+el.placeholder = '—';
+}
+}
+function _currentDefaultCategory() {
+if (!ST.optionsMode || !ST.categories.length) return '';
+return ST.categories[0].id;
+}
+function toggleOptionsMode(on) {
+ST.optionsMode = !!on;
+document.getElementById('categoriesPanel').style.display = ST.optionsMode ? 'block' : 'none';
+if (ST.optionsMode && !ST.categories.length) {
+ST.categories.push({
+id: 'c' + Date.now(),
+name: 'Opzione A'
+});
+}
+renderCategories();
+prods.forEach(function(p, i) {
+if (p) refreshProdCategoryUI(i);
+});
+renderSum();
+}
+function renderCategories() {
+var c = document.getElementById('catList');
+if (!c) return;
+c.innerHTML = '';
+ST.categories.forEach(function(cat, i) {
+var row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:8px;align-items:center';
+row.innerHTML = '<input type="text" value="' + escHTML(cat.name) + '" placeholder="Nome opzione" style="flex:1" oninput="renameCategory(\'' + cat.id + '\',this.value)">' + '<button class="bsm del" onclick="removeCategory(\'' + cat.id + '\')" title="Rimuovi" style="margin:0;padding:7px 10px">&times;</button>';
+c.appendChild(row);
+});
+}
+function addCategory() {
+var n = String.fromCharCode(65 + ST.categories.length);
+ST.categories.push({
+id: 'c' + Date.now() + '-' + Math.floor(Math.random() * 1e3),
+name: 'Opzione ' + n
+});
+renderCategories();
+prods.forEach(function(p, i) {
+if (p) refreshProdCategoryUI(i);
+});
+renderSum();
+}
+function renameCategory(id, name) {
+var c = ST.categories.find(function(x) {
+return x.id === id;
+});
+if (c) {
+c.name = name;
+prods.forEach(function(p, i) {
+if (!p) return;
+var sel = document.getElementById('cat-' + i);
+if (sel) {
+var keep = sel.value;
+refreshProdCategoryUI(i);
+sel.value = keep || p.category || '';
+}
+});
+renderSum();
+}
+}
+function removeCategory(id) {
+ST.categories = ST.categories.filter(function(x) {
+return x.id !== id;
+});
+prods.forEach(function(p, i) {
+if (p && p.category === id) {
+p.category = '';
+refreshProdCategoryUI(i);
+}
+});
+renderCategories();
+renderSum();
+}
+function refreshProdCategoryUI(i) {
+var wrap = document.getElementById('cat-wrap-' + i);
+if (!wrap) return;
+if (!ST.optionsMode) {
+wrap.style.display = 'none';
+wrap.innerHTML = '';
+return;
+}
+wrap.style.display = 'block';
+var p = prods[i];
+var opts = '<option value="">— senza categoria —</option>';
+ST.categories.forEach(function(c) {
+var sel = p && p.category === c.id ? ' selected' : '';
+opts += '<option value="' + c.id + '"' + sel + '>' + escHTML(c.name) + '</option>';
+});
+wrap.innerHTML = '<label>Categoria / Opzione</label><select id="cat-' + i + '" onchange="prods[' + i + '].category=this.value;renderSum()">' + opts + '</select>';
+}
+function renderSum() {
+var active = prods.filter(function(p) {
+return p && p.price > 0;
+});
+var sl = document.getElementById('sumLines');
+var st = document.getElementById('sumTotal');
+if (!active.length) {
+sl.innerHTML = '<div class="empty">Nessun prodotto</div>';
+st.style.display = 'none';
+return;
+}
+var disc = parseFloat(document.getElementById('discPct').value) || 0;
+var discExtra = parseFloat(document.getElementById('discExtra').value) || 0;
+var iva = document.getElementById('ivaChk').checked;
+var html = '';
+var sub = 0;
+function lineLabel(p) {
+var lbl = p.freeText || p.model || 'Custom';
+if (p.measure) lbl += ' — ' + p.measure; else if (p.size && p.size !== '__std__' && p.size !== '__fuori__' && p.size !== 'custom' && p.size !== '__custom__') lbl += ' — ' + p.size;
+if (p.variant) lbl += ' (' + p.variant + ')';
+return lbl;
+}
+function lineRow(p) {
+var rd = p.rowDisc || 0;
+var lt = p.price * (p.qty || 1) * (1 - rd / 100);
+var lbl = lineLabel(p);
+return {
+lt: lt,
+html: '<div class="sline"><span class="slabel" style="max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escHTML(lbl) + '">' + escHTML(lbl) + '</span><span class="sval">&euro; ' + fmt(lt) + '</span></div>'
+};
+}
+function applyGlobalDiscs(x) {
+var t = x;
+if (disc > 0) t = t * (1 - disc / 100);
+if (discExtra > 0) t = t * (1 - discExtra / 100);
+return t;
+}
+if (ST.optionsMode && ST.categories.length) {
+var byCat = {};
+ST.categories.forEach(function(c) {
+byCat[c.id] = {
+name: c.name,
+items: [],
+sub: 0
+};
+});
+byCat['__none__'] = {
+name: 'Senza categoria',
+items: [],
+sub: 0
+};
+active.forEach(function(p) {
+var k = p.category && byCat[p.category] ? p.category : '__none__';
+var row = lineRow(p);
+byCat[k].items.push(row.html);
+byCat[k].sub += row.lt;
+sub += row.lt;
+});
+ST.categories.forEach(function(c) {
+var g = byCat[c.id];
+if (!g.items.length) return;
+html += '<div style="font-size:12.5px;font-weight:600;color:var(--accent);margin:12px 0 4px;padding-bottom:3px;border-bottom:1px solid var(--accent)">' + escHTML(g.name) + '</div>';
+html += g.items.join('');
+var optTotal = applyGlobalDiscs(g.sub);
+html += '<div class="sline" style="border-top:1px dashed var(--border)"><span class="slabel" style="font-weight:600">' + (document.documentElement.lang==='en'?'Total: ':'Totale: ') + escHTML(g.name) + '</span><span class="sval" style="font-weight:600">&euro; ' + fmt(optTotal) + '</span></div>';
+});
+if (byCat['__none__'].items.length) {
+html += '<div style="font-size:12.5px;font-weight:600;color:var(--grey);margin:12px 0 4px">Senza categoria</div>';
+html += byCat['__none__'].items.join('');
+}
+sl.innerHTML = html;
+st.style.display = 'block';
+document.getElementById('lbl-total').textContent = ST.lang === 'IT' ? 'Somma di tutte le opzioni' : 'Sum of all options';
+document.getElementById('val-total').textContent = '€ ' + fmt(applyGlobalDiscs(sub));
+document.getElementById('iva-line').style.display = 'none';
+document.getElementById('grand-block').style.display = 'none';
+return;
+}
+active.forEach(function(p) {
+var row = lineRow(p);
+sub += row.lt;
+html += row.html;
+});
+sl.innerHTML = html;
+st.style.display = 'block';
+var total = sub;
+if (disc > 0) {
+total = sub * (1 - disc / 100);
+sl.innerHTML += '<div class="sline"><span class="slabel">Sconto ' + disc + '%</span><span class="sval" style="color:#c0392b">&minus; &euro; ' + fmt(sub - total) + '</span></div>';
+}
+if (discExtra > 0) {
+var afterExtra = total * (1 - discExtra / 100);
+sl.innerHTML += '<div class="sline"><span class="slabel">Sconto aggiuntivo ' + discExtra + '%</span><span class="sval" style="color:#c0392b">&minus; &euro; ' + fmt(total - afterExtra) + '</span></div>';
+total = afterExtra;
+}
+var isIT = ST.lang === 'IT';
+document.getElementById('lbl-total').textContent = isIT ? 'Totale (IVA esclusa)' : 'Total (VAT excl.)';
+document.getElementById('val-total').textContent = '€ ' + fmt(total);
+var ivaLine = document.getElementById('iva-line');
+var grandBlock = document.getElementById('grand-block');
+if (iva) {
+var ivaAmt = total * .22;
+var grand = total + ivaAmt;
+ivaLine.style.display = 'block';
+ivaLine.textContent = 'IVA 22%: € ' + fmt(ivaAmt);
+grandBlock.style.display = 'block';
+document.getElementById('lbl-grand').textContent = isIT ? 'Totale IVA inclusa' : 'Total incl. VAT';
+document.getElementById('val-grand').textContent = '€ ' + fmt(grand);
+} else {
+ivaLine.style.display = 'none';
+grandBlock.style.display = 'none';
+}
+}
+function setVal(key, val, btn) {
+ST[key] = val;
+var tglId = 'tgl-' + (key === 'lang' ? 'lang' : key === 'listino' ? 'listino' : 'tipo');
+document.getElementById(tglId).querySelectorAll('.tbtn').forEach(function(b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+if (key === 'listino') {
+prods.forEach(function(p, i) {
+if (p) calcPrice(i);
+});
+renderSum();
+}
+}
+function stampaDaArchivio(id) {
+var e = archive.find(function(x) {
+return String(x.id) === String(id);
+});
+if (!e) {
+notify('Documento non trovato');
+return;
+}
+var lines = e.lines || [];
+var hasDetail = !!lines.length;
+if (!hasDetail) {
+lines = [ {
+desc: '(Voci non disponibili — archiviato senza dettaglio)',
+qty: 1,
+price: e.total || 0,
+disc: 0,
+net: e.total || 0,
+category: ''
+} ];
+}
+var tipo = e.tipo || 'Preventivo';
+var isProforma = tipo.toLowerCase().includes('forma');
+var isConferma = tipo.toLowerCase().includes('conferma');
+var isIT = (e.lang || 'IT') === 'IT';
+var docTitle = isConferma ? isIT ? 'CONFERMA D’ORDINE' : 'ORDER CONFIRMATION' : isProforma ? isIT ? 'PROFORMA' : 'PRO FORMA INVOICE' : isIT ? 'PREVENTIVO' : 'QUOTATION';
+var cliObj = clients.find(function(cx) {
+return cx.name === (e.client || '');
+});
+_renderLuminaAtelierPDF({
+isIT: isIT,
+docTitle: docTitle,
+docNum: e.num || e.sheet || '—',
+docDate: e.date || '—',
+cliName: e.client || '',
+cliAddr: e.addr || cliObj && cliObj.addr || '',
+notes: e.notes || '',
+iva: !!e.iva,
+disc: hasDetail ? +e.discPct || 0 : 0,
+discExtra: hasDetail ? +e.discExtra || 0 : 0,
+optionsMode: !!e.optionsMode,
+categories: e.categories || [],
+products: lines.map(function(l) {
+return {
+desc: l.desc || '',
+note: '',
+qty: l.qty || 1,
+price: l.price || 0,
+disc: l.disc || 0,
+net: l.net,
+category: l.category || ''
+};
+})
+});
+}
+function stampa() {
+var isIT = ST.lang === 'IT';
+var isProforma = ST.tipo === 'Proforma' || ST.tipo === 'Pro Forma';
+var isConferma = ST.tipo === 'Conferma';
+var cliName = document.getElementById('cliName').value || '';
+var cliAddr = document.getElementById('cliAddr').value || '';
+var docNum = document.getElementById('docNum').value || '—';
+var docDate = document.getElementById('docDate').value || '—';
+var notes = document.getElementById('notes').value || '';
+var disc = parseFloat(document.getElementById('discPct').value) || 0;
+var discExtra = parseFloat(document.getElementById('discExtra').value) || 0;
+var applyIva = document.getElementById('ivaChk').checked;
+var active = prods.filter(function(p) {
+return p && p.price > 0;
+});
+if (!active.length) {
+notify('Aggiungi almeno un prodotto');
+return;
+}
+var docTitle = isConferma ? isIT ? 'CONFERMA D’ORDINE' : 'ORDER CONFIRMATION' : isProforma ? isIT ? 'PROFORMA' : 'PRO FORMA INVOICE' : isIT ? 'PREVENTIVO' : 'QUOTATION';
+_renderLuminaAtelierPDF({
+isIT: isIT,
+docTitle: docTitle,
+docNum: docNum,
+docDate: docDate,
+cliName: cliName,
+cliAddr: cliAddr,
+notes: notes,
+iva: applyIva,
+disc: disc,
+discExtra: discExtra,
+optionsMode: !!ST.optionsMode,
+categories: ST.optionsMode ? ST.categories : [],
+products: active.map(function(p) {
+var rd = p.rowDisc || 0;
+var lt = p.price * (p.qty || 1) * (1 - rd / 100);
+var desc = p.freeText || p.model || (isIT ? 'Prodotto custom' : 'Custom product');
+if (p.measure) desc += ' — ' + p.measure; else if (p.size && p.size !== '__std__' && p.size !== '__fuori__' && p.size !== 'custom' && p.size !== '__custom__') desc += ' — ' + p.size;
+if (p.variant) desc += ' (' + p.variant + ')';
+return {
+desc: desc,
+note: p.desc || '',
+qty: p.qty || 1,
+price: p.price,
+disc: rd,
+net: lt,
+category: p.category || ''
+};
+})
+});
+}
+window.onload = function() {
+loadDB();
+_migrateArchiveDiscounts();
+document.body.style.overflow = '';
+prods = [];
+prodCount = 0;
+var pl = document.getElementById('prodList');
+if (pl) pl.innerHTML = '';
+var slEl = document.getElementById('sumLines');
+if (slEl) slEl.innerHTML = '<div class="empty">Nessun prodotto</div>';
+var stEl = document.getElementById('sumTotal');
+if (stEl) stEl.style.display = 'none';
+[ 'cliName', 'cliAddr', 'cliNote', 'notes' ].forEach(function(id) {
+var el = document.getElementById(id);
+if (el) el.value = '';
+});
+var sc = document.getElementById('selClient');
+if (sc) sc.value = '';
+var dp = document.getElementById('discPct');
+if (dp) dp.value = 0;
+var de = document.getElementById('discExtra');
+if (de) de.value = 0;
+var ic = document.getElementById('ivaChk');
+if (ic) ic.checked = false;
+var ivl = document.getElementById('iva-line');
+if (ivl) ivl.style.display = 'none';
+var gb = document.getElementById('grand-block');
+if (gb) gb.style.display = 'none';
+var docModal = document.getElementById('docModal');
+if (docModal) {
+docModal.style.display = 'none';
+docModal.classList.remove('open');
+var dmc = document.getElementById('docModalContent');
+if (dmc) dmc.innerHTML = '';
+}
+var editArchM = document.getElementById('editArchModal');
+if (editArchM) {
+editArchM.style.display = 'none';
+var eaLines = document.getElementById('ea-lines');
+if (eaLines) eaLines.innerHTML = '';
+var eaTp = document.getElementById('ea-total-preview');
+if (eaTp) eaTp.textContent = '€ 0';
+}
+var imp = document.getElementById('importArchModal');
+if (imp) imp.style.display = 'none';
+var clientEdit = document.getElementById('cliEditForm');
+if (clientEdit) clientEdit.style.display = 'none';
+ST.lang = 'IT';
+ST.listino = 'CASA';
+ST.tipo = 'Preventivo';
+ST.optionsMode = false;
+ST.categories = [];
+setActiveToggle('tgl-lang', 'IT');
+setActiveToggle('tgl-listino', 'CASA');
+setActiveToggle('tgl-tipo', 'Preventivo');
+var omChk = document.getElementById('optionsMode');
+if (omChk) omChk.checked = false;
+var catP = document.getElementById('categoriesPanel');
+if (catP) catP.style.display = 'none';
+var catL = document.getElementById('catList');
+if (catL) catL.innerHTML = '';
+var today = (new Date).toISOString().split('T')[0];
+document.getElementById('docDate').value = today;
+document.getElementById('docNum').value = nextDocNum();
+renderClientSel();
+renderProdGrid();
+document.addEventListener('keydown', function(e) {
+if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+e.preventDefault();
+salvaVersione();
+}
+});
+};
+function setActiveToggle(tglId, val) {
+var c = document.getElementById(tglId);
+if (!c) return;
+c.querySelectorAll('.tbtn').forEach(function(b) {
+b.classList.toggle('active', (b.dataset.v || b.textContent.trim()) === val);
+});
+}
+function nextDocNum() {
+var yr = (new Date).getFullYear();
+var yrStr = String(yr);
+var maxN = 0;
+archive.forEach(function(e) {
+var n = String(e.num || '');
+var m = n.match(new RegExp('^' + yrStr + '-(\\d{1,3})$'));
+if (m) {
+var v = parseInt(m[1], 10);
+if (v > maxN) maxN = v;
+}
+});
+if (maxN === 0) {
+var cnt = archive.filter(function(e) {
+return e.year === yr;
+}).length;
+maxN = cnt;
+}
+return yrStr + '-' + pad(maxN + 1);
+}
+var FI_CLIENTS = [ {
+"name": "Atelier Nord Ltd.",
+"addr": "Tigliostraße 128, 33950 München, Germany",
+"piva": "XX000000200",
+"tel": "+00 000 555 200",
+"email": "hello@atelier-nord-ltd.example"
+}, {
+"name": "Studio Aria Ltd.",
+"addr": "Magnoliastraße 142, 84991 Berlin, Germany",
+"piva": "XX000000201",
+"tel": "+00 000 555 201",
+"email": "hello@studio-aria-ltd.example"
+}, {
+"name": "Maison Lumière Ltd.",
+"addr": "Cedrostraße 156, 26949 München, Germany",
+"piva": "XX000000202",
+"tel": "+00 000 555 202",
+"email": "hello@maison-lumiere-ltd.example"
+}, {
+"name": "Hotel Miraluna Ltd.",
+"addr": "Carrer Verbena 148, 23091 Dubai, UAE",
+"piva": "XX000000203",
+"tel": "+00 000 555 203",
+"email": "hello@hotel-miraluna-ltd.example"
+}, {
+"name": "Northwind Homes Ltd.",
+"addr": "Calle Roveri 140, 48434 Monaco, Monaco",
+"piva": "XX000000204",
+"tel": "+00 000 555 204",
+"email": "hello@northwind-homes-ltd.example"
+} ];
+var FI_VENDOR_KEYWORDS = [ 'LUMINA ATELIER', 'CORRIERE', 'ENERGIA', 'TELEFONIA', 'BANCA', 'ASSICURAZIONI', 'UTENZE' ];
+var FI_MANUAL_ALIASES = {};
+function importInvoiceDeskClients(){off()}
+function toggleNewClientForm() {
+var f = document.getElementById('cliEditForm');
+if (f.style.display === 'none' || !f.style.display) {
+document.getElementById('cef-name').value = '';
+document.getElementById('cef-addr').value = '';
+document.getElementById('cef-disc').value = 0;
+document.getElementById('cef-note').value = '';
+document.getElementById('cef-listino').value = 'CASA';
+document.getElementById('cliEditTitle').textContent = 'Nuovo Cliente';
+f.style.display = 'block';
+document.getElementById('cef-name').focus();
+} else {
+f.style.display = 'none';
+}
+}
+function openEditClientForm(name) {
+var cx = clients.find(function(x) {
+return x.name === name;
+});
+if (!cx) return;
+document.getElementById('cef-name').value = cx.name;
+document.getElementById('cef-addr').value = cx.addr || '';
+document.getElementById('cef-disc').value = cx.disc || 0;
+document.getElementById('cef-note').value = cx.note || '';
+document.getElementById('cef-listino').value = cx.listino || 'CASA';
+document.getElementById('cliEditTitle').textContent = 'Modifica: ' + name;
+var f = document.getElementById('cliEditForm');
+f.style.display = 'block';
+f.scrollIntoView({
+behavior: 'smooth'
+});
+}
+function saveClientFromForm() {
+var name = (document.getElementById('cef-name').value || '').trim();
+if (!name) {
+notify('Inserisci il nome cliente');
+return;
+}
+var entry = {
+name: name,
+addr: (document.getElementById('cef-addr').value || '').trim(),
+disc: parseFloat(document.getElementById('cef-disc').value) || 0,
+listino: document.getElementById('cef-listino').value,
+note: (document.getElementById('cef-note').value || '').trim(),
+docs: 0,
+vol: 0,
+last: '',
+years: []
+};
+var ex = clients.findIndex(function(cx) {
+return cx.name.toLowerCase() === name.toLowerCase();
+});
+if (ex >= 0) {
+var old = clients[ex];
+entry.docs = old.docs;
+entry.vol = old.vol;
+entry.last = old.last;
+entry.years = old.years;
+clients[ex] = Object.assign({}, old, entry);
+notify('Cliente aggiornato ✓');
+} else {
+clients.push(entry);
+notify('Cliente aggiunto ✓');
+}
+LS.setItem('la_cli', JSON.stringify(clients));
+scheduleSave();
+renderClientSel();
+renderClienti();
+document.getElementById('cliEditForm').style.display = 'none';
+}
+function closeImportArch() {
+document.getElementById('importArchModal').style.display = 'none';
+}
+var _impLines = [];
+function openImportArchivio(){off()}
+var _pdfjsLoading = null;
+function archiviaEStampa() {
+var active = prods.filter(function(p) {
+return p && p.price > 0;
+});
+if (!active.length) {
+notify('Aggiungi almeno un prodotto');
+return;
+}
+archivia();
+setTimeout(function() {
+stampa();
+}, 200);
+}
+</script>
+<div id="docModal" style="display: none; position: fixed; inset: 0px; z-index: 900; background: rgba(10,10,10, 0.5);" onclick="closeDocModal()" class="">
+<div class="doc-modal-inner" onclick="event.stopPropagation()">
+<button onclick="closeDocModal()" style="position:absolute;top:18px;right:18px;background:none;border:none;font-size:22px;cursor:pointer;color:#bbb;line-height:1">×</button>
+<div id="docModalContent"></div>
+</div>
+</div>
+<div id="editArchModal" style="display: none; position: fixed; inset: 0px; background: rgba(0,0,0, 0.55); z-index: 3000; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 8px;" onclick="event.target===this&amp;&amp;closeEditArch()">
+<div style="background:var(--white);border-radius:4px;padding:28px 32px;max-width:920px;width:96%;margin:auto" onclick="event.stopPropagation()">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+<div>
+<div style="font-size:13px;font-weight:600;">Modifica preventivo</div>
+<div id="ea-banner" style="font-size:13px;color:var(--accent);margin-top:4px;display:none"></div>
+</div>
+<button onclick="closeEditArch()" style="background:none;border:none;font-size:22px;color:#bbb;cursor:pointer;line-height:1">×</button>
+</div>
+<div style="background:var(--cream);border:1px solid var(--border);padding:14px 16px;margin-bottom:14px">
+<div style="font-size:12.5px;font-weight:600;color:var(--grey);margin-bottom:10px">Impostazioni</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:end">
+<div>
+<label>Lingua</label>
+<div class="toggle" id="ea-tgl-lang">
+<button type="button" class="tbtn active" data-v="IT" onclick="eaSetToggle('lang','IT',this)">IT</button>
+<button type="button" class="tbtn" data-v="EN" onclick="eaSetToggle('lang','EN',this)">EN</button>
+</div>
+</div>
+<div>
+<label>Listino</label>
+<div class="toggle" id="ea-tgl-listino">
+<button type="button" class="tbtn accent" data-v="CASA" onclick="eaSetToggle('listino','CASA',this)">CASA</button>
+<button type="button" class="tbtn accent active" data-v="PRO" onclick="eaSetToggle('listino','PRO',this)">PRO</button>
+</div>
+</div>
+<div>
+<label>Tipo documento</label>
+<select id="ea-tipo">
+<option value="Preventivo">Preventivo</option>
+<option value="Proforma">Proforma</option>
+<option value="Pro Forma">Pro Forma</option>
+<option value="Conferma">Conferma</option>
+</select>
+</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+<div><label>N° documento</label><input type="text" id="ea-num" value=""></div>
+<div><label>Data</label><input type="date" id="ea-date" value=""></div>
+<div><label>Cliente</label><input type="text" id="ea-client" list="cli-datalist" value=""></div>
+<div style="grid-column:span 3"><label>Indirizzo</label><input type="text" id="ea-addr" placeholder="Via ..., Città"></div>
+</div>
+<input type="hidden" id="ea-id" value="">
+<div style="margin-top:18px;background:var(--cream);border:1px solid var(--border);padding:14px">
+<div style="font-size:13px;font-weight:600;color:var(--grey);margin-bottom:10px">Aggiungi dal catalogo</div>
+<div class="prod-catalog-tabs" id="eaCatalogTabs">
+<button type="button" class="prod-catalog-tab" onclick="eaShowProdTab('mattresses',this)">Materassi</button>
+<button type="button" class="prod-catalog-tab" onclick="eaShowProdTab('beds',this)">Letti</button>
+<button type="button" class="prod-catalog-tab" onclick="eaShowProdTab('topper',this)">Topper</button>
+<button type="button" class="prod-catalog-tab" onclick="eaShowProdTab('extras',this)">Extra</button>
+</div>
+<input type="text" id="eaProdSearch" placeholder="Cerca prodotto..." style="margin-bottom:10px" oninput="eaRenderProdGrid()">
+<div id="eaProdGrid" class="prod-grid" style="max-height:170px"></div>
+</div>
+<div style="margin-top:22px">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+<span style="font-size:13px;font-weight:600;">Voci / Prodotti</span>
+<div style="display:flex;gap:8px;align-items:center">
+<span style="font-size:12.5px;color:var(--grey);">Tot. righe:</span>
+<strong id="ea-total-preview" style="font-family:'Newsreader',serif;font-size:18px;color:var(--black)">€ 0</strong>
+<button type="button" class="bsm" onclick="eaAddLine()" style="font-size:13px;padding:6px 12px;margin:0">+ Aggiungi riga vuota</button>
+</div>
+</div>
+<div id="ea-cat-bar" style="display:none;margin-bottom:10px;padding:10px 12px;background:rgba(59,110,92,.06);border:1px dashed var(--accent);font-size:13px;color:var(--accent);line-height:1.5"></div>
+<div id="ea-col-headers" style="display: grid; grid-template-columns: 1fr 86px 46px 80px 50px 80px 22px; gap: 6px; align-items: center; padding: 6px 0px; border-bottom: 1px solid var(--border); font-size:12.5px; font-weight: 600;   color: var(--grey);"><span>Descrizione</span><span>Misura</span><span style="text-align:center">Q.tà</span><span style="text-align:right">Listino €</span><span style="text-align:center">Sc. %</span><span style="text-align:right">Netto €</span><span></span></div>
+<div id="ea-lines" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
+</div>
+<div style="margin-top:18px">
+<label>Note / Condizioni</label>
+<textarea id="ea-notes" placeholder="es. Consegna 8 settimane. Acconto 30% all'ordine."></textarea>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
+<div>
+<label>Sconto globale %</label>
+<input type="number" id="ea-discpct" value="0" min="0" max="100" step="0.1" oninput="eaRecalc()">
+</div>
+<div>
+<label>Sconto aggiuntivo %</label>
+<input type="number" id="ea-discextra" value="0" min="0" max="100" step="0.1" oninput="eaRecalc()">
+</div>
+<div>
+<label>IVA</label>
+<div style="display:flex;align-items:center;gap:10px;padding:9px 0">
+<input type="checkbox" id="ea-iva" onchange="eaRecalc()">
+<label style="margin:0;cursor:pointer" for="ea-iva">IVA 22%</label>
+</div>
+</div>
+</div>
+<div style="margin-top:14px;padding:14px 16px;background:var(--cream);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:13px;font-weight:600;">Totale finale documento</span>
+<div style="text-align:right">
+<div id="ea-grand-preview" style="font-family:'Newsreader',serif;font-size:28px;font-weight:300">€ 0</div>
+<div id="ea-iva-line" style="font-size:13px;color:var(--grey);display:none"></div>
+<div id="ea-grand-iva-line" style="font-family:'Newsreader',serif;font-size:16px;display:none"></div>
+</div>
+</div>
+<div style="margin-top:22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+<button type="button" class="btn btn-out" onclick="closeEditArch()" style="width:auto;padding:10px 22px;font-size:13px">Annulla</button>
+<button type="button" class="btn btn-out" onclick="saveEditArchAndPrint()" style="width:auto;padding:10px 22px;font-size:13px">Salva + PDF</button>
+<button type="button" class="btn btn-accent" onclick="saveEditArch()" style="width:auto;padding:10px 24px;font-size:13px">Salva modifiche</button>
+</div>
+</div>
+</div>
+</body></html>

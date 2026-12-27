@@ -1,0 +1,3203 @@
+<html lang="it"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina Atelier — Magazzino</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Figtree:wght@300;400;500;600;800&display=swap');
+:root {
+--nero:#0a0a0a; --oro:#3f7561; --oro-c:#4f9279; --oro-s:#2d5446;
+--bianco:#f1f2f2; --gc:#e2e5e4; --gm:#b6bebb; --gs:#626966;
+--sfondo:#eaeceb; --card:#f7f8f8; --rosso:#8b2020; --verde:#2d5a3d; --arancio:#b8590a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--sfondo);color:var(--nero);font-family:'Figtree',sans-serif;font-weight:300;font-size:14.5px;min-height:100vh;}
+.header{background:var(--nero);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--oro-s);}
+.brand{font-family:'Newsreader',serif;font-size:22px;font-weight:300;color:var(--bianco);}
+.brand span{color:var(--oro);font-style:italic;}
+.hsub{font-size:13px;color:var(--gm);}
+.tabs{background:var(--nero);display:flex;border-top:1px solid #1a1a1a;}
+.tab{padding:11px 24px;font-size:13px;color:var(--gm);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;font-family:'Figtree',sans-serif;font-weight:400;background:none;border-top:none;border-left:none;border-right:none;}
+.tab:hover{color:var(--oro-c);}
+.tab.active{color:var(--oro);border-bottom-color:var(--oro);}
+.main{padding:24px 28px;max-width:1400px;margin:0 auto;}
+.panel{display:none;}.panel.active{display:block;}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.search-wrap{flex:1;min-width:200px;max-width:320px;display:flex;align-items:center;background:var(--card);border:1px solid var(--gc);padding:7px 11px;gap:8px;}
+.search-wrap input{border:none;background:none;font-family:'Figtree',sans-serif;font-size:14px;font-weight:300;color:var(--nero);outline:none;flex:1;}
+.search-wrap input::placeholder{color:var(--gm);}
+select{background:var(--card);border:1px solid var(--gc);padding:7px 11px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:300;color:var(--nero);outline:none;cursor:pointer;}
+select:focus{border-color:var(--oro);}
+.btn{padding:7px 18px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .2s;}
+.btn-accent{background:var(--oro);color:var(--nero);}
+.btn-accent:hover{background:var(--oro-c);}
+.btn-out{background:none;color:var(--gs);border:1px solid var(--gm);}
+.btn-out:hover{border-color:var(--oro);color:var(--oro);}
+.btn-red{background:none;color:var(--rosso);border:1px solid var(--rosso);}
+.btn-red:hover{background:var(--rosso);color:#fff;}
+.btn-sm{padding:3px 9px;font-size:13px;}
+.stats{display:flex;gap:2px;margin-bottom:20px;}
+.stat{flex:1;background:var(--card);border:1px solid var(--gc);border-top:2px solid var(--oro);padding:12px 16px;}
+.stat-l{font-size:12.5px;color:var(--gs);margin-bottom:5px;}
+.stat-v{font-family:'Newsreader',serif;font-size:20px;font-weight:400;}
+.loc-section{margin-bottom:28px;}
+.loc-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--oro-s);}
+.loc-title{font-family:'Newsreader',serif;font-size:18px;font-weight:400;font-style:italic;}
+.loc-badge{font-size:12.5px;background:var(--nero);color:var(--oro);padding:3px 9px;}
+.loc-tot{margin-left:auto;font-size:13px;color:var(--gs);}
+.loc-tot strong{color:var(--oro-s);font-weight:500;}
+.tw{background:var(--card);border:1px solid var(--gc);overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead th{background:#111;color:var(--gm);font-size:12.5px;font-weight:500;padding:9px 12px;text-align:left;white-space:nowrap;border-right:1px solid #1f1f1f;}
+thead th:last-child{border-right:none;}
+tbody tr{border-bottom:1px solid var(--gc);transition:background .15s;}
+tbody tr:hover{background:#eff1f0;}
+tbody td{padding:9px 12px;vertical-align:middle;border-right:1px solid var(--gc);font-size:14px;}
+tbody td:last-child{border-right:none;}
+.tac{text-align:center;}.tar{text-align:right;}
+.fw5{font-weight:500;}.italic{font-style:italic;color:var(--gs);}
+.cat-badge{display:inline-block;font-size:12.5px;padding:2px 7px;font-weight:500;}
+.cat-letto{background:#e8f0ed;color:#2d5a3d;}.cat-materasso{background:#e6eae9;color:#254539;}
+.cat-topper{background:#e8e4f0;color:#4a3d7a;}.cat-accessori{background:#f0e8e8;color:#7a3d3d;}
+.cat-arredi{background:#e4e8f0;color:#3d4d7a;}.cat-coperte{background:#ebedec;color:#7a5040;}
+.cat-lenzuola{background:#eaf0e8;color:#3d6040;}
+.f-labnord{background:#e8f0ed;color:#1a4a30;font-size:12.5px;padding:1px 7px;font-weight:500;display:inline-block;}
+.f-labsud{background:#e8e0f0;color:#3d1a6a;font-size:12.5px;padding:1px 7px;font-weight:500;display:inline-block;}
+.f-altro{background:#e6eae9;color:#172b23;font-size:12.5px;padding:1px 7px;font-weight:500;display:inline-block;}
+.alert-row td{background:#fff5f5;}
+.empty{text-align:center;padding:48px;color:var(--gm);font-size:14px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,10,10,.6);z-index:1000;align-items:center;justify-content:center;}
+.overlay.show{display:flex;}
+.modal{background:var(--card);border:1px solid var(--gc);border-top:3px solid var(--oro);width:500px;max-width:95vw;max-height:90vh;overflow-y:auto;padding:28px;}
+.modal-title{font-family:'Newsreader',serif;font-size:20px;font-weight:400;margin-bottom:22px;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+.fg-full{grid-column:1/-1;}
+.fl{font-size:12.5px;color:var(--gs);font-weight:500;margin-bottom:5px;display:block;}
+.fi{background:var(--sfondo);border:1px solid var(--gc);padding:8px 11px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:300;color:var(--nero);outline:none;width:100%;}
+.fi:focus{border-color:var(--oro);}
+.ma{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+.save-dot{width:8px;height:8px;border-radius:50%;background:var(--gm);display:inline-block;margin-right:6px;transition:background .3s;}
+.save-dot.saved{background:var(--verde);}
+.save-dot.unsaved{background:var(--rosso);animation:pulse .9s infinite;}
+.save-dot.saving{background:var(--arancio);}
+.save-dot.linked{background:var(--verde);}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.toast{position:fixed;bottom:28px;right:28px;background:var(--nero);color:var(--oro);padding:11px 22px;font-size:13px;border-left:3px solid var(--oro);z-index:2000;transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px;}
+.dash-card{background:var(--card);border:1px solid var(--gc);border-top:3px solid var(--oro);padding:18px 20px;}
+.dash-card-title{font-size:12.5px;color:var(--gs);margin-bottom:12px;}
+.dash-kpi{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+.kpi-item{flex:1;min-width:80px;}
+.kpi-lbl{font-size:12.5px;color:var(--gm);margin-bottom:3px;}
+.kpi-val{font-family:'Newsreader',serif;font-size:22px;font-weight:400;}
+.dash-alert-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--gc);font-size:13px;}
+.dash-alert-row:last-child{border-bottom:none;}
+.dash-alert-name{flex:1;color:var(--nero);}
+.dash-alert-qty{color:var(--rosso);font-weight:500;white-space:nowrap;}
+.dash-mov-row{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--gc);font-size:13px;}
+.dash-mov-row:last-child{border-bottom:none;}
+.dash-empty{font-size:13px;color:var(--gm);padding:8px 0;}
+.qty-ctrl{display:flex;align-items:center;gap:4px;}
+.qty-btn{background:none;border:1px solid var(--gc);color:var(--gs);width:20px;height:20px;font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:all .15s;}
+.qty-btn:hover{border-color:var(--oro);color:var(--oro);}
+.log-entry{padding:9px 0;border-bottom:1px solid var(--gc);display:flex;gap:14px;align-items:baseline;}
+.log-date{font-size:13px;color:var(--gm);min-width:78px;}
+.log-badge-s{font-size:12.5px;padding:2px 8px;background:var(--nero);color:var(--oro);}
+.log-badge-c{font-size:12.5px;padding:2px 8px;background:var(--verde);color:#fff;}
+.modal-wide{width:780px;max-width:96vw;}
+.db-badge{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:2px 7px;background:#e6eae9;color:#254539;font-weight:500;cursor:pointer;border:1px solid #51967d;transition:all .15s;}
+.db-badge:hover{background:#4f9279;color:var(--nero);}
+.db-badge.db-empty{background:#f5f5f5;color:var(--gm);border-color:var(--gc);}
+.db-badge.db-empty:hover{background:var(--gc);color:var(--gs);}
+.db-badge.db-linked{background:#e8f2ed;color:#1a5a38;border-color:#9ecab0;}
+.db-badge.db-linked:hover{background:#c8e6d4;color:#0e3d24;}
+.db-readonly-notice{background:#e8f2ed;border:1px solid #9ecab0;border-left:3px solid #2d7a50;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.db-readonly-notice-text{font-size:13px;color:#1a5a38;}
+.db-readonly-notice-text strong{font-weight:600;display:block;margin-bottom:2px;font-size:14px;}
+.db-row{display:grid;grid-template-columns:1fr 90px 60px 80px 90px 32px;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--gc);}
+.db-row-head{font-size:12.5px;color:var(--gs);font-weight:500;}
+.db-select{background:var(--sfondo);border:1px solid var(--gc);padding:5px 8px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:300;color:var(--nero);outline:none;width:100%;}
+.db-select:focus{border-color:var(--oro);}
+.db-input{background:var(--sfondo);border:1px solid var(--gc);padding:5px 8px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:300;color:var(--nero);outline:none;width:100%;text-align:right;}
+.db-input:focus{border-color:var(--oro);}
+.db-cost-bar{background:#111;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin:14px 0;}
+.db-cost-label{font-size:13px;color:var(--gm);}
+.db-cost-val{font-family:'Newsreader',serif;font-size:22px;color:var(--oro);}
+.db-stock-ok{color:var(--verde);font-weight:500;}
+.db-stock-warn{color:var(--rosso);font-weight:500;}
+.db-suggest{background:var(--sfondo);border:1px solid var(--gc);padding:5px 10px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:300;color:var(--nero);outline:none;cursor:pointer;max-width:240px;}
+.db-suggest:focus{border-color:var(--oro);}
+.db-section-title{font-size:13px;color:var(--gs);margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--gc);}
+.cat-section{margin-bottom:32px;}
+.cat-section-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--oro-s);}
+.cat-section-title{font-family:'Newsreader',serif;font-size:18px;font-weight:400;font-style:italic;}
+.cat-section-badge{font-size:12.5px;background:var(--nero);color:var(--oro);padding:3px 9px;}
+.prod-card{background:var(--card);border:1px solid var(--gc);border-left:3px solid var(--oro-s);margin-bottom:6px;transition:border-color .15s;}
+.prod-card:hover{border-left-color:var(--oro);}
+.prod-card-head{display:grid;grid-template-columns:1fr 120px 160px 80px 120px;align-items:center;padding:11px 14px;gap:12px;cursor:pointer;}
+.prod-card-name{font-weight:500;font-size:14.5px;}
+.prod-card-cat{font-size:12.5px;padding:2px 7px;font-weight:500;}
+.prod-card-cat-m{background:#e6eae9;color:#254539;}
+.prod-card-cat-t{background:#e8e4f0;color:#4a3d7a;}
+.prod-card-cat-b{background:#e4e8f0;color:#3d4d7a;}
+.prod-card-sizes{display:flex;gap:5px;flex-wrap:wrap;}
+.size-pip{font-size:12.5px;padding:2px 6px;background:var(--sfondo);border:1px solid var(--gc);color:var(--gs);}
+.size-pip.has-data{background:#e8f0ed;border-color:#9ec4b0;color:#1a4a30;}
+.prod-card-cost{font-size:13px;color:var(--gs);}
+.prod-card-cost strong{color:var(--oro-s);font-weight:500;}
+.prod-card-actions{display:flex;gap:6px;justify-content:flex-end;}
+.prod-expand{display:none;border-top:1px solid var(--gc);background:var(--sfondo);}
+.prod-expand.open{display:block;}
+.size-tabs{display:flex;border-bottom:1px solid var(--gc);background:#f1f2f2;}
+.size-tab{padding:8px 18px;font-size:13px;cursor:pointer;border:none;background:none;color:var(--gs);font-family:'Figtree',sans-serif;font-weight:400;border-bottom:2px solid transparent;transition:all .15s;}
+.size-tab:hover{color:var(--oro);}
+.size-tab.active{color:var(--oro);border-bottom-color:var(--oro);background:var(--card);}
+.size-panel{display:none;padding:16px;}.size-panel.active{display:block;}
+.mp-cost-total{display:flex;align-items:center;gap:16px;padding:10px 14px;background:#111;margin-top:12px;}
+.mp-cost-lbl{font-size:12.5px;color:var(--gm);}
+.mp-cost-num{font-family:'Newsreader',serif;font-size:19px;color:var(--oro);}
+.mp-cost-mult{font-size:13px;color:var(--gm);}
+.inline-db-row{display:grid;grid-template-columns:1fr 80px 50px 70px 80px 26px;gap:5px;align-items:center;padding:4px 0;border-bottom:1px solid var(--gc);}
+.inline-db-row-head{font-size:12.5px;color:var(--gs);font-weight:500;}
+.note-input{background:var(--sfondo);border:1px solid var(--gc);padding:5px 8px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:300;color:var(--nero);outline:none;width:100%;}
+.note-input:focus{border-color:var(--oro);}
+.moltiplicatori-bar{display:flex;gap:8px;align-items:center;padding:8px 0;flex-wrap:wrap;}
+.molt-item{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--gs);}
+.molt-item label{font-size:12.5px;color:var(--gm);}
+.molt-input{width:68px;background:var(--sfondo);border:1px solid var(--gc);padding:4px 7px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;color:var(--nero);outline:none;text-align:center;}
+.molt-input:focus{border-color:var(--oro);}
+.modal-xl{width:980px;}
+.docs-intro{font-size:13px;color:var(--gs);background:var(--card);border:1px solid var(--gc);border-left:3px solid var(--oro);padding:8px 12px;margin-bottom:14px;}
+.docs-intro b{color:var(--oro-s);font-weight:600;}
+.qtr-bar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px;}
+.qtr-btn{padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:1px solid var(--gc);color:var(--gs);font-family:'Figtree',sans-serif;transition:all .15s;}
+.qtr-btn:hover{border-color:var(--oro);color:var(--oro-s);}
+.qtr-btn.active{background:var(--nero);color:var(--oro);border-color:var(--nero);}
+.qtr-btn small{display:block;font-size:12px;color:var(--gm);margin-top:2px;}
+.qtr-btn.active small{color:var(--oro-c);}
+.ord-row td{font-size:14px;}
+.ord-num{font-weight:600;white-space:nowrap;}
+.ord-row td:first-child{white-space:nowrap;}
+.ord-link{cursor:pointer;}
+.ord-link:hover .ord-num{color:var(--oro-s);text-decoration:underline;}
+.st-badge{font-size:12.5px;padding:2px 8px;font-weight:600;display:inline-block;white-space:nowrap;}
+.st-bozza{background:#e6e9e8;color:#626966;}
+.st-inviato{background:#e4e8f0;color:#3d4d7a;}
+.st-consegnato{background:#e8f0ed;color:#1a5a38;}
+.st-annullato{background:#f0e2e2;color:#8b2020;}
+.tp-badge{font-size:12.5px;padding:1px 7px;font-weight:600;display:inline-block;}
+.tp-acquisto{background:#eef1e8;color:#4a5a2d;}
+.tp-lavorazione{background:#efe8f2;color:#5a3d6a;}
+.pay-dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;}
+.pay-pagato{background:var(--verde);}
+.pay-attesa{background:var(--arancio);}
+.pay-scaduto{background:var(--rosso);}
+.row-scaduto td{background:#fdf3f3;}
+.row-storico td{opacity:.78;}
+.mini-act{background:none;border:1px solid var(--gm);color:var(--gs);font-size:12.5px;padding:3px 8px;cursor:pointer;font-weight:500;font-family:'Figtree',sans-serif;transition:all .15s;}
+.mini-act:hover{border-color:var(--oro);color:var(--oro-s);}
+.mini-act.danger:hover{border-color:var(--rosso);color:var(--rosso);}
+.oe-head{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+.oe-sec-title{font-size:13px;color:var(--oro-s);font-weight:600;margin:18px 0 8px;border-bottom:1px solid var(--oro-s);padding-bottom:5px;}
+.oe-righe-head,.oe-riga{display:grid;grid-template-columns:1fr 62px 52px 82px 92px 158px 28px;gap:6px;align-items:center;}
+.oe-righe-head{font-size:12.5px;color:var(--gs);font-weight:600;padding-bottom:5px;}
+.oe-riga{padding:4px 0;border-bottom:1px solid var(--gc);}
+.oe-pag-head,.oe-pag{display:grid;grid-template-columns:1fr 100px 110px 110px 110px 70px 30px;gap:6px;align-items:center;}
+.oe-pag-head{font-size:12.5px;color:var(--gs);font-weight:600;padding-bottom:5px;}
+.oe-pag{padding:4px 0;border-bottom:1px solid var(--gc);}
+.oe-in{background:var(--sfondo);border:1px solid var(--gc);padding:6px 8px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:300;color:var(--nero);outline:none;width:100%;}
+.oe-in:focus{border-color:var(--oro);}
+.oe-tot-bar{display:flex;gap:20px;justify-content:flex-end;align-items:center;background:#111;padding:12px 18px;margin-top:14px;flex-wrap:wrap;}
+.oe-tot-lbl{font-size:12.5px;color:var(--gm);}
+.oe-tot-num{font-family:'Newsreader',serif;font-size:19px;color:var(--bianco);}
+.oe-tot-num.accent{color:var(--oro);}
+.oe-riga-distinta{background:var(--sfondo);border:1px dashed var(--gm);padding:8px 10px;margin:2px 0 8px;}
+.oe-dist-row{display:grid;grid-template-columns:1fr 70px 50px 26px;gap:6px;align-items:center;padding:2px 0;}
+.riga-spesa .oe-in:first-child{font-style:italic;}
+.nuclei-row{display:grid;grid-template-columns:1fr 80px 50px 70px 80px 26px;gap:5px;align-items:center;padding:6px 8px;background:#e9eeec;border:1px solid var(--oro-c);margin-bottom:4px;}
+.nuclei-row .ml-name{font-weight:600;font-size:13px;color:var(--oro-s);}
+.nuclei-badge{font-size:12px;background:var(--oro-s);color:#fff;padding:1px 6px;margin-left:6px;}
+.pdf-drop{border:2px dashed var(--gm);background:var(--sfondo);padding:34px;text-align:center;cursor:pointer;transition:all .2s;}
+.pdf-drop:hover,.pdf-drop.drag{border-color:var(--oro);background:#eaefed;}
+.pdf-drop-icon{font-size:30px;color:var(--oro-s);margin-bottom:8px;}
+.pdf-step{display:flex;gap:8px;align-items:center;margin-bottom:14px;font-size:13px;color:var(--gm);}
+.pdf-step b{color:var(--oro-s);}
+.pdf-raw{background:#0e0e0e;color:#b2bab7;font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:12px;max-height:180px;overflow:auto;white-space:pre-wrap;line-height:1.45;}
+.pi-banner{padding:9px 12px;font-size:13px;margin-bottom:12px;border-left:3px solid var(--oro);background:#eaefed;color:var(--oro-s);}
+.scad-soon{color:var(--arancio);font-weight:600;}
+.scad-late{color:var(--rosso);font-weight:600;}
+.dash-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:8px;}
+.hero-tile{background:var(--nero);padding:18px 20px;cursor:pointer;border-top:2px solid var(--oro);transition:background .15s;}
+.hero-tile:hover{background:#171717;}
+.hero-lbl{font-size:12.5px;color:var(--gm);margin-bottom:9px;}
+.hero-val{font-family:'Newsreader',serif;font-size:29px;font-weight:400;color:var(--bianco);line-height:1;}
+.hero-sub{font-size:13px;color:var(--gs);margin-top:9px;line-height:1.5;}
+.hero-tile.alert{border-top-color:var(--rosso);}
+.hero-tile.alert .hero-val{color:#e0a890;}
+.dash-sec{font-family:'Newsreader',serif;font-size:19px;font-weight:400;font-style:italic;margin:26px 0 10px;}
+.dash-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.dash-list-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--gc);font-size:14px;}
+.dash-list-row:last-child{border-bottom:none;}
+.dash-list-row .dl-main{flex:1;}
+.dash-list-row .dl-sub{font-size:13px;color:var(--gm);}
+.bar-track{height:7px;background:var(--gc);overflow:hidden;}
+.bar-fill{height:100%;background:var(--oro);}
+.tab.active,.log-badge-s,.loc-badge,.cat-section-badge,.mp-cost-num,.qtr-btn.active{color:#b9d6ca!important}.btn-accent{color:#fff!important}.hero-sub{color:#97a19d!important}:root{--gm:#838d89;--oro-s:#5f8f7c}</style>
+<style>#save-label,#save-dot,#saveDot,#saveLabel,.save-status{display:none!important}button,.btn,.tbtn,.bsm{letter-spacing:0!important}
+.toast{color:#fff!important;font-size:15px!important;padding:14px 20px!important;border-radius:6px}body{padding-bottom:70px}
+@media(max-width:720px){.header{padding:12px 16px}.header .htag,.header>div:nth-child(2){white-space:nowrap}.tabs{overflow-x:auto;scrollbar-width:none}.tabs>*{flex:none;white-space:nowrap}
+.dash-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-tile{padding:14px;min-width:0}.hero-val{font-size:21px!important;white-space:nowrap}.dash-2col,.dash-grid{grid-template-columns:minmax(0,1fr)}.dash-card{min-width:0}
+.prod-card-head{grid-template-columns:minmax(0,1fr) auto!important;row-gap:4px}.fg,.oe-head{grid-template-columns:minmax(0,1fr)}.oe-righe-head,.oe-riga,.oe-pag-head,.oe-pag,.db-row,.inline-db-row,.nuclei-row,.oe-dist-row{min-width:620px}.prod-card-body,.oe-body,.modal{overflow-x:auto}}
+@media(max-width:720px){.stats{flex-wrap:wrap!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.stat{min-width:0!important}}
+</style><meta name="robots" content="noindex"><meta name="author" content="Kutay Uysaler"><style>@media print{body{display:none!important}}</style></head>
+<body>
+<script>if(!/^(kutayuysaler\.github\.io|127\.0\.0\.1|localhost)$/.test(location.hostname)){location.replace('https://kutayuysaler.github.io/');throw 0}var _m={},LS={getItem:function(k){return k in _m?_m[k]:null},setItem:function(k,v){_m[k]=''+v},removeItem:function(k){delete _m[k]}};</script>
+<script id="lasnap">window.__SNAP__={"oggetti": {"items": [{"id": 1, "desc": "Lampada da terra", "misura": "", "cat": "arredi", "loc": "Showroom", "qty": 1, "val": 240, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}, {"id": 2, "desc": "Comodino di prova", "misura": "", "cat": "arredi", "loc": "Atelier", "qty": 2, "val": 95, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}, {"id": 3, "desc": "Piedino in quercia", "misura": "", "cat": "accessori", "loc": "Atelier", "qty": 16, "val": 7, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}, {"id": 4, "desc": "Pannello campioni", "misura": "", "cat": "arredi", "loc": "Showroom", "qty": 6, "val": 130, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}, {"id": 5, "desc": "Specchio tondo", "misura": "90x90", "cat": "arredi", "loc": "Showroom", "qty": 1, "val": 210, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}, {"id": 6, "desc": "Panca da esposizione", "misura": "", "cat": "arredi", "loc": "Showroom", "qty": 1, "val": 380, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}, {"id": 7, "desc": "Materasso Pebble 160", "misura": "160x200", "cat": "materasso", "loc": "Showroom", "qty": 3, "val": 610, "note": "giac.", "distinta": [], "linkedCatalogo": {"prodId": "dc1", "size": 160}}, {"id": 8, "desc": "Materasso Fern 180", "misura": "180x200", "cat": "materasso", "loc": "Atelier", "qty": 2, "val": 820, "note": "giac.", "distinta": [], "linkedCatalogo": {"prodId": "dc2", "size": 180}}, {"id": 9, "desc": "Topper Cotone 160", "misura": "160x200", "cat": "materasso", "loc": "altro", "qty": 4, "val": 170, "note": "giac.", "distinta": [], "linkedCatalogo": {"prodId": "dc5", "size": 160}}, {"id": 10, "desc": "Coperta in cotone", "misura": "200x220", "cat": "coperte", "loc": "altro", "qty": 6, "val": 75, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}, {"id": 11, "desc": "Lenzuola in percalle", "misura": "matrimoniale", "cat": "lenzuola", "loc": "altro", "qty": 10, "val": 64, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}, {"id": 12, "desc": "Testiera in velluto", "misura": "180", "cat": "letto", "loc": "Showroom", "qty": 1, "val": 430, "note": "inv. 2025", "distinta": [], "linkedCatalogo": null}], "nextId": 13}, "mp": {"items": [{"id": "mp1", "nome": "Falda di cotone", "loc": "labnord", "cat": "fibra", "unita": "sqm", "qty": 20, "prezzo": 6, "soglia": 20, "codice": "", "note": "", "qtyIniziale": 20}, {"id": "mp2", "nome": "Fibra di cocco", "loc": "labnord", "cat": "fibra", "unita": "sqm", "qty": 10, "prezzo": 7, "soglia": 20, "codice": "", "note": "", "qtyIniziale": 10}, {"id": "mp3", "nome": "Falda di bambù", "loc": "labnord", "cat": "fibra", "unita": "sqm", "qty": 80, "prezzo": 8, "soglia": 15, "codice": "", "note": "", "qtyIniziale": 80}, {"id": "mp4", "nome": "Kapok in fiocco", "loc": "altro", "cat": "fibra", "unita": "kg", "qty": 16, "prezzo": 21, "soglia": 8, "codice": "", "note": "", "qtyIniziale": 16}, {"id": "mp5", "nome": "Piuma bianca", "loc": "altro", "cat": "fibra", "unita": "kg", "qty": 4, "prezzo": 34, "soglia": 5, "codice": "", "note": "", "qtyIniziale": 4}, {"id": "mp6", "nome": "Fibra di alga", "loc": "labnord", "cat": "fibra", "unita": "kg", "qty": 30, "prezzo": 14, "soglia": 10, "codice": "", "note": "", "qtyIniziale": 30}, {"id": "mp7", "nome": "Tessuto jacquard", "loc": "labsud", "cat": "tessuto", "unita": "ml", "qty": 30, "prezzo": 13, "soglia": 20, "codice": "", "note": "", "qtyIniziale": 30}, {"id": "mp8", "nome": "Tessuto velluto", "loc": "labsud", "cat": "tessuto", "unita": "ml", "qty": 30, "prezzo": 23, "soglia": 20, "codice": "", "note": "", "qtyIniziale": 30}, {"id": "mp9", "nome": "Nucleo tipo A", "loc": "labsud", "cat": "nuclei", "unita": "pz", "qty": 3, "prezzo": 88, "soglia": 8, "codice": "", "note": "", "qtyIniziale": 3}, {"id": "mp10", "nome": "Nucleo tipo B", "loc": "labsud", "cat": "nuclei", "unita": "pz", "qty": 8, "prezzo": 109, "soglia": 5, "codice": "", "note": "", "qtyIniziale": 8}, {"id": "mp11", "nome": "Sacco di spedizione", "loc": "altro", "cat": "consumabile", "unita": "pz", "qty": 14, "prezzo": 3, "soglia": 25, "codice": "", "note": "", "qtyIniziale": 14}, {"id": "mp12", "nome": "Cerniera", "loc": "altro", "cat": "consumabile", "unita": "ml", "qty": 90, "prezzo": 2, "soglia": 30, "codice": "", "note": "", "qtyIniziale": 90}], "nextId": 13, "movimenti": []}, "catalogo": {"items": [{"id": "dc1", "nome": "Pebble", "cat": "materasso", "sizes": [100, 160, 180, 200], "note": "Un nucleo, cotone e bambù", "moltiplicatori": {"100": 3, "160": 3, "180": 3, "200": 3}, "distinte": {"100": [{"mpId": "mp7", "qty": 4.0}, {"mpId": "mp1", "qty": 5.5}, {"mpId": "mp3", "qty": 2.0}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 1}, {"mpId": "mp12", "qty": 5.4}], "160": [{"mpId": "mp7", "qty": 5.3}, {"mpId": "mp1", "qty": 7.5}, {"mpId": "mp3", "qty": 2.5}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 1}, {"mpId": "mp12", "qty": 6.6}], "180": [{"mpId": "mp7", "qty": 5.7}, {"mpId": "mp1", "qty": 8.1}, {"mpId": "mp3", "qty": 2.7}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 1}, {"mpId": "mp12", "qty": 7.0}], "200": [{"mpId": "mp7", "qty": 6.1}, {"mpId": "mp1", "qty": 8.8}, {"mpId": "mp3", "qty": 2.9}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 1}, {"mpId": "mp12", "qty": 7.4}]}, "nuclei": {"nome": "Fodera interna", "fornitore": "Tessitura Blu", "costi": {"100": 11, "160": 14, "180": 16, "200": 18}}}, {"id": "dc2", "nome": "Fern", "cat": "materasso", "sizes": [100, 160, 180, 200], "note": "Cocco e alga", "moltiplicatori": {"100": 3, "160": 3, "180": 3, "200": 3}, "distinte": {"100": [{"mpId": "mp8", "qty": 4.0}, {"mpId": "mp2", "qty": 3.4}, {"mpId": "mp6", "qty": 3.4}, {"mpId": "mp4", "qty": 1.3}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 1}], "160": [{"mpId": "mp8", "qty": 5.1}, {"mpId": "mp2", "qty": 5.0}, {"mpId": "mp6", "qty": 4.5}, {"mpId": "mp4", "qty": 1.7}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 1}], "180": [{"mpId": "mp8", "qty": 5.4}, {"mpId": "mp2", "qty": 5.5}, {"mpId": "mp6", "qty": 4.9}, {"mpId": "mp4", "qty": 1.9}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 1}], "200": [{"mpId": "mp8", "qty": 5.8}, {"mpId": "mp2", "qty": 6.0}, {"mpId": "mp6", "qty": 5.3}, {"mpId": "mp4", "qty": 2.0}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 1}]}, "nuclei": {"nome": "Fodera interna", "fornitore": "Tessitura Blu", "costi": {"100": 11, "160": 14, "180": 16, "200": 18}}}, {"id": "dc3", "nome": "Letto Harbour", "cat": "sistema", "sizes": [160, 180, 200], "note": "Base e materasso", "moltiplicatori": {"100": 3, "160": 3, "180": 3, "200": 3}, "distinte": {"160": [{"mpId": "mp7", "qty": 7.7}, {"mpId": "mp1", "qty": 5.1}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 3}, {"mpId": "mp12", "qty": 8.3}], "180": [{"mpId": "mp7", "qty": 8.3}, {"mpId": "mp1", "qty": 5.5}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 3}, {"mpId": "mp12", "qty": 8.7}], "200": [{"mpId": "mp7", "qty": 8.9}, {"mpId": "mp1", "qty": 6.0}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 3}, {"mpId": "mp12", "qty": 9.1}]}, "nuclei": {"nome": "Fodera interna", "fornitore": "Tessitura Blu", "costi": {"100": 11, "160": 14, "180": 16, "200": 18}}}, {"id": "dc4", "nome": "Letto Lantern", "cat": "sistema", "sizes": [160, 180, 200], "note": "Base alta", "moltiplicatori": {"100": 3, "160": 3, "180": 3, "200": 3}, "distinte": {"160": [{"mpId": "mp8", "qty": 7.6}, {"mpId": "mp2", "qty": 4.7}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 3}, {"mpId": "mp12", "qty": 8.8}], "180": [{"mpId": "mp8", "qty": 8.2}, {"mpId": "mp2", "qty": 5.2}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 3}, {"mpId": "mp12", "qty": 9.2}], "200": [{"mpId": "mp8", "qty": 8.7}, {"mpId": "mp2", "qty": 5.6}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 3}, {"mpId": "mp12", "qty": 9.6}]}, "nuclei": {"nome": "Fodera interna", "fornitore": "Tessitura Blu", "costi": {"100": 11, "160": 14, "180": 16, "200": 18}}}, {"id": "dc5", "nome": "Topper Cotone", "cat": "topper", "sizes": [160, 180, 200], "note": "Topper leggero", "moltiplicatori": {"100": 3, "160": 3, "180": 3, "200": 3}, "distinte": {"160": [{"mpId": "mp1", "qty": 5.0}, {"mpId": "mp7", "qty": 4.1}, {"mpId": "mp12", "qty": 5.3}], "180": [{"mpId": "mp1", "qty": 5.5}, {"mpId": "mp7", "qty": 4.4}, {"mpId": "mp12", "qty": 5.7}], "200": [{"mpId": "mp1", "qty": 6.0}, {"mpId": "mp7", "qty": 4.7}, {"mpId": "mp12", "qty": 6.1}]}, "nuclei": {"nome": "Fodera interna", "fornitore": "Tessitura Blu", "costi": {"100": 9, "160": 11, "180": 12, "200": 13}}}, {"id": "dc6", "nome": "Topper Piuma", "cat": "topper", "sizes": [160, 180, 200], "note": "Topper caldo", "moltiplicatori": {"100": 3, "160": 3, "180": 3, "200": 3}, "distinte": {"160": [{"mpId": "mp5", "qty": 1.7}, {"mpId": "mp8", "qty": 4.2}, {"mpId": "mp12", "qty": 5.4}], "180": [{"mpId": "mp5", "qty": 1.8}, {"mpId": "mp8", "qty": 4.5}, {"mpId": "mp12", "qty": 5.8}], "200": [{"mpId": "mp5", "qty": 2.0}, {"mpId": "mp8", "qty": 4.8}, {"mpId": "mp12", "qty": 6.2}]}, "nuclei": {"nome": "Fodera interna", "fornitore": "Tessitura Blu", "costi": {"100": 9, "160": 11, "180": 12, "200": 13}}}], "nextId": 7}, "fornitori": {"items": [{"id": "f1", "nome": "Corriere Stella", "societa": "Corriere Stella S.r.l.", "piva": "IT11111111111", "indirizzo": "Via Esempio 1, 00000 Città Esempio", "email": "info@example.com", "condPag": "Bonifico 45 giorni", "tipo": "materiale", "note": "Trasporti"}, {"id": "f2", "nome": "Tessitura Blu", "societa": "Tessitura Blu S.p.A.", "piva": "IT22222222222", "indirizzo": "Via Esempio 2, 00000 Città Esempio", "email": "info@example.com", "condPag": "Metà alla conferma, metà alla consegna", "tipo": "materiale", "note": ""}, {"id": "f3", "nome": "Laboratorio Ginestra", "societa": "Laboratorio Ginestra S.n.c.", "piva": "IT33333333333", "indirizzo": "Via Esempio 3, 00000 Città Esempio", "email": "info@example.com", "condPag": "Saldo alla consegna", "tipo": "artigiano", "note": "Conto lavorazione"}, {"id": "f4", "nome": "Nuclei Nord", "societa": "Nuclei Nord S.r.l.", "piva": "IT44444444444", "indirizzo": "Via Esempio 4, 00000 Città Esempio", "email": "info@example.com", "condPag": "Bonifico 45 giorni", "tipo": "materiale", "note": ""}, {"id": "f5", "nome": "Fibre Verdi", "societa": "Fibre Verdi S.r.l.", "piva": "IT55555555555", "indirizzo": "Via Esempio 5, 00000 Città Esempio", "email": "info@example.com", "condPag": "Bonifico 60 giorni", "tipo": "materiale", "note": ""}, {"id": "f6", "nome": "Legno Betulla", "societa": "Legno Betulla S.r.l.", "piva": "IT66666666666", "indirizzo": "Via Esempio 6, 00000 Città Esempio", "email": "info@example.com", "condPag": "Bonifico 45 giorni", "tipo": "materiale", "note": ""}, {"id": "f7", "nome": "Imballi Rondine", "societa": "Imballi Rondine S.r.l.", "piva": "IT77777777777", "indirizzo": "Via Esempio 7, 00000 Città Esempio", "email": "info@example.com", "condPag": "Bonifico 45 giorni", "tipo": "materiale", "note": ""}, {"id": "f8", "nome": "Falegnameria Olmo", "societa": "Falegnameria Olmo S.n.c.", "piva": "IT88888888888", "indirizzo": "Via Esempio 8, 00000 Città Esempio", "email": "info@example.com", "condPag": "Saldo alla consegna", "tipo": "artigiano", "note": "Conto lavorazione"}], "nextId": 9}, "ordini": {"items": [{"id": "a1", "numero": "a1", "tipo": "acquisto", "fornitore": "Fibre Verdi", "fornitoreId": "f5", "dataOrdine": "2025-06-10", "dataPrevista": "2025-06-10", "dataConsegna": "2025-06-10", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Falda di cotone", "qty": 150, "unita": "sqm", "prezzoUnit": 6, "prezzoTot": 900, "mpId": "mp1", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}, {"tipo": "merce", "desc": "Fibra di cocco", "qty": 60, "unita": "sqm", "prezzoUnit": 7, "prezzoTot": 420, "mpId": "mp2", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 1320, "iva": 0, "totale": 1320, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a2", "numero": "a2", "tipo": "acquisto", "fornitore": "Tessitura Blu", "fornitoreId": "f2", "dataOrdine": "2025-07-02", "dataPrevista": "2025-07-02", "dataConsegna": "2025-07-02", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Tessuto jacquard", "qty": 110, "unita": "ml", "prezzoUnit": 13, "prezzoTot": 1430, "mpId": "mp7", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}, {"tipo": "merce", "desc": "Tessuto velluto", "qty": 50, "unita": "ml", "prezzoUnit": 23, "prezzoTot": 1150, "mpId": "mp8", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 2580, "iva": 0, "totale": 2580, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a3", "numero": "a3", "tipo": "acquisto", "fornitore": "Nuclei Nord", "fornitoreId": "f4", "dataOrdine": "2025-09-12", "dataPrevista": "2025-09-12", "dataConsegna": "2025-09-12", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Nucleo tipo A", "qty": 14, "unita": "pz", "prezzoUnit": 88, "prezzoTot": 1232, "mpId": "mp9", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}, {"tipo": "merce", "desc": "Nucleo tipo B", "qty": 12, "unita": "pz", "prezzoUnit": 109, "prezzoTot": 1308, "mpId": "mp10", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 2540, "iva": 0, "totale": 2540, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a4", "numero": "a4", "tipo": "acquisto", "fornitore": "Fibre Verdi", "fornitoreId": "f5", "dataOrdine": "2025-10-03", "dataPrevista": "2025-10-03", "dataConsegna": "2025-10-03", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Kapok in fiocco", "qty": 20, "unita": "kg", "prezzoUnit": 21, "prezzoTot": 420, "mpId": "mp4", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}, {"tipo": "merce", "desc": "Piuma bianca", "qty": 8, "unita": "kg", "prezzoUnit": 34, "prezzoTot": 272, "mpId": "mp5", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 692, "iva": 0, "totale": 692, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a5", "numero": "a5", "tipo": "acquisto", "fornitore": "Imballi Rondine", "fornitoreId": "f7", "dataOrdine": "2025-11-22", "dataPrevista": "2025-11-22", "dataConsegna": "2025-11-22", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Sacco di spedizione", "qty": 30, "unita": "pz", "prezzoUnit": 3, "prezzoTot": 90, "mpId": "mp11", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}, {"tipo": "merce", "desc": "Cerniera", "qty": 200, "unita": "ml", "prezzoUnit": 2, "prezzoTot": 400, "mpId": "mp12", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 490, "iva": 0, "totale": 490, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a6", "numero": "a6", "tipo": "acquisto", "fornitore": "Tessitura Blu", "fornitoreId": "f2", "dataOrdine": "2026-01-15", "dataPrevista": "2026-01-15", "dataConsegna": "2026-01-15", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Tessuto jacquard", "qty": 90, "unita": "ml", "prezzoUnit": 13, "prezzoTot": 1170, "mpId": "mp7", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}, {"tipo": "merce", "desc": "Tessuto velluto", "qty": 40, "unita": "ml", "prezzoUnit": 23, "prezzoTot": 920, "mpId": "mp8", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 2090, "iva": 0, "totale": 2090, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a7", "numero": "a7", "tipo": "acquisto", "fornitore": "Fibre Verdi", "fornitoreId": "f5", "dataOrdine": "2026-02-14", "dataPrevista": "2026-02-14", "dataConsegna": "2026-02-14", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Falda di cotone", "qty": 120, "unita": "sqm", "prezzoUnit": 6, "prezzoTot": 720, "mpId": "mp1", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}, {"tipo": "merce", "desc": "Fibra di alga", "qty": 50, "unita": "kg", "prezzoUnit": 14, "prezzoTot": 700, "mpId": "mp6", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 1420, "iva": 0, "totale": 1420, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a8", "numero": "a8", "tipo": "acquisto", "fornitore": "Nuclei Nord", "fornitoreId": "f4", "dataOrdine": "2026-03-20", "dataPrevista": "2026-03-20", "dataConsegna": "2026-03-20", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Nucleo tipo A", "qty": 10, "unita": "pz", "prezzoUnit": 88, "prezzoTot": 880, "mpId": "mp9", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 880, "iva": 0, "totale": 880, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a9", "numero": "a9", "tipo": "acquisto", "fornitore": "Fibre Verdi", "fornitoreId": "f5", "dataOrdine": "2026-04-02", "dataPrevista": "2026-04-02", "dataConsegna": "2026-04-02", "stato": "consegnato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Fibra di cocco", "qty": 40, "unita": "sqm", "prezzoUnit": 7, "prezzoTot": 280, "mpId": "mp2", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}, {"tipo": "merce", "desc": "Piuma bianca", "qty": 6, "unita": "kg", "prezzoUnit": 34, "prezzoTot": 204, "mpId": "mp5", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 484, "iva": 0, "totale": 484, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "a10", "numero": "a10", "tipo": "acquisto", "fornitore": "Imballi Rondine", "fornitoreId": "f7", "dataOrdine": "2026-04-11", "dataPrevista": "2026-04-11", "dataConsegna": "", "stato": "inviato", "magazzino": "labsud", "righe": [{"tipo": "merce", "desc": "Sacco di spedizione", "qty": 40, "unita": "pz", "prezzoUnit": 3, "prezzoTot": 120, "mpId": "mp11", "prodId": null, "size": null, "oggCat": "", "distinta": [], "distintaTesto": []}], "imponibile": 120, "iva": 0, "totale": 120, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": false, "fonte": "manuale", "pdfNome": ""}, {"id": "l1", "numero": "l1", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2025-07-20", "dataPrevista": "2025-07-20", "dataConsegna": "2025-07-20", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Materasso Pebble 160x200", "qty": 6, "unita": "pezzi", "prezzoUnit": 150, "prezzoTot": 900, "mpId": null, "prodId": "dc1", "size": 160, "oggCat": "materasso", "distinta": [{"mpId": "mp7", "qty": 5.3}, {"mpId": "mp1", "qty": 7.5}, {"mpId": "mp3", "qty": 2.5}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 1}, {"mpId": "mp12", "qty": 6.6}], "distintaTesto": [{"materiale": "Tessuto jacquard", "qty": 5.3, "unita": "ml"}, {"materiale": "Falda di cotone", "qty": 7.5, "unita": "sqm"}, {"materiale": "Falda di bambù", "qty": 2.5, "unita": "sqm"}, {"materiale": "Nucleo tipo A", "qty": 1, "unita": "pz"}, {"materiale": "Sacco di spedizione", "qty": 1, "unita": "pz"}, {"materiale": "Cerniera", "qty": 6.6, "unita": "ml"}]}], "imponibile": 900, "iva": 0, "totale": 900, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l2", "numero": "l2", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2025-09-25", "dataPrevista": "2025-09-25", "dataConsegna": "2025-09-25", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Materasso Fern 180x200", "qty": 4, "unita": "pezzi", "prezzoUnit": 190, "prezzoTot": 760, "mpId": null, "prodId": "dc2", "size": 180, "oggCat": "materasso", "distinta": [{"mpId": "mp8", "qty": 5.4}, {"mpId": "mp2", "qty": 5.5}, {"mpId": "mp6", "qty": 4.9}, {"mpId": "mp4", "qty": 1.9}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 1}], "distintaTesto": [{"materiale": "Tessuto velluto", "qty": 5.4, "unita": "ml"}, {"materiale": "Fibra di cocco", "qty": 5.5, "unita": "sqm"}, {"materiale": "Fibra di alga", "qty": 4.9, "unita": "kg"}, {"materiale": "Kapok in fiocco", "qty": 1.9, "unita": "kg"}, {"materiale": "Nucleo tipo B", "qty": 1, "unita": "pz"}, {"materiale": "Sacco di spedizione", "qty": 1, "unita": "pz"}]}], "imponibile": 760, "iva": 0, "totale": 760, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l3", "numero": "l3", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2025-10-28", "dataPrevista": "2025-10-28", "dataConsegna": "2025-10-28", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Topper Cotone 160", "qty": 8, "unita": "pezzi", "prezzoUnit": 45, "prezzoTot": 360, "mpId": null, "prodId": "dc5", "size": 160, "oggCat": "topper", "distinta": [{"mpId": "mp1", "qty": 5.0}, {"mpId": "mp7", "qty": 4.1}, {"mpId": "mp12", "qty": 5.3}], "distintaTesto": [{"materiale": "Falda di cotone", "qty": 5.0, "unita": "sqm"}, {"materiale": "Tessuto jacquard", "qty": 4.1, "unita": "ml"}, {"materiale": "Cerniera", "qty": 5.3, "unita": "ml"}]}], "imponibile": 360, "iva": 0, "totale": 360, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l4", "numero": "l4", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2025-12-02", "dataPrevista": "2025-12-02", "dataConsegna": "2025-12-02", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Materasso Pebble 160x200", "qty": 9, "unita": "pezzi", "prezzoUnit": 150, "prezzoTot": 1350, "mpId": null, "prodId": "dc1", "size": 160, "oggCat": "materasso", "distinta": [{"mpId": "mp7", "qty": 5.3}, {"mpId": "mp1", "qty": 7.5}, {"mpId": "mp3", "qty": 2.5}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 1}, {"mpId": "mp12", "qty": 6.6}], "distintaTesto": [{"materiale": "Tessuto jacquard", "qty": 5.3, "unita": "ml"}, {"materiale": "Falda di cotone", "qty": 7.5, "unita": "sqm"}, {"materiale": "Falda di bambù", "qty": 2.5, "unita": "sqm"}, {"materiale": "Nucleo tipo A", "qty": 1, "unita": "pz"}, {"materiale": "Sacco di spedizione", "qty": 1, "unita": "pz"}, {"materiale": "Cerniera", "qty": 6.6, "unita": "ml"}]}], "imponibile": 1350, "iva": 0, "totale": 1350, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l5", "numero": "l5", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2026-01-26", "dataPrevista": "2026-01-26", "dataConsegna": "2026-01-26", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Topper Piuma 180", "qty": 5, "unita": "pezzi", "prezzoUnit": 70, "prezzoTot": 350, "mpId": null, "prodId": "dc6", "size": 180, "oggCat": "topper", "distinta": [{"mpId": "mp5", "qty": 1.8}, {"mpId": "mp8", "qty": 4.5}, {"mpId": "mp12", "qty": 5.8}], "distintaTesto": [{"materiale": "Piuma bianca", "qty": 1.8, "unita": "kg"}, {"materiale": "Tessuto velluto", "qty": 4.5, "unita": "ml"}, {"materiale": "Cerniera", "qty": 5.8, "unita": "ml"}]}], "imponibile": 350, "iva": 0, "totale": 350, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l6", "numero": "l6", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2026-02-24", "dataPrevista": "2026-02-24", "dataConsegna": "2026-02-24", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Materasso Fern 180x200", "qty": 6, "unita": "pezzi", "prezzoUnit": 190, "prezzoTot": 1140, "mpId": null, "prodId": "dc2", "size": 180, "oggCat": "materasso", "distinta": [{"mpId": "mp8", "qty": 5.4}, {"mpId": "mp2", "qty": 5.5}, {"mpId": "mp6", "qty": 4.9}, {"mpId": "mp4", "qty": 1.9}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 1}], "distintaTesto": [{"materiale": "Tessuto velluto", "qty": 5.4, "unita": "ml"}, {"materiale": "Fibra di cocco", "qty": 5.5, "unita": "sqm"}, {"materiale": "Fibra di alga", "qty": 4.9, "unita": "kg"}, {"materiale": "Kapok in fiocco", "qty": 1.9, "unita": "kg"}, {"materiale": "Nucleo tipo B", "qty": 1, "unita": "pz"}, {"materiale": "Sacco di spedizione", "qty": 1, "unita": "pz"}]}], "imponibile": 1140, "iva": 0, "totale": 1140, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l7", "numero": "l7", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2026-03-18", "dataPrevista": "2026-03-18", "dataConsegna": "2026-03-18", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Materasso Pebble 160x200", "qty": 7, "unita": "pezzi", "prezzoUnit": 150, "prezzoTot": 1050, "mpId": null, "prodId": "dc1", "size": 160, "oggCat": "materasso", "distinta": [{"mpId": "mp7", "qty": 5.3}, {"mpId": "mp1", "qty": 7.5}, {"mpId": "mp3", "qty": 2.5}, {"mpId": "mp9", "qty": 1}, {"mpId": "mp11", "qty": 1}, {"mpId": "mp12", "qty": 6.6}], "distintaTesto": [{"materiale": "Tessuto jacquard", "qty": 5.3, "unita": "ml"}, {"materiale": "Falda di cotone", "qty": 7.5, "unita": "sqm"}, {"materiale": "Falda di bambù", "qty": 2.5, "unita": "sqm"}, {"materiale": "Nucleo tipo A", "qty": 1, "unita": "pz"}, {"materiale": "Sacco di spedizione", "qty": 1, "unita": "pz"}, {"materiale": "Cerniera", "qty": 6.6, "unita": "ml"}]}], "imponibile": 1050, "iva": 0, "totale": 1050, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l8", "numero": "l8", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2026-03-30", "dataPrevista": "2026-03-30", "dataConsegna": "2026-03-30", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Topper Cotone 160", "qty": 6, "unita": "pezzi", "prezzoUnit": 45, "prezzoTot": 270, "mpId": null, "prodId": "dc5", "size": 160, "oggCat": "topper", "distinta": [{"mpId": "mp1", "qty": 5.0}, {"mpId": "mp7", "qty": 4.1}, {"mpId": "mp12", "qty": 5.3}], "distintaTesto": [{"materiale": "Falda di cotone", "qty": 5.0, "unita": "sqm"}, {"materiale": "Tessuto jacquard", "qty": 4.1, "unita": "ml"}, {"materiale": "Cerniera", "qty": 5.3, "unita": "ml"}]}], "imponibile": 270, "iva": 0, "totale": 270, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l9", "numero": "l9", "tipo": "lavorazione", "fornitore": "Laboratorio Ginestra", "fornitoreId": "f3", "dataOrdine": "2026-04-08", "dataPrevista": "2026-04-08", "dataConsegna": "2026-04-08", "stato": "consegnato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Materasso Fern 180x200", "qty": 3, "unita": "pezzi", "prezzoUnit": 190, "prezzoTot": 570, "mpId": null, "prodId": "dc2", "size": 180, "oggCat": "materasso", "distinta": [{"mpId": "mp8", "qty": 5.4}, {"mpId": "mp2", "qty": 5.5}, {"mpId": "mp6", "qty": 4.9}, {"mpId": "mp4", "qty": 1.9}, {"mpId": "mp10", "qty": 1}, {"mpId": "mp11", "qty": 1}], "distintaTesto": [{"materiale": "Tessuto velluto", "qty": 5.4, "unita": "ml"}, {"materiale": "Fibra di cocco", "qty": 5.5, "unita": "sqm"}, {"materiale": "Fibra di alga", "qty": 4.9, "unita": "kg"}, {"materiale": "Kapok in fiocco", "qty": 1.9, "unita": "kg"}, {"materiale": "Nucleo tipo B", "qty": 1, "unita": "pz"}, {"materiale": "Sacco di spedizione", "qty": 1, "unita": "pz"}]}], "imponibile": 570, "iva": 0, "totale": 570, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": true, "fonte": "manuale", "pdfNome": ""}, {"id": "l10", "numero": "l10", "tipo": "lavorazione", "fornitore": "Falegnameria Olmo", "fornitoreId": "f8", "dataOrdine": "2026-04-12", "dataPrevista": "2026-04-12", "dataConsegna": "", "stato": "inviato", "magazzino": "labnord", "righe": [{"tipo": "merce", "desc": "Testiera in velluto 180", "qty": 2, "unita": "pezzi", "prezzoUnit": 225, "prezzoTot": 450, "mpId": null, "prodId": null, "size": null, "oggCat": "letto", "distinta": [], "distintaTesto": []}], "imponibile": 450, "iva": 0, "totale": 450, "pagamenti": [], "note": "", "storico": false, "movimentiApplicati": false, "fonte": "manuale", "pdfNome": ""}], "nextId": 200}};</script><script id="demolayer">
+(function() {
+var K = "mag", D = {
+"Salva": "Save",
+"↓ Salva": "↓ Save",
+"Annulla": "Cancel",
+"Chiudi": "Close",
+"Modifica": "Edit",
+"Apri": "Open",
+"Data": "Date",
+"Note": "Notes",
+"Nome": "Name",
+"Descrizione": "Description",
+"Misura": "Size",
+"Quantità": "Quantity",
+"Q.tà": "Qty",
+"Qtà": "Qty",
+"Prezzo": "Price",
+"Totale": "Total",
+"Tipo": "Type",
+"Categoria": "Category",
+"Esporta CSV": "Export CSV",
+"Tutti gli anni": "All years",
+"Non collegato": "Not linked to a file",
+"Azioni": "Actions",
+"Prodotti": "Products",
+"Letti": "Beds",
+"Topper": "Toppers",
+"Materassi": "Mattresses",
+"totale": "total",
+"Tutti": "All",
+"Altro": "Other",
+"Altra": "Other",
+"Indirizzo": "Address",
+"Volume": "Volume",
+"Cliente": "Client",
+"Clienti": "Clients",
+"Documenti": "Documents",
+"Magazzino": "Warehouse",
+"Gestione Magazzino": "Inventory & production",
+"Oggetti Finiti": "Finished goods",
+"Oggetti finiti": "Finished goods",
+"Materie Prime": "Raw materials",
+"Materie prime": "Raw materials",
+"Distinta Base": "Bill of materials",
+"Acquisti": "Purchases",
+"Lavorazioni": "Workshop orders",
+"Movimenti": "Movements",
+"Panoramica": "Overview",
+"Valore magazzino": "Stock value",
+"voci": "items",
+"Da tenere d'occhio": "To keep an eye on",
+"Materie prime critiche": "Materials running low",
+"Tutte le materie prime sono sopra soglia ✓": "Every material is above its threshold ✓",
+"Apri Materie Prime →": "Open raw materials →",
+"Flusso magazzino · ultimi 30 giorni": "Stock flow · last 30 days",
+"Carichi ultimi 30gg": "In, last 30 days",
+"Consumi ultimi 30gg": "Used, last 30 days",
+"Saldo netto periodo": "Net for the period",
+"Storico movimenti →": "All movements →",
+"Attività & composizione": "Activity & composition",
+"Ultimi movimenti di magazzino": "Latest stock movements",
+"SCARICO": "OUT",
+"CARICO": "IN",
+"Oggetti finiti per categoria": "Finished goods by category",
+"Arredi": "Furniture",
+"Lenzuola & Cuscini": "Linen & pillows",
+"Materasso": "Mattress",
+"Accessori": "Accessories",
+"Coperte": "Blankets",
+"Letto": "Bed",
+"Tutte le location": "All locations",
+"Tutte le categorie": "All categories",
+"Toppers": "Toppers",
+"+ Aggiungi oggetto": "+ Add item",
+"Reset dati": "Reset data",
+"Fibre naturali": "Natural fibres",
+"Fibre Verdi": "Fibre Verdi",
+"Tessuti": "Fabrics",
+"Nuclei": "Cores",
+"Consumabili": "Consumables",
+"+ Aggiungi materia prima": "+ Add material",
+"Rettifica manuale": "Manual correction",
+"+ Rettifica manuale": "+ Manual correction",
+"Letti completi": "Complete beds",
+"+ Nuovo prodotto": "+ New product",
+"Nuovo Prodotto": "New product",
+"Nome prodotto": "Product name",
+"Letto completo": "Complete bed",
+"Misure disponibili": "Available sizes",
+"Crea prodotto": "Create product",
+"Storico dei movimenti di magazzino calcolato da tutte le fatture dal 2024 a oggi.": "Every stock movement, calculated from all invoices to date.",
+"Stato attuale": "Current stock",
+"mostra la giacenza di oggi; ogni": "shows what is in stock today; each",
+"anno": "year",
+"mostra il bilancio annuale e mensile delle materie prime": "shows the yearly and monthly balance of the materials",
+"caricate": "received",
+"dagli acquisti e": "from purchases and",
+"consumate": "used",
+"dalle lavorazioni.": "by workshop orders.",
+"Esporta movimenti CSV": "Export movements CSV",
+"anno in corso": "this year",
+"giacenza di oggi": "stock today",
+"Materie prime e prodotti acquistati dai fornitori. Ogni fattura registrata": "Materials and products bought from suppliers. Each invoice you record",
+"carica": "adds",
+"le materie prime collegate in magazzino.": "the linked materials to stock.",
+"Tutti i fornitori": "All suppliers",
+"Tutti gli artigiani": "All workshops",
+"Inviato": "Sent",
+"inviato": "sent",
+"consegnato": "delivered",
+"Bozza": "Draft",
+"↥ Importa fattura PDF": "↥ Import PDF invoice",
+"+ Nuovo Acquisto": "+ New purchase",
+"Fatture di Lab. Nord & Lab. Sud per i prodotti che ci fabbricano. Ogni fattura consegnata": "Invoices from the workshops that build the products. Each delivered invoice",
+"scarica": "deducts",
+"le materie prime della distinta base del modello.": "the materials listed in that model's bill of materials.",
+"+ Nuova Lavorazione": "+ New workshop order",
+"Distinta collegata al catalogo": "Bill of materials linked to the catalogue",
+"La distinta è gestita dal modello catalogo. Modificala dalla scheda Distinta Base per aggiornare tutti gli oggetti collegati.": "This list is managed by the catalogue model. Edit it under Bill of materials and every linked item follows.",
+"→ Vai al Catalogo": "→ Go to catalogue",
+"Carica template →": "Load template →",
+"— tipo —": "— type —",
+"— modello —": "— model —",
+"— misura —": "— size —",
+"Applica": "Apply",
+"Componenti": "Components",
+"Materia Prima": "Material",
+"Materia prima": "Material",
+"Unità": "Unit",
+"€/unità": "€/unit",
+"Subtotale": "Subtotal",
+"+ Aggiungi voce": "+ Add line",
+"Costo materiali stimato": "Estimated material cost",
+"Svuota": "Clear",
+"Salva distinta": "Save list",
+"Nuovo Oggetto": "New item",
+"Showroom (Showroom)": "Showroom",
+"Atelier (Laboratorio)": "Atelier (workshop)",
+"Valore Unitario (€)": "Unit value (€)",
+"⛓ Collega a modello catalogo": "⛓ Link to a catalogue model",
+"(opzionale — sincronizza la distinta base automaticamente)": "(optional: keeps the bill of materials in sync)",
+"— nessun collegamento —": "— not linked —",
+"Nuova Materia Prima": "New material",
+"Lab. Nord": "North workshop",
+"Lab. Sud": "South workshop",
+"Fibra naturale": "Natural fibre",
+"Tessuto": "Fabric",
+"Consumabile": "Consumable",
+"Unità di misura": "Unit of measure",
+"ml (metri lineari)": "ml (running metres)",
+"Saldo iniziale (prima del 2024)": "Opening balance",
+"Prezzo unitario (€)": "Unit price (€)",
+"Soglia alert": "Low-stock threshold",
+"Codice articolo": "Item code",
+"Rettifica manuale di magazzino": "Manual stock correction",
+"Per correzioni di inventario o movimenti non legati a un ordine. Gli acquisti e le lavorazioni si registrano dalle rispettive schede.": "For stock-take corrections or movements without an order. Purchases and workshop orders are recorded in their own tabs.",
+"Tipo movimento": "Movement type",
+"Carico (+)": "In (+)",
+"Scarico (−)": "Out (−)",
+"N° Fattura / Rif.": "Invoice no. / ref.",
+"Registra movimento": "Record movement",
+"Documento salvato": "Saved",
+"Valore totale": "Total value",
+"N° unità": "Units",
+"SHOWROOM": "SHOWROOM",
+"ATELIER": "ATELIER",
+"ALTRO": "OTHER",
+"Via Showroom 4 — Showroom": "Showroom floor",
+"Atelier — Laboratorio": "Workshop floor",
+"Val. Unit.": "Unit value",
+"+ distinta": "+ materials",
+"Lampada da terra": "Floor lamp",
+"Pannello campioni": "Sample panel",
+"Specchio tondo": "Round mirror",
+"Panca da esposizione": "Display bench",
+"Testiera in velluto": "Velvet headboard",
+"Comodino di prova": "Trial bedside table",
+"Piedino in quercia": "Oak foot",
+"Coperta in cotone": "Cotton blanket",
+"Lenzuola in percalle": "Percale sheets",
+"Materasso Pebble 160": "Pebble mattress 160",
+"Materasso Fern 180": "Fern mattress 180",
+"Topper Cotone 160": "Cotton topper 160",
+"matrimoniale": "double",
+"giac.": "in stock",
+"Saldo iniziale": "Opening balance",
+"+ Acquistato (2024→)": "+ Purchased to date",
+"− Consumato (2024→)": "− Used to date",
+"= Valore giacenza": "= Value in stock",
+"Sotto soglia": "Below threshold",
+"Giacenza = saldo iniziale + tutto l'acquistato − tutto il consumato, da tutte le fatture dal 2024 a oggi. Un valore negativo significa che il consumo registrato supera gli acquisti registrati: imposta il «saldo iniziale» se avevi scorte prima del 2024.": "In stock = opening balance + everything purchased − everything used, across all invoices. A negative value means more use than purchases has been recorded: set an opening balance if there was stock before that.",
+"Saldo iniz.": "Opening",
+"Acquistato": "Purchased",
+"Consumato": "Used",
+"Giacenza": "In stock",
+"Soglia": "Threshold",
+"Prezzo unit.": "Unit price",
+"Valore": "Value",
+"Storico": "History",
+"Falda di cotone": "Cotton batting",
+"Fibra di cocco": "Coconut fibre",
+"Falda di bambù": "Bamboo batting",
+"Kapok in fiocco": "Kapok",
+"Piuma bianca": "White down",
+"Fibra di alga": "Seagrass fibre",
+"Tessuto jacquard": "Jacquard fabric",
+"Tessuto velluto": "Velvet fabric",
+"Nucleo tipo A": "Core, type A",
+"Nucleo tipo B": "Core, type B",
+"Nucleo tipo C": "Core, type C",
+"Sacco di spedizione": "Shipping bag",
+"Cerniera": "Zip",
+"Prodotti totali": "Products",
+"Con distinta": "With materials list",
+"Da completare": "To complete",
+"Materiali:": "Materials:",
+"✎ Info": "✎ Info",
+"Un nucleo, cotone e bambù": "One core, cotton and bamboo",
+"Cocco e alga": "Coconut and seagrass",
+"Topper Cotone": "Cotton topper",
+"Topper leggero": "Light topper",
+"Topper Piuma": "Down topper",
+"Topper caldo": "Warm topper",
+"Letto Harbour": "Harbour bed",
+"Base e materasso": "Base and mattress",
+"Letto Lantern": "Lantern bed",
+"Base alta": "High base",
+"Ordini di acquisto": "Purchase orders",
+"Valore totale (tutti gli anni)": "Total value (all years)",
+"N° Ordine": "Order no.",
+"Fornitore": "Supplier",
+"Materiali": "Materials",
+"Fatture lavorazione": "Workshop invoices",
+"N° Fattura": "Invoice no.",
+"Artigiano": "Workshop",
+"Testiera in velluto 180": "Velvet headboard 180",
+"Trasporto": "Transport",
+"Materasso Fern 180x200": "Fern mattress 180x200",
+"Materasso Pebble 160x200": "Pebble mattress 160x200",
+"Materasso Fern 160x200": "Fern mattress 160x200",
+"Materasso Pebble 180x200": "Pebble mattress 180x200",
+"Topper Piuma 180": "Down topper 180",
+"Stato attuale del magazzino": "Current stock",
+"Valore giacenza materie prime:": "Value of materials in stock:",
+"Giacenza attuale": "In stock now",
+"Pebble (Materasso)": "Pebble (mattress)",
+"Fern (Materasso)": "Fern (mattress)",
+"Letto Harbour (Letto completo)": "Harbour bed",
+"Letto Lantern (Letto completo)": "Lantern bed",
+"Topper Cotone (Topper)": "Cotton topper",
+"Topper Piuma (Topper)": "Down topper",
+"Nuovo Ordine": "New order",
+"Acquisto": "Purchase",
+"Acquisto materiali": "Material purchase",
+"Lavorazione (artigiano)": "Workshop order",
+"Lavorazione": "Workshop order",
+"Data fattura": "Invoice date",
+"Materiali acquistati · righe ordine": "Materials bought · order lines",
+"€ unit.": "€ unit",
+"€ totale": "€ total",
+"Collega magazzino": "Link to stock",
+"+ Materiale": "+ Material",
+"+ Spesa (trasporto/imballo)": "+ Cost (transport/packing)",
+"Imponibile": "Net",
+"IVA €": "VAT €",
+"Non consegnato": "Not delivered",
+"— movimenterà le giacenze quando lo stato sarà «Consegnato».": "— stock will move once the status is “Delivered”.",
+"Nessuna riga collegata. Collega ogni materiale a una voce di magazzino per caricarne la giacenza.": "No linked line yet. Link each material to a stock item to add it to stock.",
+"Salva ordine": "Save order",
+"Fornitore / Artigiano": "Supplier / workshop",
+"Prodotti realizzati · righe ordine": "Products made · order lines",
+"Collega catalogo": "Link to catalogue",
+"+ Prodotto": "+ Product",
+"Nessuna riga collegata. Collega ogni prodotto a un modello del catalogo per scaricare le materie prime della distinta base.": "No linked line yet. Link each product to a catalogue model to deduct its materials.",
+"Importa Ordine da PDF": "Import an order from PDF",
+"1 · Carica": "1 · Upload",
+"→ 2 · Verifica → 3 · Conferma": "→ 2 · Check → 3 · Confirm",
+"Carica una fattura fornitore (materiali) o di un artigiano (Lab. Nord, Lab. Sud…). Il PDF viene letto, i dati estratti e mostrati in un modulo che potrai correggere prima di salvare.": "Upload an invoice from a supplier or a workshop. The PDF is read, and the extracted data appears in a form you can correct before saving.",
+"Clicca o trascina qui il PDF": "Click or drop the PDF here",
+"Anche più fatture nello stesso file": "Several invoices in one file are fine",
+"Estrazione automatica con AI (opzionale)": "Automatic extraction with AI (optional)",
+"ricorda": "remember",
+"Con una chiave API l'estrazione è più precisa su fatture di qualsiasi formato. Senza chiave viene usato il lettore offline integrato.": "With an API key, extraction works better on any invoice layout. Without one, the built-in offline reader is used.",
+"Salta — inserisci a mano": "Skip, type it in",
+"Consegnato": "Delivered",
+"Confermato": "Confirmed",
+"In attesa": "Waiting",
+"Nessun altro componente — clicca \"+ Voce\" per aggiungere materiali": "No other component yet: use “+ Line” to add materials",
+"Costo materiali": "Material cost",
+"Moltiplicatore": "Multiplier",
+"Prezzo lordo stimato": "Estimated gross price",
+"+ Voce": "+ Line",
+"Copia → altre misure": "Copy to other sizes",
+"Nessun oggetto in magazzino collegato a questa misura": "No item in stock is linked to this size",
+"✓ Consegnato — movimenta automaticamente le giacenze:": "✓ Delivered: stock moves automatically:",
+"Elimina ordine": "Delete order",
+"— in corso": "so far",
+"Caricato": "Received",
+"· Consumato": "· Used",
+"Ad oggi": "Today",
+"Mese": "Month",
+"Caricato €": "Received €",
+"Consumato €": "Used €",
+"vedi →": "see →",
+"Nessun movimento nel periodo.": "No movements in this period.",
+"Nessun componente — usa il template o aggiungi manualmente": "No component yet: use a template or add one by hand",
+"Modifica Materia Prima": "Edit material",
+"Modifica Oggetto": "Edit item",
+"Modifica Prodotto": "Edit product",
+"Altra Location": "Other location",
+"Fine anno": "Year end",
+"Netto": "Net",
+"Gennaio": "January",
+"Febbraio": "February",
+"Marzo": "March",
+"Aprile": "April",
+"Maggio": "May",
+"Giugno": "June",
+"Luglio": "July",
+"Agosto": "August",
+"Settembre": "September",
+"Ottobre": "October",
+"Novembre": "November",
+"Dicembre": "December",
+"Trasporto / imballo / bollo": "Transport / packing",
+"spesa": "cost",
+"pezzi": "pcs",
+"misura…": "size…",
+"Fodera interna": "Inner cover"
+}, PH = {
+"Cerca oggetto...": "Search items...",
+"Cerca materia prima...": "Search materials...",
+"Cerca modello...": "Search models...",
+"es. Letto completo Pebble": "e.g. Pebble bed system",
+"Composizione, varianti, artigiano...": "Composition, variants, workshop...",
+"Cerca fornitore, materiale, n° ordine...": "Search supplier, material, order no...",
+"Cerca artigiano, prodotto, n° fattura...": "Search workshop, product, invoice no...",
+"es. Sistema letto Pebble 180x200": "e.g. Pebble bed system 180x200",
+"es. 180x200": "e.g. 180x200",
+"Campionario, esposizione, prototipo...": "Sample, display piece, prototype...",
+"es. Falda di cotone": "e.g. Cotton batting",
+"opzionale": "optional",
+"Motivo della rettifica": "Reason for the correction",
+"DDT, riferimenti...": "Delivery note, references...",
+"Lab. Nord, Lab. Sud...": "Workshop name...",
+"Chiave API Anthropic (sk-ant-...) — lascia vuoto per usare il lettore offline": "Anthropic API key (sk-ant-...), or leave empty for the offline reader",
+"Trasporto / imballo / bollo": "Transport / packing / stamp duty"
+}, RX = [ [ "^· oggi (.+)$", "· today $1" ], [ "^Oggetti finiti ([\\d.,]+ €)$", "Finished goods $1" ], [ "^Materie prime ([\\d.,]+ €)$", "Materials $1" ], [ "^(\\d+) sotto soglia$", "$1 below threshold" ], [ "^Acquisti (\\d{4})(:?)$", "Purchases $1$2" ], [ "^Lavorazioni (\\d{4})(:?)$", "Workshop orders $1$2" ], [ "^(\\d+) fattur[ae] registrat[ae]$", "$1 invoices recorded" ], [ "^(\\d+) fattur[ae] artigian[oi]$", "$1 workshop invoices" ], [ "^(\\d+) moviment[oi]$", "$1 movements" ], [ "^(\\d+) totali$", "$1 in total" ], [ "^Anno (\\d{4})$", "Year $1" ], [ "^storico (\\d{4})$", "history $1" ], [ "^(\\d+) oggett[oi] ·$", "$1 items ·" ], [ "^([+−-]?[\\d.,]+) pz$", "$1 pcs" ], [ "^pz$", "pcs" ], [ "^([\\d.,]+ €)/pz$", "$1/pc" ], [ "^(\\d+) prodott[oi]$", "$1 products" ], [ "^Anno (\\d{4}) · (\\d+) doc\\.$", "Year $1 · $2 docs" ], [ "^Fibra naturale — (\\d+) voc[ei]$", "Natural fibre — $1 items" ], [ "^Tessuto — (\\d+) voc[ei]$", "Fabric — $1 items" ], [ "^Nuclei — (\\d+) voc[ei]$", "Cores — $1 items" ], [ "^Consumabile — (\\d+) voc[ei]$", "Consumables — $1 items" ], [ "^dic\\. (\\d{4})$", "Dec $1" ], [ "^soglia (.+)$", "threshold $1" ], [ "^([+−-]?[\\d.,]+) pz ⚠$", "$1 pcs ⚠" ], [ "^Ordine (O[AL]-\\d\\d-\\d+)$", "Order $1" ], [ "^⚠ (\\d+) di (\\d+) righe non collegate — non movimentano materie prime\\.$", "⚠ $1 of $2 lines not linked, so they do not move materials." ], [ "^▼ scarico (.+): (.+) pz$", "▼ out %1: $2 pcs" ], [ "^▲ carico (.+): (.+) pz$", "▲ in %1: $2 pcs" ], [ "^▼ scarico (.+): (.+)$", "▼ out %1: $2" ], [ "^▲ carico (.+): (.+)$", "▲ in %1: $2" ], [ "^1 gen (\\d{4})$", "1 Jan $1" ], [ "^31 dic (\\d{4})$", "31 Dec $1" ], [ "^Movimenti (\\d{4})$", "Movements $1" ], [ "^Movimenti (\\S+) (\\d{4})$", "Movements %1 $2" ], [ "^Gennaio (\\d{4})$", "January $1" ], [ "^Febbraio (\\d{4})$", "February $1" ], [ "^Marzo (\\d{4})$", "March $1" ], [ "^Aprile (\\d{4})$", "April $1" ], [ "^Maggio (\\d{4})$", "May $1" ], [ "^Giugno (\\d{4})$", "June $1" ], [ "^Luglio (\\d{4})$", "July $1" ], [ "^Agosto (\\d{4})$", "August $1" ], [ "^Settembre (\\d{4})$", "September $1" ], [ "^Ottobre (\\d{4})$", "October $1" ], [ "^Novembre (\\d{4})$", "November $1" ], [ "^Dicembre (\\d{4})$", "December $1" ] ].map(function(r) {
+return [ new RegExp(r[0]), r[1] ];
+});
+var lang = 'en';
+try {
+lang = /[?&]lang=it/.test(location.search) ? 'it' : 'en';
+} catch (e) {}
+var day = 864e5, iso = function(d) {
+return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+var now = new Date;
+now.setHours(12, 0, 0, 0);
+function mover(anchor) {
+var n = Math.round((now - new Date(anchor + 'T12:00:00')) / day);
+return function(s) {
+return s && /^\d{4}-\d\d-\d\d/.test(s) ? iso(new Date(+new Date(s.slice(0, 10) + 'T12:00:00') + n * day)) : s;
+};
+}
+if (K === 'crm') {
+var c = window.__D, a = mover('2026-06-29'), b = mover('2026-06-13');
+c.contacts.forEach(function(x) {
+(x.interactions || []).forEach(function(i) {
+i.data = a(i.data);
+});
+(x.tasks || []).forEach(function(t) {
+t.due = b(t.due);
+t.created = a(t.created);
+if (t.completedAt) t.completedAt = a(t.completedAt);
+});
+});
+c.campaigns.concat(c.templates).forEach(function(x) {
+x.created = a(x.created);
+});
+c._savedAt = (new Date).toISOString();
+}
+if (K === 'mag') {
+var s = window.__SNAP__, m = mover('2026-04-14'), n = {};
+s.ordini.items.forEach(function(o) {
+[ 'dataOrdine', 'dataPrevista', 'dataConsegna' ].forEach(function(k) {
+o[k] = m(o[k]);
+});
+});
+s.ordini.items.sort(function(x, y) {
+return x.dataOrdine < y.dataOrdine ? -1 : 1;
+}).forEach(function(o) {
+var y = o.dataOrdine.slice(2, 4), t = o.tipo === 'acquisto' ? 'OA' : 'OL', k = t + y;
+n[k] = (n[k] || 0) + 1;
+o.numero = t + '-' + y + '-' + String(100 + n[k]);
+});
+if (lang === 'en') s.ordini.items.forEach(function(o) {
+o.righe.forEach(function(r) {
+r.desc = D[r.desc] || r.desc;
+r.unita = D[r.unita] || r.unita;
+});
+});
+var Y = now.getFullYear() - 1;
+s.oggetti.items.forEach(function(o) {
+if (/^inv\./.test(o.note)) o.note = 'inv. ' + Y;
+});
+}
+if (K === 'prev') {
+var p = window.__PREV_SNAP__, q = mover('2026-06-08'), z = {};
+p.arch.slice().sort(function(x, y) {
+return x.date < y.date ? -1 : 1;
+}).forEach(function(d) {
+d.date = q(d.date);
+d.year = +d.date.slice(0, 4);
+z[d.year] = (z[d.year] || 0) + 1;
+d.num = d.year + '-' + String(z[d.year]).padStart(3, '0');
+});
+var by = {};
+p.arch.forEach(function(d) {
+var c = by[d.client] = by[d.client] || {
+v: 0,
+n: 0,
+l: '',
+y: {}
+};
+c.v += d.total;
+c.n++;
+c.y[d.year] = 1;
+if (d.date > c.l) c.l = d.date;
+});
+p.cli.forEach(function(c) {
+var x = by[c.name] || {
+v: 0,
+n: 0,
+l: '',
+y: {}
+};
+c.vol = Math.round(x.v);
+c.docs = x.n;
+c.last = x.l;
+c.years = Object.keys(x.y).map(Number);
+});
+p._savedAt = Date.now() + 1e3;
+}
+function tr(t) {
+var k = t.replace(/\s+/g, ' ').trim();
+if (!k) return null;
+if (Object.prototype.hasOwnProperty.call(D, k)) return t.replace(t.trim(), function() {
+return D[k];
+});
+for (var i = 0; i < RX.length; i++) {
+var g = k.match(RX[i][0]);
+if (g) {
+var z = RX[i][1].replace(/%(\d)/g, function(_, n) {
+return D[g[n]] || g[n];
+}).replace(/\$(\d)/g, function(_, n) {
+return g[n];
+});
+return t.replace(t.trim(), function() {
+return z;
+});
+}
+}
+if (k.indexOf(' · ') > 0) {
+var ps = k.split(' · '), ch = 0, o = ps.map(function(x) {
+if (Object.prototype.hasOwnProperty.call(D, x)) {
+ch = 1;
+return D[x];
+}
+return x;
+});
+if (ch) return o.join(' · ');
+}
+return null;
+}
+function walk(r) {
+if (r.nodeType === 3) {
+one(r);
+return;
+}
+if (r.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(r.tagName)) return;
+var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), a = [];
+while (w.nextNode()) a.push(w.currentNode);
+a.forEach(one);
+(r.matches && r.matches('[placeholder]') ? [ r ] : []).concat([].slice.call(r.querySelectorAll('[placeholder]'))).forEach(function(e) {
+if (PH[e.placeholder]) e.placeholder = PH[e.placeholder];
+});
+[].slice.call(r.querySelectorAll('[title]')).forEach(function(e) {
+var x = tr(e.title);
+if (x) e.title = x;
+});
+}
+function one(t) {
+var p = t.parentElement;
+if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.isContentEditable) return;
+var x = tr(t.nodeValue);
+if (x === null || x === t.nodeValue) return;
+if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', p.text);
+t.nodeValue = x;
+}
+addEventListener('DOMContentLoaded', function() {
+if (K !== 'crm' && lang === 'en') {
+document.documentElement.lang = 'en';
+walk(document.body);
+new MutationObserver(function(ms) {
+ms.forEach(function(m) {
+if (m.type === 'characterData') one(m.target); else m.addedNodes.forEach(walk);
+});
+}).observe(document.body, {
+childList: true,
+subtree: true,
+characterData: true
+});
+}
+var b = document.createElement('div');
+b.id = 'demoBar';
+b.setAttribute('style', 'position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;gap:14px;align-items:center;background:#111514;color:#fff;font:500 13px/1.2 Figtree,system-ui,sans-serif;padding:11px 16px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.28);letter-spacing:0;text-transform:none');
+var it = lang === 'it', L = 'color:#fff;text-decoration:underline;text-underline-offset:3px';
+b.innerHTML = '<span>' + (it ? 'Demo, dati inventati' : 'Demo, made-up data') + '</span>' + (K === 'crm' ? '' : '<a style="' + L + '" href="?lang=' + (it ? 'en' : 'it') + '">' + (it ? 'English' : 'Italiano') + '</a>') + '<a style="' + L + '" href="../index.html#tools">' + (it ? 'Il progetto' : 'About this tool') + '</a>';
+document.body.appendChild(b);
+});
+addEventListener('load', function() {
+setTimeout(function() {
+try {
+if (K === 'crm') setView('dashboard');
+if (K === 'prev') {
+setArchView('clienti', document.querySelector('[onclick*="setArchView(\'clienti"]'));
+var tab = function(t) {
+showProdTab(t, document.querySelector('[onclick*="showProdTab(\'' + t + '\'"]'));
+}, add = function(n) {
+addPillItem(document.querySelectorAll('#page-nuovo .prod-pill')[n]);
+var i = prods.length - 1, z = document.getElementById('size-' + i), o = z && [].slice.call(z.options).filter(function(x) {
+return /180x200/.test(x.value);
+})[0];
+if (o) {
+z.value = o.value;
+onSize(i);
+calcPrice(i);
+}
+};
+gotoView('nuovo');
+var c = document.getElementById('selClient'), o = [].slice.call(c.options).filter(function(x) {
+return /Dubois/.test(x.text);
+})[0];
+if (o) {
+c.value = o.value;
+loadClient();
+}
+tab('mattresses');
+add(1);
+tab('topper');
+add(1);
+tab('mattresses');
+if (lang === 'en') setVal('lang', 'EN', document.querySelector('#tgl-lang [data-v=EN]'));
+renderSum();
+scrollTo(0, 0);
+setTimeout(function() {
+scrollTo(0, 0);
+}, 700);
+}
+} catch (e) {
+console.warn('demo start', e);
+}
+}, 60);
+});
+})();
+</script>
+<div class="header">
+<div class="brand">Lumina Atelier</div>
+<div style="display:flex;align-items:center;gap:14px;"><span class="hsub">Gestione Magazzino</span><span id="save-dot" class="save-dot saving"></span><span id="save-label" style="font-size:13px;color:var(--gm);min-width:120px;">Salvataggio...</span><button class="btn btn-accent" onclick="salvaVersione()" style="font-size:12.5px;padding:5px 14px;" title="Ctrl+S">↓ Salva</button></div>
+</div>
+<div class="tabs">
+<button class="tab active" id="tab-dashboard" onclick="switchTab('dashboard')">Dashboard</button>
+<button class="tab" id="tab-oggetti" onclick="switchTab('oggetti')">Oggetti Finiti</button>
+<button class="tab" id="tab-materie" onclick="switchTab('materie')">Materie Prime</button>
+<button class="tab" id="tab-distinte" onclick="switchTab('distinte')">Distinta Base</button>
+<button class="tab" id="tab-acquisti" onclick="switchTab('acquisti')">Acquisti</button>
+<button class="tab" id="tab-lavorazioni" onclick="switchTab('lavorazioni')">Lavorazioni</button>
+<button class="tab" id="tab-scarico" onclick="switchTab('scarico')">Movimenti</button>
+</div>
+<div class="main">
+<div class="panel active" id="panel-dashboard">
+<div id="dashboardContainer"></div>
+</div>
+<div class="panel" id="panel-oggetti">
+<div class="toolbar">
+<div class="search-wrap">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b6bebb" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+<input type="text" id="searchInput" placeholder="Cerca oggetto..." oninput="renderOggetti()">
+</div>
+<select id="filterLoc" onchange="renderOggetti()">
+<option value="">Tutte le location</option>
+<option value="Showroom">Showroom</option>
+<option value="Atelier">Atelier</option>
+<option value="Altra">Altra</option>
+</select>
+<select id="filterCat" onchange="renderOggetti()">
+<option value="">Tutte le categorie</option>
+<option value="letto">Letti</option>
+<option value="materasso">Materassi</option>
+<option value="topper">Toppers</option>
+<option value="accessori">Accessori</option>
+<option value="arredi">Arredi</option>
+<option value="coperte">Coperte</option>
+<option value="lenzuola">Lenzuola &amp; Cuscini</option>
+</select>
+<button class="btn btn-accent" onclick="openOggettoModal()">+ Aggiungi oggetto</button>
+<button class="btn btn-out" onclick="exportOggettiCSV()">Esporta CSV</button>
+<button class="btn btn-red" style="margin-left:auto" onclick="resetTutti()">Reset dati</button>
+</div>
+<div class="stats" id="statsOggetti"></div>
+<div id="containerOggetti"></div>
+</div>
+<div class="panel" id="panel-materie">
+<div class="toolbar">
+<div class="search-wrap" style="max-width:260px;">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b6bebb" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+<input type="text" id="mpSearch" placeholder="Cerca materia prima..." oninput="renderMaterie()">
+</div>
+<select id="mpFiltCat" onchange="renderMaterie()">
+<option value="">Tutte le categorie</option>
+<option value="fibra">Fibre naturali</option>
+<option value="tessuto">Tessuti</option>
+<option value="nuclei">Nuclei</option>
+<option value="consumabile">Consumabili</option>
+</select>
+<button class="btn btn-accent" onclick="openMpModal()">+ Aggiungi materia prima</button>
+<button class="btn btn-out" onclick="openCaricoModal()">Rettifica manuale</button>
+<button class="btn btn-out" onclick="exportMpCSV()">Esporta CSV</button>
+</div>
+<div class="stats" id="statsMaterie"></div>
+<div id="containerMaterie"></div>
+</div>
+<div class="panel" id="panel-distinte">
+<div class="toolbar">
+<select id="dbFiltCat" onchange="renderCatalogo()">
+<option value="">Tutte le categorie</option>
+<option value="materasso">Materassi</option>
+<option value="topper">Toppers</option>
+<option value="sistema">Letti completi</option>
+</select>
+<div class="search-wrap" style="max-width:260px;">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b6bebb" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+<input type="text" id="dbSearch" placeholder="Cerca modello..." oninput="renderCatalogo()">
+</div>
+<button class="btn btn-accent" onclick="openNuovoProdModal()">+ Nuovo prodotto</button>
+<button class="btn btn-out" onclick="exportDistinteCSV()">Esporta CSV</button>
+</div>
+<div class="stats" id="statsDistinte"></div>
+<div id="containerDistinte"></div>
+</div>
+<div class="overlay" id="overlayNuovoProd">
+<div class="modal">
+<div class="modal-title" id="titleNuovoProd">Nuovo Prodotto</div>
+<div class="fg">
+<div class="fg-full"><label class="fl">Nome prodotto</label><input class="fi" type="text" id="np_nome" placeholder="es. Letto completo Pebble"></div>
+<div>
+<label class="fl">Categoria</label>
+<select class="fi" id="np_cat">
+<option value="materasso">Materasso</option>
+<option value="topper">Topper</option>
+<option value="sistema">Letto completo</option>
+</select>
+</div>
+<div>
+<label class="fl">Misure disponibili</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+<label style="display:flex;align-items:center;gap:4px;font-size:13px;"><input type="checkbox" id="np_s100" value="100"> 100×200</label>
+<label style="display:flex;align-items:center;gap:4px;font-size:13px;"><input type="checkbox" id="np_s160" value="160" checked=""> 160×200</label>
+<label style="display:flex;align-items:center;gap:4px;font-size:13px;"><input type="checkbox" id="np_s180" value="180" checked=""> 180×200</label>
+<label style="display:flex;align-items:center;gap:4px;font-size:13px;"><input type="checkbox" id="np_s200" value="200"> 200×200</label>
+</div>
+</div>
+<div class="fg-full"><label class="fl">Note</label><input class="fi" type="text" id="np_note" placeholder="Composizione, varianti, artigiano..."></div>
+</div>
+<div class="ma">
+<button class="btn btn-out" onclick="closeNuovoProdModal()">Annulla</button>
+<button class="btn btn-accent" onclick="saveNuovoProd()">Crea prodotto</button>
+</div>
+</div>
+</div>
+<div class="panel" id="panel-scarico">
+<div class="docs-intro">Storico dei movimenti di magazzino calcolato da tutte le fatture dal 2024 a oggi. <b>Stato attuale</b> mostra la giacenza di oggi; ogni <b>anno</b> mostra il bilancio annuale e mensile delle materie prime <b>caricate</b> dagli acquisti e <b>consumate</b> dalle lavorazioni.</div>
+<div class="toolbar">
+<div style="flex:1"></div>
+<button class="btn btn-out" onclick="exportLogCSV()">Esporta movimenti CSV</button>
+<button class="btn btn-out" onclick="openMovimentoModal()">+ Rettifica manuale</button>
+</div>
+<div class="qtr-bar" id="qtrBar"><button class="qtr-btn" onclick="movView='2024';movMonth='';renderMovimenti()">Anno 2024<small>storico 2024</small></button><button class="qtr-btn" onclick="movView='2025';movMonth='';renderMovimenti()">Anno 2025<small>storico 2025</small></button><button class="qtr-btn" onclick="movView='2026';movMonth='';renderMovimenti()">Anno 2026<small>anno in corso</small></button><button class="qtr-btn active" onclick="movView='attuale';movMonth='';renderMovimenti()" style="margin-left:10px;border-left-width:3px;border-left-color:var(--oro);">Stato attuale<small>giacenza di oggi</small></button></div>
+<div id="movContainer"></div>
+</div>
+<div class="panel" id="panel-acquisti">
+<div class="docs-intro">Materie prime e prodotti acquistati dai fornitori. Ogni fattura registrata <b>carica</b> le materie prime collegate in magazzino.</div>
+<div class="toolbar">
+<div class="search-wrap">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b6bebb" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+<input type="text" id="acqSearch" placeholder="Cerca fornitore, materiale, n° ordine..." oninput="renderAcquisti()">
+</div>
+<select id="acqFiltAnno" onchange="renderAcquisti()"><option value="">Tutti gli anni</option><option value="2026">2026</option><option value="2025">2025</option></select>
+<select id="acqFiltForn" onchange="renderAcquisti()"><option value="">Tutti i fornitori</option><option value="Fibre Verdi">Fibre Verdi</option><option value="Imballi Rondine">Imballi Rondine</option><option value="Nuclei Nord">Nuclei Nord</option><option value="Tessitura Blu">Tessitura Blu</option></select>
+<div style="flex:1"></div>
+<button class="btn btn-out" onclick="exportDocsCSV('acquisto')">Esporta CSV</button>
+<button class="btn btn-out" onclick="openPdfModal('acquisto')" style="border-color:var(--oro-s);color:var(--oro-s);">↥ Importa fattura PDF</button>
+<button class="btn btn-accent" onclick="openOrdineModal(null,'acquisto')">+ Nuovo Acquisto</button>
+</div>
+<div class="stats" id="acqStats"></div>
+<div id="acqContainer"></div>
+</div>
+<div class="panel" id="panel-lavorazioni">
+<div class="docs-intro">Fatture di Lab. Nord &amp; Lab. Sud per i prodotti che ci fabbricano. Ogni fattura consegnata <b>scarica</b> le materie prime della distinta base del modello.</div>
+<div class="toolbar">
+<div class="search-wrap">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b6bebb" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+<input type="text" id="lavSearch" placeholder="Cerca artigiano, prodotto, n° fattura..." oninput="renderLavorazioni()">
+</div>
+<select id="lavFiltAnno" onchange="renderLavorazioni()"><option value="">Tutti gli anni</option><option value="2026">2026</option><option value="2025">2025</option></select>
+<select id="lavFiltForn" onchange="renderLavorazioni()"><option value="">Tutti i fornitori</option><option value="Laboratorio Ginestra">Laboratorio Ginestra</option><option value="Corriere Stella">Corriere Stella</option><option value="Falegnameria Olmo">Falegnameria Olmo</option></select>
+<div style="flex:1"></div>
+<button class="btn btn-out" onclick="exportDocsCSV('lavorazione')">Esporta CSV</button>
+<button class="btn btn-out" onclick="openPdfModal('lavorazione')" style="border-color:var(--oro-s);color:var(--oro-s);">↥ Importa fattura PDF</button>
+<button class="btn btn-accent" onclick="openOrdineModal(null,'lavorazione')">+ Nuova Lavorazione</button>
+</div>
+<div class="stats" id="lavStats"></div>
+<div id="lavContainer"></div>
+</div>
+</div>
+<div class="overlay" id="overlayDistinta">
+<div class="modal modal-wide">
+<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:4px;">
+<div class="modal-title" id="titleDistinta" style="margin-bottom:0">Distinta Base</div>
+<span style="font-size:13px;color:var(--gs);font-style:italic" id="subtitleDistinta"></span>
+</div>
+<div id="dbLinkedNotice" style="display:none;" class="db-readonly-notice">
+<div class="db-readonly-notice-text">
+<strong id="dbLinkedNoticeName">Distinta collegata al catalogo</strong>
+La distinta è gestita dal modello catalogo. Modificala dalla scheda Distinta Base per aggiornare tutti gli oggetti collegati.
+</div>
+<button class="btn btn-out btn-sm" onclick="goToCatalogoFromModal()">→ Vai al Catalogo</button>
+</div>
+<div id="dbSuggestBar" style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:10px 12px;background:var(--sfondo);border:1px solid var(--gc);">
+<span style="font-size:13px;color:var(--gs);">Carica template →</span>
+<select class="db-suggest" id="db-suggest-cat" onchange="updateSuggestModel()">
+<option value="">— tipo —</option>
+<option value="materasso">Materasso</option>
+<option value="topper">Topper</option>
+</select>
+<select class="db-suggest" id="db-suggest-model" onchange="updateSuggestSize()">
+<option value="">— modello —</option>
+</select>
+<select class="db-suggest" id="db-suggest-size">
+<option value="">— misura —</option>
+<option value="100">100×200</option>
+<option value="160">160×200</option>
+<option value="180">180×200</option>
+<option value="200">200×200</option>
+</select>
+<button class="btn btn-out btn-sm" onclick="applicaSuggerimento()">Applica</button>
+</div>
+<div class="db-section-title" id="dbComponentiTitle">Componenti</div>
+<div class="db-row db-row-head" style="padding-bottom:6px;">
+<span>Materia Prima</span><span style="text-align:right">Quantità</span><span>Unità</span><span style="text-align:right">€/unità</span><span style="text-align:right">Subtotale</span><span></span>
+</div>
+<div id="dbRows"></div>
+<button class="btn btn-out btn-sm" onclick="addDistintaRow()" style="margin-top:10px;">+ Aggiungi voce</button>
+<div class="db-cost-bar">
+<span class="db-cost-label">Costo materiali stimato</span>
+<span class="db-cost-val" id="dbCostoTot">—</span>
+</div>
+<div id="dbStockCheck"></div>
+<div class="ma">
+<button class="btn btn-out" onclick="closeDistintaModal()">Annulla</button>
+<button class="btn btn-red btn-sm" onclick="svuotaDistinta()" style="margin-right:auto">Svuota</button>
+<button class="btn btn-accent" onclick="saveDistinta()">Salva distinta</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="overlayOggetto">
+<div class="modal">
+<div class="modal-title" id="titleOggetto">Nuovo Oggetto</div>
+<div class="fg">
+<div class="fg-full"><label class="fl">Descrizione</label><input class="fi" type="text" id="o_desc" placeholder="es. Sistema letto Pebble 180x200"></div>
+<div><label class="fl">Misura</label><input class="fi" type="text" id="o_misura" placeholder="es. 180x200"></div>
+<div>
+<label class="fl">Categoria</label>
+<select class="fi" id="o_cat">
+<option value="letto">Letto</option>
+<option value="materasso">Materasso</option>
+<option value="topper">Topper</option>
+<option value="accessori">Accessori</option>
+<option value="arredi">Arredi</option>
+<option value="coperte">Coperte</option>
+<option value="lenzuola">Lenzuola &amp; Cuscini</option>
+</select>
+</div>
+<div>
+<label class="fl">Location</label>
+<select class="fi" id="o_loc">
+<option value="Showroom">Showroom (Showroom)</option>
+<option value="Atelier">Atelier (Laboratorio)</option>
+<option value="Altra">Altra</option>
+</select>
+</div>
+<div><label class="fl">Quantità</label><input class="fi" type="number" id="o_qty" min="0" value="1"></div>
+<div><label class="fl">Valore Unitario (€)</label><input class="fi" type="number" id="o_val" min="0" step="0.01" placeholder="0.00"></div>
+<div class="fg-full"><label class="fl">Note</label><input class="fi" type="text" id="o_note" placeholder="Campionario, esposizione, prototipo..."></div>
+<div class="fg-full" style="border-top:1px solid var(--gc);padding-top:14px;">
+<label class="fl" style="margin-bottom:8px;">⛓ Collega a modello catalogo <span style="font-weight:300;text-transform:none;letter-spacing:0;color:var(--gm)">(opzionale — sincronizza la distinta base automaticamente)</span></label>
+<div style="display:grid;grid-template-columns:1fr 130px;gap:8px;">
+<select class="fi" id="o_link_prod" onchange="updateOggettoLinkSize()">
+<option value="">— nessun collegamento —</option>
+</select>
+<select class="fi" id="o_link_size">
+<option value="">— misura —</option>
+</select>
+</div>
+</div>
+</div>
+<div class="ma">
+<button class="btn btn-out" onclick="closeOggettoModal()">Annulla</button>
+<button class="btn btn-accent" onclick="saveOggetto()">Salva</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="overlayMp">
+<div class="modal">
+<div class="modal-title" id="titleMp">Nuova Materia Prima</div>
+<div class="fg">
+<div class="fg-full"><label class="fl">Nome</label><input class="fi" type="text" id="mp_nome" placeholder="es. Falda di cotone"></div>
+<div>
+<label class="fl">Location</label>
+<select class="fi" id="mp_loc">
+<option value="labnord">Lab. Nord</option>
+<option value="labsud">Lab. Sud</option>
+<option value="altro">Altro</option>
+</select>
+</div>
+<div>
+<label class="fl">Categoria</label>
+<select class="fi" id="mp_cat">
+<option value="fibra">Fibra naturale</option>
+<option value="tessuto">Tessuto</option>
+<option value="nuclei">Nuclei</option>
+<option value="consumabile">Consumabile</option>
+</select>
+</div>
+<div>
+<label class="fl">Unità di misura</label>
+<select class="fi" id="mp_unita">
+<option value="kg">kg</option>
+<option value="sqm">sqm</option>
+<option value="ml">ml (metri lineari)</option>
+<option value="pz">pz</option>
+</select>
+</div>
+<div><label class="fl">Saldo iniziale (prima del 2024)</label><input class="fi" type="number" id="mp_qty" step="0.01" value="0"></div>
+<div><label class="fl">Prezzo unitario (€)</label><input class="fi" type="number" id="mp_prezzo" min="0" step="0.01" placeholder="0.00"></div>
+<div><label class="fl">Soglia alert</label><input class="fi" type="number" id="mp_soglia" min="0" step="0.01" placeholder="0"></div>
+<div><label class="fl">Codice articolo</label><input class="fi" type="text" id="mp_codice" placeholder="opzionale"></div>
+<div class="fg-full"><label class="fl">Note</label><input class="fi" type="text" id="mp_note"></div>
+</div>
+<div class="ma">
+<button class="btn btn-out" onclick="closeMpModal()">Annulla</button>
+<button class="btn btn-accent" onclick="saveMp()">Salva</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="overlayCarico">
+<div class="modal">
+<div class="modal-title">Rettifica manuale di magazzino</div>
+<div style="font-size:13px;color:var(--gs);margin-bottom:14px;">Per correzioni di inventario o movimenti non legati a un ordine. Gli acquisti e le lavorazioni si registrano dalle rispettive schede.</div>
+<div class="fg">
+<div><label class="fl">Tipo movimento</label>
+<select class="fi" id="c_dir"><option value="carico">Carico (+)</option><option value="scarico">Scarico (−)</option></select></div>
+<div><label class="fl">Quantità</label><input class="fi" type="number" id="c_qty" min="0" step="0.01"></div>
+<div class="fg-full"><label class="fl">Materia Prima</label><select class="fi" id="c_mp"></select></div>
+<div><label class="fl">N° Fattura / Rif.</label><input class="fi" type="text" id="c_fattura" placeholder="opzionale"></div>
+<div><label class="fl">Data</label><input class="fi" type="date" id="c_data"></div>
+<div class="fg-full"><label class="fl">Note</label><input class="fi" type="text" id="c_note" placeholder="Motivo della rettifica"></div>
+</div>
+<div class="ma">
+<button class="btn btn-out" onclick="closeCaricoModal()">Annulla</button>
+<button class="btn btn-accent" onclick="saveCarico()">Registra movimento</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="overlayOrdine">
+<div class="modal modal-xl">
+<div id="ordineModalBody"></div>
+</div>
+</div>
+<div class="overlay" id="overlayPdf">
+<div class="modal modal-xl">
+<div id="pdfModalBody"></div>
+</div>
+</div>
+<div class="overlay" id="overlayMpStorico">
+<div class="modal modal-xl">
+<div id="mpStoricoBody"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var SCLOSED = '<' + '/script>';
+var _unsaved = false;
+var _fsa = false;
+const DEFAULT_OGGETTI = [];
+const DEFAULT_MP = [];
+const CONSUMI = {
+"pebble": {
+160: [ {
+"id": "mp7",
+"q": 5.3
+}, {
+"id": "mp1",
+"q": 7.5
+}, {
+"id": "mp3",
+"q": 2.5
+}, {
+"id": "mp9",
+"q": 1
+}, {
+"id": "mp11",
+"q": 1
+}, {
+"id": "mp12",
+"q": 6.6
+} ],
+180: [ {
+"id": "mp7",
+"q": 5.7
+}, {
+"id": "mp1",
+"q": 8.1
+}, {
+"id": "mp3",
+"q": 2.7
+}, {
+"id": "mp9",
+"q": 1
+}, {
+"id": "mp11",
+"q": 1
+}, {
+"id": "mp12",
+"q": 7
+} ],
+200: [ {
+"id": "mp7",
+"q": 6.1
+}, {
+"id": "mp1",
+"q": 8.8
+}, {
+"id": "mp3",
+"q": 2.9
+}, {
+"id": "mp9",
+"q": 1
+}, {
+"id": "mp11",
+"q": 1
+}, {
+"id": "mp12",
+"q": 7.4
+} ]
+},
+"fern": {
+160: [ {
+"id": "mp8",
+"q": 5.1
+}, {
+"id": "mp2",
+"q": 5
+}, {
+"id": "mp6",
+"q": 4.5
+}, {
+"id": "mp4",
+"q": 1.7
+}, {
+"id": "mp10",
+"q": 1
+}, {
+"id": "mp11",
+"q": 1
+} ],
+180: [ {
+"id": "mp8",
+"q": 5.4
+}, {
+"id": "mp2",
+"q": 5.5
+}, {
+"id": "mp6",
+"q": 4.9
+}, {
+"id": "mp4",
+"q": 1.9
+}, {
+"id": "mp10",
+"q": 1
+}, {
+"id": "mp11",
+"q": 1
+} ],
+200: [ {
+"id": "mp8",
+"q": 5.8
+}, {
+"id": "mp2",
+"q": 6
+}, {
+"id": "mp6",
+"q": 5.3
+}, {
+"id": "mp4",
+"q": 2
+}, {
+"id": "mp10",
+"q": 1
+}, {
+"id": "mp11",
+"q": 1
+} ]
+}
+};
+const CONSUMI_TOPPER = {
+"cotone": {
+160: [ {
+"id": "mp1",
+"q": 5
+}, {
+"id": "mp7",
+"q": 4.1
+}, {
+"id": "mp12",
+"q": 5.3
+} ],
+180: [ {
+"id": "mp1",
+"q": 5.5
+}, {
+"id": "mp7",
+"q": 4.4
+}, {
+"id": "mp12",
+"q": 5.7
+} ],
+200: [ {
+"id": "mp1",
+"q": 6
+}, {
+"id": "mp7",
+"q": 4.7
+}, {
+"id": "mp12",
+"q": 6.1
+} ]
+},
+"piuma": {
+160: [ {
+"id": "mp5",
+"q": 1.7
+}, {
+"id": "mp8",
+"q": 4.2
+}, {
+"id": "mp12",
+"q": 5.4
+} ],
+180: [ {
+"id": "mp5",
+"q": 1.8
+}, {
+"id": "mp8",
+"q": 4.5
+}, {
+"id": "mp12",
+"q": 5.8
+} ],
+200: [ {
+"id": "mp5",
+"q": 2
+}, {
+"id": "mp8",
+"q": 4.8
+}, {
+"id": "mp12",
+"q": 6.2
+} ]
+}
+};
+function consumiToDistinta(consumi) {
+if (!consumi || !Array.isArray(consumi)) return [];
+return consumi.map(c => ({
+mpId: c.id,
+qty: c.q
+}));
+}
+const DEFAULT_CATALOGO = [];
+let oggetti = [], nextOggettoId = 700;
+let mp = [], nextMpId = 200;
+let movimenti = [];
+let catalogo = [];
+let nextCatalogoId = 200;
+let editOggettoId = null, editMpId = null;
+let fornitori = [], nextFornitoreId = 1;
+let ordini = [], nextOrdineId = 1;
+const CAT_LABELS = {
+letto: 'Letto',
+materasso: 'Materasso',
+topper: 'Topper',
+accessori: 'Accessori',
+arredi: 'Arredi',
+coperte: 'Coperte',
+lenzuola: 'Lenzuola & Cuscini'
+};
+const MP_CAT_LABELS = {
+fibra: 'Fibra naturale',
+tessuto: 'Tessuto',
+nuclei: 'Nuclei',
+consumabile: 'Consumabile'
+};
+const LOC_LABELS = {
+labnord: 'Lab. Nord',
+labsud: 'Lab. Sud',
+altro: 'Altro'
+};
+function fmt(n) {
+return new Intl.NumberFormat('it-IT', {
+style: 'currency',
+currency: 'EUR'
+}).format(n);
+}
+let editDistintaId = null;
+let distintaRows = [];
+function calcCostoDistinta(distinta) {
+if (!distinta || !distinta.length) return 0;
+return distinta.reduce((s, c) => {
+const item = mp.find(i => i.id === c.mpId);
+return s + (item ? item.prezzo * c.qty : 0);
+}, 0);
+}
+function openDistintaModal(id) {
+editDistintaId = id;
+const ogg = oggetti.find(x => x.id === id);
+if (!ogg) return;
+document.getElementById('titleDistinta').textContent = 'Distinta Base';
+document.getElementById('subtitleDistinta').textContent = ogg.desc + (ogg.misura ? ' — ' + ogg.misura : '');
+const linked = ogg.linkedCatalogo;
+const notice = document.getElementById('dbLinkedNotice');
+const suggestBar = document.getElementById('dbSuggestBar');
+const addBtn = document.querySelector('#overlayDistinta .btn-out[onclick="addDistintaRow()"]');
+const svuotaBtn = document.querySelector('#overlayDistinta .btn-red');
+const saveBtn = document.querySelector('#overlayDistinta .btn-accent');
+if (linked) {
+const prod = catalogo.find(p => p.id === linked.prodId);
+document.getElementById('dbLinkedNoticeName').textContent = `${prod ? prod.nome : '?'} ${linked.size}×200`;
+notice.style.display = 'flex';
+suggestBar.style.display = 'none';
+if (addBtn) addBtn.style.display = 'none';
+if (svuotaBtn) svuotaBtn.style.display = 'none';
+if (saveBtn) saveBtn.textContent = 'Chiudi';
+} else {
+notice.style.display = 'none';
+suggestBar.style.display = 'flex';
+if (addBtn) addBtn.style.display = '';
+if (svuotaBtn) svuotaBtn.style.display = '';
+if (saveBtn) saveBtn.textContent = 'Salva distinta';
+}
+distintaRows = JSON.parse(JSON.stringify(ogg.distinta || []));
+renderDistintaRows();
+document.getElementById('db-suggest-cat').value = '';
+document.getElementById('db-suggest-model').innerHTML = '<option value="">— modello —</option>';
+document.getElementById('db-suggest-size').value = '';
+document.getElementById('overlayDistinta').classList.add('show');
+}
+function closeDistintaModal() {
+document.getElementById('overlayDistinta').classList.remove('show');
+editDistintaId = null;
+distintaRows = [];
+}
+function goToCatalogoFromModal() {
+const ogg = oggetti.find(x => x.id === editDistintaId);
+closeDistintaModal();
+if (!ogg || !ogg.linkedCatalogo) return;
+expandedProdId = ogg.linkedCatalogo.prodId;
+activeSizeTabs[ogg.linkedCatalogo.prodId] = ogg.linkedCatalogo.size;
+switchTab('distinte');
+setTimeout(() => {
+const el = document.getElementById('pcard-' + ogg.linkedCatalogo.prodId);
+if (el) el.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}, 150);
+}
+function syncLinkedOggetti(prodId, size) {
+const prod = catalogo.find(p => p.id === prodId);
+if (!prod) return 0;
+let synced = 0;
+oggetti.forEach(o => {
+if (o.linkedCatalogo && o.linkedCatalogo.prodId === prodId && o.linkedCatalogo.size === size) {
+o.distinta = JSON.parse(JSON.stringify(prod.distinte[size] || []));
+synced++;
+}
+});
+if (synced > 0) {
+saveOggetti();
+}
+return synced;
+}
+function syncAllLinkedOggetti() {
+oggetti.forEach(o => {
+if (!o.linkedCatalogo) return;
+const prod = catalogo.find(p => p.id === o.linkedCatalogo.prodId);
+if (prod) {
+o.distinta = JSON.parse(JSON.stringify(prod.distinte[o.linkedCatalogo.size] || []));
+}
+});
+}
+function renderDistintaRows() {
+const c = document.getElementById('dbRows');
+if (!distintaRows.length) {
+c.innerHTML = '<div style="padding:16px 0;color:var(--gm);font-size:14px;text-align:center;">Nessun componente — usa il template o aggiungi manualmente</div>';
+updateDistintaCosto();
+return;
+}
+const mpOptions = mp.map(m => `<option value="${m.id}">${m.nome}</option>`).join('');
+c.innerHTML = distintaRows.map((row, idx) => {
+const item = mp.find(i => i.id === row.mpId);
+const unita = item ? item.unita : '—';
+const prezzo = item ? item.prezzo : 0;
+const sub = prezzo * row.qty;
+return `<div class="db-row">\n      <select class="db-select" onchange="distintaRows[${idx}].mpId=this.value;renderDistintaRows()">\n        <option value="">— seleziona MP —</option>${mp.map(m => `<option value="${m.id}"${m.id === row.mpId ? ' selected' : ''}>${m.nome}</option>`).join('')}\n      </select>\n      <input class="db-input" type="number" step="0.01" min="0" value="${row.qty}" onchange="distintaRows[${idx}].qty=parseFloat(this.value)||0;updateDistintaCosto()">\n      <span style="font-size:13px;color:var(--gs);padding:0 4px">${unita}</span>\n      <span style="font-size:13px;color:var(--gs);text-align:right">${prezzo > 0 ? fmt(prezzo) : '—'}</span>\n      <span style="font-size:14px;font-weight:500;text-align:right;color:var(--nero)">${sub > 0 ? fmt(sub) : '—'}</span>\n      <button onclick="distintaRows.splice(${idx},1);renderDistintaRows()" style="background:none;border:none;cursor:pointer;color:var(--gm);font-size:15px;line-height:1;padding:2px 4px;" title="Rimuovi">×</button>\n    </div>`;
+}).join('');
+updateDistintaCosto();
+}
+function updateDistintaCosto() {
+const costo = calcCostoDistinta(distintaRows.map(r => ({
+mpId: r.mpId,
+qty: r.qty
+})));
+document.getElementById('dbCostoTot').textContent = costo > 0 ? fmt(costo) : '—';
+const sc = document.getElementById('dbStockCheck');
+const problemi = distintaRows.filter(r => {
+const item = mp.find(i => i.id === r.mpId);
+return item && item.qty < r.qty;
+});
+if (!problemi.length) {
+sc.innerHTML = '';
+return;
+}
+sc.innerHTML = `<div style="margin:10px 0;padding:10px 14px;background:#fff5f5;border-left:3px solid var(--rosso);">\n    <div style="font-size:13px;color:var(--rosso);margin-bottom:6px;">⚠ Stock insufficiente per 1 unità</div>\n    ${problemi.map(r => {
+const it = mp.find(i => i.id === r.mpId);
+return `<div style="font-size:13px;color:var(--nero);padding:2px 0;">${it.nome}: serve ${r.qty} ${it.unita}, disponibile ${it.qty} ${it.unita}</div>`;
+}).join('')}\n  </div>`;
+}
+function addDistintaRow() {
+distintaRows.push({
+mpId: '',
+qty: 0
+});
+renderDistintaRows();
+}
+function svuotaDistinta() {
+if (!confirm('Svuotare tutta la distinta?')) return;
+distintaRows = [];
+renderDistintaRows();
+}
+function saveDistinta() {
+const ogg = oggetti.find(x => x.id === editDistintaId);
+if (!ogg) return;
+if (ogg.linkedCatalogo) {
+closeDistintaModal();
+return;
+}
+ogg.distinta = distintaRows.filter(r => r.mpId && r.qty > 0).map(r => ({
+mpId: r.mpId,
+qty: r.qty
+}));
+saveOggetti();
+renderOggetti();
+closeDistintaModal();
+toast(`Distinta salvata — ${ogg.distinta.length} componenti`);
+}
+function updateSuggestModel() {
+const cat = document.getElementById('db-suggest-cat').value;
+const sel = document.getElementById('db-suggest-model');
+sel.innerHTML = '<option value="">— modello —</option>';
+if (cat === 'materasso') {
+const models = {
+pebble: 'Pebble',
+fern: 'Fern',
+willow: 'Willow'
+};
+Object.entries(models).forEach(([v, l]) => sel.innerHTML += `<option value="${v}">${l}</option>`);
+} else if (cat === 'topper') {
+const models = {
+cotone: 'Topper Cotone',
+piuma: 'Topper Piuma'
+};
+Object.entries(models).forEach(([v, l]) => sel.innerHTML += `<option value="${v}">${l}</option>`);
+}
+}
+function updateSuggestSize() {}
+function applicaSuggerimento() {
+const cat = document.getElementById('db-suggest-cat').value;
+const model = document.getElementById('db-suggest-model').value;
+const size = parseInt(document.getElementById('db-suggest-size').value);
+if (!model || !size) {
+alert('Seleziona modello e misura.');
+return;
+}
+let consumi = null;
+if (cat === 'materasso') consumi = (CONSUMI[model] || {})[size]; else if (cat === 'topper') consumi = (CONSUMI_TOPPER[model] || {})[size];
+if (!consumi) {
+alert('Dati non disponibili per questa combinazione.');
+return;
+}
+if (distintaRows.length && !confirm('Sostituire la distinta attuale con il template?')) return;
+distintaRows = consumi.map(c => ({
+mpId: c.id,
+qty: c.q
+}));
+renderDistintaRows();
+toast(`Template caricato — ${model} ${size}×200`);
+}
+function load() {
+if (window.__SNAP__) {
+try {
+var s = window.__SNAP__;
+oggetti = s.oggetti.items || JSON.parse(JSON.stringify(DEFAULT_OGGETTI));
+nextOggettoId = s.oggetti.nextId || 200;
+mp = s.mp.items || JSON.parse(JSON.stringify(DEFAULT_MP));
+nextMpId = s.mp.nextId || 300;
+movimenti = s.mp.movimenti || [];
+catalogo = s.catalogo ? s.catalogo.items || JSON.parse(JSON.stringify(DEFAULT_CATALOGO)) : JSON.parse(JSON.stringify(DEFAULT_CATALOGO));
+nextCatalogoId = s.catalogo ? s.catalogo.nextId || 200 : 200;
+fornitori = s.fornitori && s.fornitori.items || [];
+nextFornitoreId = s.fornitori && s.fornitori.nextId || fornitori.length + 1;
+ordini = s.ordini && s.ordini.items || [];
+nextOrdineId = s.ordini && s.ordini.nextId || ordini.length + 1;
+oggetti.forEach(o => {
+if (!o.distinta) o.distinta = [];
+if (!('linkedCatalogo' in o)) o.linkedCatalogo = null;
+});
+catalogo.forEach(p => {
+if (!p.distinte) p.distinte = {};
+if (!p.moltiplicatori) p.moltiplicatori = {};
+});
+migrateData();
+return;
+} catch (e) {}
+}
+try {
+const s = LS.getItem('la_oggetti');
+if (s) {
+const p = JSON.parse(s);
+oggetti = p.items || JSON.parse(JSON.stringify(DEFAULT_OGGETTI));
+nextOggettoId = p.nextId || 200;
+} else {
+oggetti = JSON.parse(JSON.stringify(DEFAULT_OGGETTI));
+nextOggettoId = 200;
+}
+} catch (e) {
+oggetti = JSON.parse(JSON.stringify(DEFAULT_OGGETTI));
+nextOggettoId = 200;
+LS.removeItem('la_oggetti');
+}
+oggetti.forEach(o => {
+if (!o.distinta) o.distinta = [];
+if (!('linkedCatalogo' in o)) o.linkedCatalogo = null;
+});
+try {
+const s = LS.getItem('la_mp');
+if (s) {
+const p = JSON.parse(s);
+mp = p.items || JSON.parse(JSON.stringify(DEFAULT_MP));
+nextMpId = p.nextId || 300;
+movimenti = p.movimenti || [];
+} else {
+mp = JSON.parse(JSON.stringify(DEFAULT_MP));
+nextMpId = 300;
+movimenti = [];
+}
+} catch (e) {
+mp = JSON.parse(JSON.stringify(DEFAULT_MP));
+nextMpId = 300;
+movimenti = [];
+LS.removeItem('la_mp');
+}
+try {
+const s = LS.getItem('la_catalogo');
+if (s) {
+const p = JSON.parse(s);
+catalogo = p.items || JSON.parse(JSON.stringify(DEFAULT_CATALOGO));
+nextCatalogoId = p.nextId || 200;
+} else {
+catalogo = JSON.parse(JSON.stringify(DEFAULT_CATALOGO));
+nextCatalogoId = 200;
+}
+} catch (e) {
+catalogo = JSON.parse(JSON.stringify(DEFAULT_CATALOGO));
+nextCatalogoId = 200;
+LS.removeItem('la_catalogo');
+}
+catalogo.forEach(p => {
+if (!p.distinte) p.distinte = {};
+if (!p.moltiplicatori) p.moltiplicatori = {};
+});
+try {
+const s = LS.getItem('la_ordini');
+if (s) {
+const p = JSON.parse(s);
+ordini = p.ordini || [];
+nextOrdineId = p.nextOrdineId || 1;
+fornitori = p.fornitori || [];
+nextFornitoreId = p.nextFornitoreId || 1;
+}
+} catch (e) {
+ordini = [];
+fornitori = [];
+}
+migrateData();
+}
+function migrateData() {
+catalogo.forEach(p => {
+if (!p.nuclei) p.nuclei = {
+nome: 'Nuclei',
+fornitore: 'Nuclei Nord',
+costi: {}
+};
+if (!p.nuclei.costi) p.nuclei.costi = {};
+});
+mp.forEach(m => {
+if (m.qtyIniziale === undefined) m.qtyIniziale = numIt(m.qty) || 0;
+});
+ordini.forEach(o => {
+if (!o.righe) o.righe = [];
+if (!o.pagamenti) o.pagamenti = [];
+o.righe.forEach(r => {
+if (!r.distinta) r.distinta = [];
+if (!r.distintaTesto) r.distintaTesto = [];
+if (r.tipo === undefined) r.tipo = 'merce';
+});
+if (o.movimentiApplicati === undefined) o.movimentiApplicati = false;
+if (o.storico === undefined) o.storico = false;
+if (o.iva === undefined) o.iva = 0;
+});
+}
+function saveOggetti() {
+try {
+LS.setItem('la_oggetti', JSON.stringify({
+items: oggetti,
+nextId: nextOggettoId
+}));
+} catch (e) {}
+scheduleSave();
+}
+function saveMpData() {
+try {
+LS.setItem('la_mp', JSON.stringify({
+items: mp,
+nextId: nextMpId,
+movimenti: movimenti
+}));
+} catch (e) {}
+scheduleSave();
+}
+function saveCatalogo() {
+try {
+LS.setItem('la_catalogo', JSON.stringify({
+items: catalogo,
+nextId: nextCatalogoId
+}));
+} catch (e) {}
+scheduleSave();
+}
+function saveOrdini() {
+try {
+LS.setItem('la_ordini', JSON.stringify({
+ordini: ordini,
+nextOrdineId: nextOrdineId,
+fornitori: fornitori,
+nextFornitoreId: nextFornitoreId
+}));
+} catch (e) {}
+scheduleSave();
+}
+function resetTutti() {
+if (!confirm('Cancellare tutti i dati salvati e tornare ai default?')) return;
+LS.removeItem('la_oggetti');
+LS.removeItem('la_mp');
+LS.removeItem('la_catalogo');
+location.reload();
+}
+function renderOggetti() {
+const q = (document.getElementById('searchInput').value || '').toLowerCase();
+const fLoc = document.getElementById('filterLoc').value;
+const fCat = document.getElementById('filterCat').value;
+const filtered = oggetti.filter(i => {
+const mq = !q || i.desc.toLowerCase().includes(q) || (i.misura || '').toLowerCase().includes(q) || (i.note || '').toLowerCase().includes(q);
+return mq && (!fLoc || i.loc === fLoc) && (!fCat || i.cat === fCat);
+});
+const tot = filtered.reduce((s, i) => s + i.val * i.qty, 0);
+const totQ = filtered.reduce((s, i) => s + i.qty, 0);
+const byLoc = l => filtered.filter(i => i.loc === l).reduce((s, i) => s + i.val * i.qty, 0);
+document.getElementById('statsOggetti').innerHTML = `\n    <div class="stat"><div class="stat-l">Valore totale</div><div class="stat-v">${fmt(tot)}</div></div>\n    <div class="stat"><div class="stat-l">N° unità</div><div class="stat-v">${totQ}</div></div>\n    <div class="stat"><div class="stat-l">Showroom</div><div class="stat-v">${fmt(byLoc('Showroom'))}</div></div>\n    <div class="stat"><div class="stat-l">Atelier</div><div class="stat-v">${fmt(byLoc('Atelier'))}</div></div>\n    <div class="stat"><div class="stat-l">Altra</div><div class="stat-v">${fmt(byLoc('Altra'))}</div></div>\n  `;
+const locs = fLoc ? [ fLoc ] : [ 'Showroom', 'Atelier', 'Altra' ];
+const c = document.getElementById('containerOggetti');
+c.innerHTML = '';
+let hasAny = false;
+locs.forEach(loc => {
+const grp = filtered.filter(i => i.loc === loc);
+if (!grp.length) return;
+hasAny = true;
+const locLabel = loc === 'Showroom' ? 'Via Showroom 4 — Showroom' : loc === 'Atelier' ? 'Atelier — Laboratorio' : 'Altra Location / Esterno';
+const locTot = grp.reduce((s, i) => s + i.val * i.qty, 0);
+const rows = grp.map(i => {
+const db = i.distinta || [];
+const dbCosto = calcCostoDistinta(db);
+const linked = i.linkedCatalogo;
+let dbBadge;
+if (linked) {
+const prod = catalogo.find(p => p.id === linked.prodId);
+const prodName = prod ? prod.nome : '?';
+dbBadge = db.length > 0 ? `<span class="db-badge db-linked" onclick="openDistintaModal(${i.id})" title="Sincronizzato da catalogo: ${prodName} ${linked.size}×200">⛓ ${prodName} ${linked.size}×200 · ${fmt(dbCosto)}</span>` : `<span class="db-badge db-linked" onclick="openDistintaModal(${i.id})" title="${prodName} — distinta ancora vuota nel catalogo">⛓ ${prodName} ${linked.size}×200 (vuota)</span>`;
+} else if (db.length > 0) {
+dbBadge = `<span class="db-badge" onclick="openDistintaModal(${i.id})">⊞ ${db.length} voci · ${fmt(dbCosto)}</span>`;
+} else {
+dbBadge = `<span class="db-badge db-empty" onclick="openDistintaModal(${i.id})">+ distinta</span>`;
+}
+return `<tr>\n      <td>${i.desc}</td>\n      <td>${i.misura || '—'}</td>\n      <td><span class="cat-badge cat-${i.cat}">${CAT_LABELS[i.cat] || i.cat}</span></td>\n      <td class="tac fw5">\n        <div class="qty-ctrl">\n          <button class="qty-btn" onclick="quickQty(${i.id},-1)">−</button>\n          <span style="min-width:22px;text-align:center;">${i.qty}</span>\n          <button class="qty-btn" onclick="quickQty(${i.id},+1)">+</button>\n        </div>\n      </td>\n      <td class="tar">${fmt(i.val)}</td>\n      <td class="tar fw5" style="color:var(--oro-s)">${fmt(i.val * i.qty)}</td>\n      <td>${dbBadge}</td>\n      <td class="italic">${i.note || ''}</td>\n      <td class="tac">\n        <button class="btn btn-out btn-sm" onclick="openOggettoModal(${i.id})">Modifica</button>\n        <button class="btn btn-sm" style="color:var(--rosso);border:1px solid transparent" onclick="deleteOggetto(${i.id})">✕</button>\n      </td>\n    </tr>`;
+}).join('');
+c.innerHTML += `<div class="loc-section">\n      <div class="loc-head">\n        <div class="loc-title">${locLabel}</div>\n        <div class="loc-badge">${loc.toUpperCase()}</div>\n        <div class="loc-tot">${grp.reduce((s, i) => s + i.qty, 0)} oggetti &nbsp;·&nbsp; <strong>${fmt(locTot)}</strong></div>\n      </div>\n      <div class="tw"><table>\n        <thead><tr>\n          <th style="min-width:220px">Descrizione</th><th>Misura</th><th>Categoria</th>\n          <th style="text-align:center">Qtà</th><th style="text-align:right">Val. Unit.</th>\n          <th style="text-align:right">Totale</th><th style="min-width:140px">Distinta Base</th><th style="min-width:150px">Note</th><th style="text-align:center">Azioni</th>\n        </tr></thead>\n        <tbody>${rows}</tbody>\n      </table></div>\n    </div>`;
+});
+if (!hasAny) c.innerHTML = '<div class="empty">Nessun oggetto trovato.</div>';
+}
+function openOggettoModal(id = null) {
+editOggettoId = id;
+document.getElementById('titleOggetto').textContent = id ? 'Modifica Oggetto' : 'Nuovo Oggetto';
+const prodSel = document.getElementById('o_link_prod');
+prodSel.innerHTML = '<option value="">— nessun collegamento —</option>';
+catalogo.forEach(p => {
+prodSel.innerHTML += `<option value="${p.id}">${p.nome} (${CAT_PROD_LABELS[p.cat] || p.cat})</option>`;
+});
+if (id) {
+const i = oggetti.find(x => x.id === id);
+document.getElementById('o_desc').value = i.desc;
+document.getElementById('o_misura').value = i.misura || '';
+document.getElementById('o_cat').value = i.cat;
+document.getElementById('o_loc').value = i.loc;
+document.getElementById('o_qty').value = i.qty;
+document.getElementById('o_val').value = i.val;
+document.getElementById('o_note').value = i.note || '';
+if (i.linkedCatalogo) {
+prodSel.value = i.linkedCatalogo.prodId;
+updateOggettoLinkSize();
+document.getElementById('o_link_size').value = i.linkedCatalogo.size;
+} else {
+prodSel.value = '';
+updateOggettoLinkSize();
+}
+} else {
+document.getElementById('o_desc').value = '';
+document.getElementById('o_misura').value = '';
+document.getElementById('o_cat').value = 'letto';
+document.getElementById('o_loc').value = 'Showroom';
+document.getElementById('o_qty').value = 1;
+document.getElementById('o_val').value = '';
+document.getElementById('o_note').value = '';
+prodSel.value = '';
+updateOggettoLinkSize();
+}
+document.getElementById('overlayOggetto').classList.add('show');
+setTimeout(() => document.getElementById('o_desc').focus(), 50);
+}
+function updateOggettoLinkSize() {
+const prodId = document.getElementById('o_link_prod').value;
+const sizeSel = document.getElementById('o_link_size');
+sizeSel.innerHTML = '<option value="">— misura —</option>';
+if (!prodId) {
+sizeSel.disabled = true;
+return;
+}
+const prod = catalogo.find(p => p.id === prodId);
+if (!prod) {
+sizeSel.disabled = true;
+return;
+}
+sizeSel.disabled = false;
+(prod.sizes || []).forEach(s => sizeSel.innerHTML += `<option value="${s}">${s}×200</option>`);
+}
+function closeOggettoModal() {
+document.getElementById('overlayOggetto').classList.remove('show');
+editOggettoId = null;
+}
+function saveOggetto() {
+const desc = document.getElementById('o_desc').value.trim();
+if (!desc) {
+alert('Inserisci una descrizione.');
+return;
+}
+const existing = editOggettoId ? oggetti.find(i => i.id === editOggettoId) : null;
+const linkProdId = document.getElementById('o_link_prod').value || null;
+const linkSize = linkProdId ? parseInt(document.getElementById('o_link_size').value) || null : null;
+const linkedCatalogo = linkProdId && linkSize ? {
+prodId: linkProdId,
+size: linkSize
+} : null;
+let distinta = existing ? existing.distinta : [];
+if (linkedCatalogo) {
+const prod = catalogo.find(p => p.id === linkedCatalogo.prodId);
+if (prod) distinta = JSON.parse(JSON.stringify(prod.distinte[linkedCatalogo.size] || []));
+}
+const item = {
+id: editOggettoId || nextOggettoId++,
+desc: desc,
+misura: document.getElementById('o_misura').value.trim(),
+cat: document.getElementById('o_cat').value,
+loc: document.getElementById('o_loc').value,
+qty: parseInt(document.getElementById('o_qty').value) || 1,
+val: parseFloat(document.getElementById('o_val').value) || 0,
+note: document.getElementById('o_note').value.trim(),
+distinta: distinta,
+linkedCatalogo: linkedCatalogo
+};
+if (editOggettoId) {
+const idx = oggetti.findIndex(i => i.id === editOggettoId);
+oggetti[idx] = item;
+} else oggetti.push(item);
+saveOggetti();
+closeOggettoModal();
+renderOggetti();
+const linkMsg = linkedCatalogo ? ` (⛓ collegato a catalogo)` : '';
+toast((editOggettoId ? 'Oggetto aggiornato' : 'Oggetto aggiunto') + linkMsg);
+}
+function deleteOggetto(id) {
+if (!confirm('Eliminare questo oggetto?')) return;
+oggetti = oggetti.filter(i => i.id !== id);
+saveOggetti();
+renderOggetti();
+toast('Oggetto eliminato');
+}
+function exportOggettiCSV(){off()}
+function renderMaterie() {
+const q = (document.getElementById('mpSearch').value || '').toLowerCase();
+const fC = document.getElementById('mpFiltCat').value;
+const filtered = mp.filter(i => (!fC || i.cat === fC) && (!q || i.nome.toLowerCase().includes(q) || (i.codice || '').toLowerCase().includes(q) || (i.note || '').toLowerCase().includes(q)));
+const totVal = mp.reduce((s, i) => s + mpValore(i), 0);
+const totIniz = mp.reduce((s, i) => s + (numIt(i.qtyIniziale) || 0) * i.prezzo, 0);
+const totAcq = mp.reduce((s, i) => s + mpFlusso(i.id, 'carico') * i.prezzo, 0);
+const totCons = mp.reduce((s, i) => s + mpFlusso(i.id, 'scarico') * i.prezzo, 0);
+const alerts = mp.filter(i => i.soglia > 0 && i.qty <= i.soglia).length;
+document.getElementById('statsMaterie').innerHTML = `\n    <div class="stat"><div class="stat-l">Saldo iniziale</div><div class="stat-v" style="font-size:16px">${fmt(totIniz)}</div></div>\n    <div class="stat" style="border-top-color:var(--verde)"><div class="stat-l">+ Acquistato (2024→)</div><div class="stat-v" style="font-size:16px;color:var(--verde)">${fmt(totAcq)}</div></div>\n    <div class="stat" style="border-top-color:var(--rosso)"><div class="stat-l">− Consumato (2024→)</div><div class="stat-v" style="font-size:16px;color:var(--rosso)">${fmt(totCons)}</div></div>\n    <div class="stat"><div class="stat-l">= Valore giacenza</div><div class="stat-v" style="font-size:16px">${fmt(totVal)}</div></div>\n    <div class="stat" style="${alerts ? 'border-top-color:var(--rosso)' : ''}"><div class="stat-l">Sotto soglia</div><div class="stat-v" style="${alerts ? 'color:var(--rosso)' : ''}">${alerts}</div></div>\n  `;
+const c = document.getElementById('containerMaterie');
+if (!filtered.length) {
+c.innerHTML = '<div class="empty">Nessuna materia prima trovata.</div>';
+return;
+}
+const cats = [ 'fibra', 'tessuto', 'nuclei', 'consumabile' ].filter(cat => filtered.some(i => i.cat === cat));
+let html = '<div style="font-size:13px;color:var(--gs);margin-bottom:10px;">Giacenza = saldo iniziale &nbsp;+&nbsp; tutto l\'acquistato &nbsp;−&nbsp; tutto il consumato, da tutte le fatture dal 2024 a oggi. Un valore negativo significa che il consumo registrato supera gli acquisti registrati: imposta il «saldo iniziale» se avevi scorte prima del 2024.</div>';
+cats.forEach(cat => {
+const items = filtered.filter(i => i.cat === cat);
+if (!items.length) return;
+const rows = items.map(i => {
+const iniz = numIt(i.qtyIniziale) || 0;
+const acq = mpFlusso(i.id, 'carico'), cons = mpFlusso(i.id, 'scarico');
+const al = i.soglia > 0 && i.qty <= i.soglia;
+const neg = i.qty < 0;
+return `<tr class="${al ? 'alert-row' : ''}">\n        <td><span class="ord-link" onclick="openMpStorico('${i.id}')" title="Vedi storico movimenti"><span style="font-weight:500;border-bottom:1px dotted var(--gm)">${i.nome}</span></span>${i.codice ? ` <span style="color:var(--gm);font-size:13px">${i.codice}</span>` : ''}</td>\n        <td class="tac" style="color:var(--gs)">${iniz} ${i.unita}</td>\n        <td class="tac" style="color:var(--verde)">${acq ? '+' + acq : '—'}</td>\n        <td class="tac" style="color:var(--rosso)">${cons ? '−' + cons : '—'}</td>\n        <td class="tac fw5" style="color:${neg ? 'var(--rosso)' : al ? 'var(--arancio)' : 'var(--nero)'}">${i.qty} ${i.unita}${al ? ' ⚠' : ''}</td>\n        <td class="tac">${i.soglia > 0 ? i.soglia + ' ' + i.unita : '—'}</td>\n        <td class="tar">${fmt(i.prezzo)}/${i.unita}</td>\n        <td class="tar fw5" style="color:var(--oro-s)">${fmt(mpValore(i))}</td>\n        <td class="tac">\n          <button class="mini-act" onclick="openMpStorico('${i.id}')">Storico</button>\n          <button class="mini-act" onclick="openMpModal('${i.id}')">Modifica</button>\n          <button class="mini-act danger" onclick="deleteMp('${i.id}')" style="padding:3px 7px">✕</button>\n        </td>\n      </tr>`;
+}).join('');
+html += `<div style="padding:14px 0 4px;font-size:13px;color:var(--oro-s);font-weight:600;border-bottom:1px solid var(--oro-s)">${MP_CAT_LABELS[cat] || cat} — ${items.length} voci</div>\n      <div class="tw"><table>\n        <thead><tr><th style="min-width:220px">Materia prima</th>\n        <th class="tac">Saldo iniz.</th><th class="tac">Acquistato</th><th class="tac">Consumato</th>\n        <th class="tac">Giacenza</th><th class="tac">Soglia</th>\n        <th class="tar">Prezzo unit.</th><th class="tar">Valore</th><th class="tac">Azioni</th></tr></thead>\n        <tbody>${rows}</tbody>\n      </table></div>`;
+});
+c.innerHTML = html;
+}
+function openMpModal(id = null) {
+editMpId = id;
+document.getElementById('titleMp').textContent = id ? 'Modifica Materia Prima' : 'Nuova Materia Prima';
+if (id) {
+const i = mp.find(x => x.id === id);
+document.getElementById('mp_nome').value = i.nome;
+document.getElementById('mp_loc').value = i.loc;
+document.getElementById('mp_cat').value = i.cat;
+document.getElementById('mp_unita').value = i.unita;
+document.getElementById('mp_qty').value = numIt(i.qtyIniziale) || 0;
+document.getElementById('mp_prezzo').value = i.prezzo;
+document.getElementById('mp_soglia').value = i.soglia || 0;
+document.getElementById('mp_codice').value = i.codice || '';
+document.getElementById('mp_note').value = i.note || '';
+} else {
+[ 'mp_nome', 'mp_codice', 'mp_note' ].forEach(id => document.getElementById(id).value = '');
+document.getElementById('mp_loc').value = 'labnord';
+document.getElementById('mp_cat').value = 'fibra';
+document.getElementById('mp_unita').value = 'kg';
+document.getElementById('mp_qty').value = 0;
+document.getElementById('mp_prezzo').value = '';
+document.getElementById('mp_soglia').value = 0;
+}
+document.getElementById('overlayMp').classList.add('show');
+setTimeout(() => document.getElementById('mp_nome').focus(), 50);
+}
+function closeMpModal() {
+document.getElementById('overlayMp').classList.remove('show');
+editMpId = null;
+}
+function saveMp() {
+const nome = document.getElementById('mp_nome').value.trim();
+if (!nome) {
+alert('Inserisci un nome.');
+return;
+}
+const qIniz = parseFloat(document.getElementById('mp_qty').value) || 0;
+const item = {
+id: editMpId || 'mp' + nextMpId++,
+nome: nome,
+loc: document.getElementById('mp_loc').value,
+cat: document.getElementById('mp_cat').value,
+unita: document.getElementById('mp_unita').value,
+qtyIniziale: qIniz,
+qty: qIniz,
+prezzo: parseFloat(document.getElementById('mp_prezzo').value) || 0,
+soglia: parseFloat(document.getElementById('mp_soglia').value) || 0,
+codice: document.getElementById('mp_codice').value.trim(),
+note: document.getElementById('mp_note').value.trim()
+};
+if (editMpId) {
+const idx = mp.findIndex(i => i.id === editMpId);
+mp[idx] = item;
+} else mp.push(item);
+recomputeGiacenze();
+saveMpData();
+closeMpModal();
+renderMaterie();
+toast(editMpId ? 'Materia prima aggiornata' : 'Materia prima aggiunta');
+}
+function deleteMp(id) {
+if (!confirm('Eliminare questa materia prima?')) return;
+mp = mp.filter(i => i.id !== id);
+saveMpData();
+renderMaterie();
+toast('Eliminata');
+}
+function exportMpCSV(){off()}
+function openCaricoModal() {
+const sel = document.getElementById('c_mp');
+sel.innerHTML = mp.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map(i => `<option value="${i.id}">${i.nome}</option>`).join('');
+document.getElementById('c_dir').value = 'carico';
+document.getElementById('c_qty').value = '';
+document.getElementById('c_fattura').value = '';
+document.getElementById('c_data').value = (new Date).toISOString().slice(0, 10);
+document.getElementById('c_note').value = '';
+document.getElementById('overlayCarico').classList.add('show');
+}
+function openMovimentoModal() {
+openCaricoModal();
+}
+function closeCaricoModal() {
+document.getElementById('overlayCarico').classList.remove('show');
+}
+function saveCarico() {
+const id = document.getElementById('c_mp').value;
+const dir = document.getElementById('c_dir').value;
+const qty = parseFloat(document.getElementById('c_qty').value) || 0;
+if (!qty) {
+alert('Inserisci una quantità.');
+return;
+}
+const item = mp.find(i => i.id === id);
+if (!item) return;
+movimenti.unshift({
+id: 'mv' + Date.now().toString(36),
+tipo: dir,
+effetto: dir,
+cosa: 'mp',
+data: document.getElementById('c_data').value || todayISO(),
+refId: id,
+mpId: id,
+nome: item.nome,
+mpNome: item.nome,
+qty: qty,
+unita: item.unita,
+costoUnit: item.prezzo,
+costoTot: Math.round(item.prezzo * qty * 100) / 100,
+fattura: document.getElementById('c_fattura').value,
+note: document.getElementById('c_note').value,
+origine: 'manuale'
+});
+recomputeGiacenze();
+saveMpData();
+closeCaricoModal();
+renderMaterie();
+renderMovimenti();
+toast(`Movimento registrato — ${dir === 'carico' ? '+' : '−'}${qty} ${item.unita} ${item.nome}`);
+}
+function updateScaricoPreview() {
+const model = document.getElementById('sc-model').value;
+const size = parseInt(document.getElementById('sc-size').value) || 0;
+const qty = parseInt(document.getElementById('sc-qty').value) || 1;
+const prev = document.getElementById('scaricoPreview');
+const btn = document.getElementById('btnScarico');
+btn.disabled = true;
+prev.innerHTML = '';
+if (!model || !size) return;
+const consumi = CONSUMI[model]?.[size];
+if (!consumi) {
+prev.innerHTML = '<p style="font-size:14px;color:var(--gs)">Consumi non disponibili per questa combinazione.</p>';
+return;
+}
+let insufficiente = false;
+const rows = consumi.map(c => {
+const item = mp.find(i => i.id === c.id);
+if (!item) return '';
+const need = Math.round(c.q * qty * 1e3) / 1e3;
+const ok = item.qty >= need;
+if (!ok) insufficiente = true;
+return `<tr>\n      <td>${item.nome}</td>\n      <td class="tac">${need} ${item.unita}</td>\n      <td class="tac" style="color:${ok ? 'var(--verde)' : 'var(--rosso)'};font-weight:500">${item.qty} ${item.unita}</td>\n      <td class="tac" style="color:${ok ? 'var(--verde)' : 'var(--rosso)'}">${ok ? '✓' : '⚠'}</td>\n    </tr>`;
+}).join('');
+prev.innerHTML = `<div class="tw"><table>\n    <thead><tr><th>Materia prima</th><th style="text-align:center">Da scaricare</th><th style="text-align:center">Stock</th><th style="text-align:center">OK</th></tr></thead>\n    <tbody>${rows}</tbody>\n  </table></div>\n  ${insufficiente ? '<div style="margin-top:8px;padding:8px 12px;background:#fff0f0;border-left:3px solid var(--rosso);font-size:13px;color:var(--rosso)">⚠ Stock insufficiente per alcune materie prime.</div>' : ''}`;
+btn.disabled = false;
+const costoTot = consumi.reduce((s, c) => {
+const it = mp.find(i => i.id === c.id);
+return s + (it ? it.prezzo * c.q * qty : 0);
+}, 0);
+const costDiv = document.getElementById('scaricoTotaleCosto');
+if (costDiv) {
+costDiv.style.display = 'flex';
+document.getElementById('scaricoTotaleVal').textContent = fmt(costoTot);
+}
+document.getElementById('btnScaricoAddMag').style.display = 'none';
+}
+function eseguiScarico() {
+const model = document.getElementById('sc-model').value;
+const size = parseInt(document.getElementById('sc-size').value);
+const qty = parseInt(document.getElementById('sc-qty').value) || 1;
+const artigiano = document.getElementById('sc-artigiano').value;
+const consumi = CONSUMI[model]?.[size];
+if (!consumi) return;
+if (!confirm(`Confermi lo scarico: ${model} ${size}x200 ×${qty} → ${artigiano}?`)) return;
+const d = todayISO();
+consumi.forEach(c => {
+const item = mp.find(i => i.id === c.id);
+if (!item) return;
+movimenti.unshift({
+id: 'mv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+tipo: 'scarico',
+effetto: 'scarico',
+cosa: 'mp',
+data: d,
+refId: c.id,
+mpId: c.id,
+nome: item.nome,
+qty: Math.round(c.q * qty * 1e3) / 1e3,
+unita: item.unita,
+costoUnit: item.prezzo,
+origine: 'produzione',
+note: `produzione ${model} ${size}x200 ×${qty} (${artigiano})`
+});
+});
+recomputeGiacenze();
+saveMpData();
+updateScaricoPreview();
+renderLog();
+const addBtn = document.getElementById('btnScaricoAddMag');
+if (addBtn) {
+addBtn.style.display = 'block';
+addBtn.dataset.lastModel = model;
+addBtn.dataset.lastSize = size;
+addBtn.dataset.lastQty = qty;
+}
+toast(`Scarico registrato — ${model} ${size}x200`);
+}
+let movView = 'attuale', movMonth = '';
+const MESI = [ 'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre' ];
+function giacenzaAllaData(mpId, beforeIso) {
+const it = mp.find(x => x.id === mpId);
+let g = it ? numIt(it.qtyIniziale) || 0 : 0;
+(movimenti || []).forEach(mv => {
+if ((mv.refId || mv.mpId) !== mpId) return;
+if (mv.cosa && mv.cosa !== 'mp') return;
+if (beforeIso && !((mv.data || '') < beforeIso)) return;
+const eff = mv.effetto || mv.tipo, q = numIt(mv.qty) || 0;
+if (eff === 'carico') g += q; else if (eff === 'scarico') g -= q;
+});
+return Math.round(g * 1e3) / 1e3;
+}
+function flussoPeriodo(mpId, start, end) {
+let car = 0, sca = 0;
+(movimenti || []).forEach(mv => {
+if ((mv.refId || mv.mpId) !== mpId) return;
+if (mv.cosa && mv.cosa !== 'mp') return;
+const d = mv.data || '';
+if (!(d >= start && d < end)) return;
+const eff = mv.effetto || mv.tipo, q = numIt(mv.qty) || 0;
+if (eff === 'carico') car += q; else if (eff === 'scarico') sca += q;
+});
+return {
+car: Math.round(car * 1e3) / 1e3,
+sca: Math.round(sca * 1e3) / 1e3
+};
+}
+function anniMovimenti() {
+const ys = new Set;
+(movimenti || []).forEach(m => {
+const d = m.data || '';
+if (d.length >= 4) ys.add(d.slice(0, 4));
+});
+ys.add(String((new Date).getFullYear()));
+return [ ...ys ].filter(y => +y >= 2024).sort();
+}
+function movLogHtml(start, end) {
+const ms = (movimenti || []).filter(m => {
+const d = m.data || '';
+return d >= start && d < end;
+}).sort((a, b) => String(b.data).localeCompare(String(a.data)));
+if (!ms.length) return '<p style="color:var(--gm);font-size:14px;padding:8px">Nessun movimento nel periodo.</p>';
+return ms.slice(0, 400).map(m => {
+const carico = (m.effetto || m.tipo) === 'carico';
+const orig = m.ordineNumero ? m.ordineNumero : m.origine === 'manuale' ? 'manuale' : m.origine === 'produzione' ? 'produzione' : '';
+return `<div class="log-entry"><span class="log-date">${isoToIt(m.data)}</span>${carico ? '<span class="log-badge-c">CARICO</span>' : '<span class="log-badge-s">SCARICO</span>'}<span style="font-size:14px;flex:1">${m.nome || m.mpNome || ''}</span><span style="font-size:13px;color:${carico ? 'var(--verde)' : 'var(--rosso)'}">${carico ? '+' : '−'}${Math.round(numIt(m.qty) * 1e3) / 1e3} ${m.unita || ''}</span>${orig ? `<span style="font-size:13px;color:var(--gm)">${orig}</span>` : ''}</div>`;
+}).join('');
+}
+function renderMovimenti() {
+const anni = anniMovimenti();
+if (movView !== 'attuale' && anni.indexOf(movView) < 0) movView = 'attuale';
+const bar = document.getElementById('qtrBar');
+const curY = (new Date).getFullYear();
+if (bar) bar.innerHTML = anni.map(y => `<button class="qtr-btn${movView === y ? ' active' : ''}" onclick="movView='${y}';movMonth='';renderMovimenti()">Anno ${y}<small>${+y === curY ? 'anno in corso' : 'storico ' + y}</small></button>`).join('') + `<button class="qtr-btn${movView === 'attuale' ? ' active' : ''}" onclick="movView='attuale';movMonth='';renderMovimenti()" style="margin-left:10px;border-left-width:3px;border-left-color:var(--oro);">Stato attuale<small>giacenza di oggi</small></button>`;
+const c = document.getElementById('movContainer');
+if (!c) return;
+if (movView === 'attuale') renderMovAttuale(c); else renderMovAnno(c, movView);
+}
+function renderMovAttuale(c) {
+const cats = [ 'fibra', 'tessuto', 'nuclei', 'consumabile' ];
+let html = '', totVal = 0;
+cats.forEach(cat => {
+const items = mp.filter(i => i.cat === cat);
+if (!items.length) return;
+const rows = items.map(i => {
+totVal += mpValore(i);
+const neg = i.qty < 0, al = i.soglia > 0 && i.qty <= i.soglia;
+return `<tr><td><span class="ord-link" onclick="openMpStorico('${i.id}')"><span style="border-bottom:1px dotted var(--gm)">${i.nome}</span></span></td>\n        <td class="tac fw5" style="color:${neg ? 'var(--rosso)' : al ? 'var(--arancio)' : 'var(--nero)'}">${i.qty} ${i.unita}${al ? ' ⚠' : ''}</td>\n        <td class="tac" style="color:var(--gs)">${i.soglia > 0 ? i.soglia + ' ' + i.unita : '—'}</td>\n        <td class="tar">${fmt(i.prezzo)}/${i.unita}</td>\n        <td class="tar fw5" style="color:var(--oro-s)">${fmt(mpValore(i))}</td></tr>`;
+}).join('');
+html += `<div style="padding:14px 0 4px;font-size:13px;color:var(--oro-s);font-weight:600;border-bottom:1px solid var(--oro-s)">${MP_CAT_LABELS[cat] || cat}</div>\n      <div class="tw"><table><thead><tr><th style="min-width:220px">Materia prima</th><th class="tac">Giacenza attuale</th><th class="tac">Soglia</th><th class="tar">Prezzo</th><th class="tar">Valore</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+});
+c.innerHTML = `<div style="display:flex;align-items:baseline;gap:14px;margin:6px 0 8px;">\n      <div style="font-family:'Newsreader',serif;font-size:19px;">Stato attuale del magazzino</div>\n      <span style="font-size:13px;color:var(--gs)">Valore giacenza materie prime: <strong style="color:var(--oro-s)">${fmt(totVal)}</strong></span>\n    </div>${html}`;
+}
+function renderMovAnno(c, year) {
+const yStart = year + '-01-01', yEnd = +year + 1 + '-01-01';
+const inCorso = +year === (new Date).getFullYear();
+const endLbl = inCorso ? 'Ad oggi' : '31 dic ' + year;
+const cats = [ 'fibra', 'tessuto', 'nuclei', 'consumabile' ];
+let snapHtml = '', tCar = 0, tSca = 0;
+cats.forEach(cat => {
+const items = mp.filter(i => i.cat === cat);
+if (!items.length) return;
+const rows = items.map(i => {
+const inizio = giacenzaAllaData(i.id, yStart);
+const f = flussoPeriodo(i.id, yStart, yEnd);
+tCar += f.car * i.prezzo;
+tSca += f.sca * i.prezzo;
+const fine = Math.round((inizio + f.car - f.sca) * 1e3) / 1e3;
+if (!inizio && !f.car && !f.sca && !fine) return '';
+return `<tr><td>${i.nome}</td>\n        <td class="tac" style="color:var(--gs)">${Math.round(inizio * 1e3) / 1e3} ${i.unita}</td>\n        <td class="tac" style="color:var(--verde)">${f.car ? '+' + f.car : '—'}</td>\n        <td class="tac" style="color:var(--rosso)">${f.sca ? '−' + f.sca : '—'}</td>\n        <td class="tac fw5" style="color:${fine < 0 ? 'var(--rosso)' : 'var(--nero)'}">${fine} ${i.unita}</td></tr>`;
+}).filter(Boolean).join('');
+if (rows) snapHtml += `<div style="padding:14px 0 4px;font-size:13px;color:var(--oro-s);font-weight:600;border-bottom:1px solid var(--oro-s)">${MP_CAT_LABELS[cat] || cat}</div>\n      <div class="tw"><table><thead><tr><th style="min-width:220px">Materia prima</th><th class="tac">1 gen ${year}</th><th class="tac">Caricato</th><th class="tac">Consumato</th><th class="tac">${endLbl}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+});
+let mesiRows = '';
+for (let mo = 0; mo < 12; mo++) {
+const mS = year + '-' + ('0' + (mo + 1)).slice(-2) + '-01';
+const mE = mo === 11 ? +year + 1 + '-01-01' : year + '-' + ('0' + (mo + 2)).slice(-2) + '-01';
+let car = 0, sca = 0, n = 0;
+(movimenti || []).forEach(mv => {
+const d = mv.data || '';
+if (!(d >= mS && d < mE)) return;
+if (mv.cosa && mv.cosa !== 'mp') return;
+n++;
+const eff = mv.effetto || mv.tipo, v = numIt(mv.qty) * numIt(mv.costoUnit);
+if (eff === 'carico') car += v; else sca += v;
+});
+if (!n) continue;
+const sel = movMonth === String(mo);
+mesiRows += `<tr class="ord-link" style="${sel ? 'background:#e9eeec' : ''}" onclick="movMonth='${sel ? '' : mo}';renderMovimenti()">\n      <td class="fw5">${MESI[mo]} ${year}</td>\n      <td class="tar" style="color:var(--verde)">${car ? fmt(car) : '—'}</td>\n      <td class="tar" style="color:var(--rosso)">${sca ? fmt(sca) : '—'}</td>\n      <td class="tac">${n}</td>\n      <td class="tac" style="font-size:13px;color:var(--oro-s)">${sel ? '▼ aperto' : 'vedi →'}</td></tr>`;
+}
+let logStart = yStart, logEnd = yEnd, logTit = 'Movimenti ' + year;
+if (movMonth !== '') {
+const mo = +movMonth;
+logStart = year + '-' + ('0' + (mo + 1)).slice(-2) + '-01';
+logEnd = mo === 11 ? +year + 1 + '-01-01' : year + '-' + ('0' + (mo + 2)).slice(-2) + '-01';
+logTit = 'Movimenti ' + MESI[mo] + ' ' + year;
+}
+c.innerHTML = `\n    <div style="display:flex;align-items:baseline;gap:14px;margin:6px 0 4px;">\n      <div style="font-family:'Newsreader',serif;font-size:19px;">Anno ${year}${inCorso ? ' <span style="font-size:14px;font-style:italic;color:var(--oro-s)">— in corso</span>' : ''}</div>\n      <span style="font-size:13px;color:var(--gs)">Caricato <strong style="color:var(--verde)">${fmt(tCar)}</strong> · Consumato <strong style="color:var(--rosso)">${fmt(tSca)}</strong></span>\n    </div>\n    ${snapHtml || '<div class="empty">Nessun movimento in questo anno.</div>'}\n    <div style="font-family:'Newsreader',serif;font-size:16px;margin:24px 0 8px;">Riepilogo mensile</div>\n    ${mesiRows ? `<div class="tw"><table><thead><tr><th>Mese</th><th class="tar">Caricato €</th><th class="tar">Consumato €</th><th class="tac">Movimenti</th><th class="tac"></th></tr></thead><tbody>${mesiRows}</tbody></table></div>` : '<p style="color:var(--gm);font-size:14px">Nessun movimento.</p>'}\n    <div style="font-family:'Newsreader',serif;font-size:16px;margin:24px 0 8px;">${logTit}</div>\n    <div style="background:var(--card);border:1px solid var(--gc);padding:6px 14px;">${movLogHtml(logStart, logEnd)}</div>`;
+}
+function renderLog() {
+renderMovimenti();
+}
+function switchTab(name) {
+document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+document.getElementById('tab-' + name).classList.add('active');
+document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+document.getElementById('panel-' + name).classList.add('active');
+if (name === 'dashboard') renderDashboard();
+if (name === 'oggetti') renderOggetti();
+if (name === 'materie') renderMaterie();
+if (name === 'scarico') renderMovimenti();
+if (name === 'distinte') renderCatalogo();
+if (name === 'acquisti') renderAcquisti();
+if (name === 'lavorazioni') renderLavorazioni();
+}
+const CAT_PROD_LABELS = {
+materasso: 'Materasso',
+topper: 'Topper',
+sistema: 'Letto completo'
+};
+const CAT_PROD_CLASS = {
+materasso: 'prod-card-cat-m',
+topper: 'prod-card-cat-t',
+sistema: 'prod-card-cat-b'
+};
+let expandedProdId = null;
+let activeSizeTabs = {};
+function renderCatalogo() {
+const fCat = document.getElementById('dbFiltCat').value;
+const q = (document.getElementById('dbSearch').value || '').toLowerCase();
+const filtered = catalogo.filter(p => (!fCat || p.cat === fCat) && (!q || p.nome.toLowerCase().includes(q) || (p.note || '').toLowerCase().includes(q)));
+const totProd = catalogo.length;
+const totConDistinta = catalogo.filter(p => Object.keys(p.distinte || {}).some(s => (p.distinte[s] || []).length > 0)).length;
+const totDaCompletare = catalogo.filter(p => Object.keys(p.distinte || {}).every(s => !(p.distinte[s] || []).length)).length;
+document.getElementById('statsDistinte').innerHTML = `\n    <div class="stat"><div class="stat-l">Prodotti totali</div><div class="stat-v">${totProd}</div></div>\n    <div class="stat"><div class="stat-l">Con distinta</div><div class="stat-v">${totConDistinta}</div></div>\n    <div class="stat"><div class="stat-l">Da completare</div><div class="stat-v">${totDaCompletare}</div></div>\n    <div class="stat"><div class="stat-l">Materassi</div><div class="stat-v">${catalogo.filter(p => p.cat === 'materasso').length}</div></div>\n    <div class="stat"><div class="stat-l">Toppers</div><div class="stat-v">${catalogo.filter(p => p.cat === 'topper').length}</div></div>\n    <div class="stat"><div class="stat-l">Letti completi</div><div class="stat-v">${catalogo.filter(p => p.cat === 'sistema').length}</div></div>\n  `;
+const container = document.getElementById('containerDistinte');
+if (!filtered.length) {
+container.innerHTML = '<div class="empty">Nessun prodotto trovato.</div>';
+return;
+}
+const groups = {
+materasso: filtered.filter(p => p.cat === 'materasso'),
+topper: filtered.filter(p => p.cat === 'topper'),
+sistema: filtered.filter(p => p.cat === 'sistema')
+};
+const groupTitles = {
+materasso: 'Materassi',
+topper: 'Toppers',
+sistema: 'Letti completi'
+};
+let html = '';
+[ 'materasso', 'topper', 'sistema' ].forEach(cat => {
+const grp = groups[cat];
+if (!grp.length) return;
+html += `<div class="cat-section">\n      <div class="cat-section-head">\n        <div class="cat-section-title">${groupTitles[cat]}</div>\n        <div class="cat-section-badge">${grp.length} prodotti</div>\n      </div>\n      ${grp.map(p => renderProdCard(p)).join('')}\n    </div>`;
+});
+container.innerHTML = html;
+}
+function renderProdCard(p) {
+const distinte = p.distinte || {};
+const hasAnySizes = p.sizes && p.sizes.length > 0;
+const sizePips = (p.sizes || []).map(s => {
+const d = distinte[s] || [];
+return `<span class="size-pip${d.length > 0 ? ' has-data' : ''}">${s}×200</span>`;
+}).join('');
+const costiPerSize = (p.sizes || []).filter(s => (distinte[s] || []).length > 0 || nucleiCost(p, s) > 0).map(s => {
+const costo = calcCostoDistintaRaw(distinte[s]) + nucleiCost(p, s);
+const molt = p.moltiplicatori?.[s] || 0;
+return {
+s: s,
+costo: costo,
+prezzo: molt ? costo * molt : 0
+};
+});
+let costoBadge = '<span style="color:var(--gm);font-size:13px;">Distinta non compilata</span>';
+if (costiPerSize.length > 0) {
+const min = Math.min(...costiPerSize.map(x => x.costo));
+const max = Math.max(...costiPerSize.map(x => x.costo));
+costoBadge = min === max ? `<span class="prod-card-cost">Materiali: <strong>${fmt(min)}</strong></span>` : `<span class="prod-card-cost">Materiali: <strong>${fmt(min)}</strong> – <strong>${fmt(max)}</strong></span>`;
+}
+const isExpanded = expandedProdId === p.id;
+const expandHtml = isExpanded ? renderProdExpand(p) : '';
+return `<div class="prod-card" id="pcard-${p.id}">\n    <div class="prod-card-head" onclick="toggleProdExpand('${p.id}')">\n      <div>\n        <div class="prod-card-name">${p.nome}</div>\n        ${p.note ? `<div style="font-size:13px;color:var(--gs);margin-top:2px;font-style:italic">${p.note}</div>` : ''}\n      </div>\n      <div><span class="prod-card-cat ${CAT_PROD_CLASS[p.cat] || ''}">${CAT_PROD_LABELS[p.cat] || p.cat}</span></div>\n      <div class="prod-card-sizes">${sizePips}</div>\n      <div>${costoBadge}</div>\n      <div class="prod-card-actions">\n        <button class="btn btn-out btn-sm" onclick="event.stopPropagation();editProdMeta('${p.id}')">✎ Info</button>\n        <button class="btn btn-sm" style="color:var(--rosso);border:1px solid transparent" onclick="event.stopPropagation();deleteProd('${p.id}')">✕</button>\n        <span style="font-size:14px;color:var(--gm);padding:0 4px;pointer-events:none">${isExpanded ? '▲' : '▼'}</span>\n      </div>\n    </div>\n    <div class="prod-expand${isExpanded ? ' open' : ''}" id="pexpand-${p.id}">${expandHtml}</div>\n  </div>`;
+}
+function renderProdExpand(p) {
+const distinte = p.distinte || {};
+const sizes = p.sizes || [];
+if (!sizes.length) return '<div style="padding:16px;color:var(--gm);font-size:14px;">Nessuna misura definita.</div>';
+const activeSize = activeSizeTabs[p.id] || sizes[0];
+const sizeTabs = sizes.map(s => `<button class="size-tab${s === activeSize ? ' active' : ''}" onclick="setActiveSize('${p.id}',${s})">${s}×200</button>`).join('');
+const d = distinte[activeSize] || [];
+const mlNome = p.nuclei && p.nuclei.nome || 'Nuclei (Nuclei Nord)';
+const mlCost = nucleiCost(p, activeSize);
+const nucleiRow = `<div class="inline-db-row inline-db-row-head" style="padding-bottom:6px;margin-bottom:2px;">\n      <span>Materia Prima</span><span style="text-align:right">Quantità</span><span>Unità</span><span style="text-align:right">€/u</span><span style="text-align:right">Subtotale</span><span></span>\n    </div>\n    <div class="nuclei-row">\n      <span class="ml-name">${mlNome}<span class="nuclei-badge">Tessitura Blu</span></span>\n      <span style="font-size:13px;color:var(--gs);text-align:right">1</span>\n      <span style="font-size:13px;color:var(--gs)">pack</span>\n      <span></span>\n      <input class="db-input" type="number" step="0.01" min="0" value="${mlCost || ''}" placeholder="0.00" onchange="catalogoUpdateNuclei('${p.id}',${activeSize},this.value)" style="text-align:right;font-weight:600;">\n      <span style="font-size:14px;color:var(--gm);" title="La distribuzione nuclei si gestisce per prodotto · scheda Distinta Base">⛭</span>\n    </div>`;
+let rowsHtml = '';
+if (!d.length) {
+rowsHtml = nucleiRow + `<div style="padding:14px;text-align:center;color:var(--gm);font-size:14px;">Nessun altro componente — clicca "+ Voce" per aggiungere materiali</div>`;
+} else {
+rowsHtml = nucleiRow + d.map((row, idx) => {
+const item = mp.find(i => i.id === row.mpId);
+const unita = item ? item.unita : '';
+const prezzo = item ? item.prezzo : 0;
+const sub = prezzo * row.qty;
+return `<div class="inline-db-row">\n        <select class="db-select" onchange="catalogoUpdateMp('${p.id}',${activeSize},${idx},this.value)">\n          <option value="">— seleziona —</option>${mp.map(m => `<option value="${m.id}"${m.id === row.mpId ? ' selected' : ''}>${m.nome}</option>`).join('')}\n        </select>\n        <input class="db-input" type="number" step="0.01" min="0" value="${row.qty}" onchange="catalogoUpdateQty('${p.id}',${activeSize},${idx},this.value)">\n        <span style="font-size:13px;color:var(--gs)">${unita}</span>\n        <span style="font-size:13px;color:var(--gs);text-align:right">${prezzo > 0 ? prezzo.toFixed(2) : '—'}</span>\n        <span style="font-size:14px;font-weight:500;text-align:right">${sub > 0 ? fmt(sub) : '—'}</span>\n        <button onclick="catalogoRemoveRow('${p.id}',${activeSize},${idx})" style="background:none;border:none;cursor:pointer;color:var(--gm);font-size:15px;line-height:1;">×</button>\n      </div>`;
+}).join('');
+}
+const costo = calcCostoDistintaRaw(d) + mlCost;
+const molt = p.moltiplicatori?.[activeSize] || 0;
+const prezzoLord = molt ? costo * molt : 0;
+const linkedCount = oggetti.filter(o => o.linkedCatalogo && o.linkedCatalogo.prodId === p.id && o.linkedCatalogo.size === activeSize).length;
+const linkedHint = linkedCount > 0 ? `<div style="font-size:13px;color:#1a5a38;background:#e8f2ed;border:1px solid #9ecab0;padding:3px 8px;display:inline-flex;align-items:center;gap:4px;">⛓ ${linkedCount} oggett${linkedCount === 1 ? 'o' : 'i'} collegat${linkedCount === 1 ? 'o' : 'i'} in magazzino — si aggiornano automaticamente</div>` : `<div style="font-size:13px;color:var(--gm);">Nessun oggetto in magazzino collegato a questa misura</div>`;
+const costBar = `<div class="mp-cost-total">\n    <div><div class="mp-cost-lbl">Costo materiali</div><div class="mp-cost-num">${costo > 0 ? fmt(costo) : '—'}</div></div>\n    <div style="color:var(--oro-s);font-size:20px;">×</div>\n    <div>\n      <div class="mp-cost-lbl">Moltiplicatore</div>\n      <input class="molt-input" type="number" step="0.1" min="0" value="${molt || ''}" placeholder="—" onchange="catalogoUpdateMolt('${p.id}',${activeSize},this.value)" style="background:#1a1a1a;border-color:#333;color:var(--oro)">\n    </div>\n    <div style="color:var(--oro-s);font-size:20px;">=</div>\n    <div><div class="mp-cost-lbl">Prezzo lordo stimato</div><div class="mp-cost-num">${prezzoLord > 0 ? fmt(prezzoLord) : '—'}</div></div>\n    <div style="margin-left:auto;display:flex;gap:8px;">\n      <button class="btn btn-out btn-sm" onclick="catalogoAddRow('${p.id}',${activeSize})">+ Voce</button>\n      <button class="btn btn-out btn-sm" onclick="catalogoCopiaAltriSizes('${p.id}',${activeSize})">Copia → altre misure</button>\n    </div>\n  </div>\n  <div style="padding:8px 14px 14px;">${linkedHint}</div>`;
+return `<div class="size-tabs">${sizeTabs}</div>\n    <div style="padding:14px 16px;">\n      ${rowsHtml}\n      ${costBar}\n    </div>`;
+}
+function calcCostoDistintaRaw(distinta) {
+if (!distinta || !distinta.length) return 0;
+return distinta.reduce((s, c) => {
+const item = mp.find(i => i.id === c.mpId);
+return s + (item ? item.prezzo * c.qty : 0);
+}, 0);
+}
+function nucleiCost(p, size) {
+if (!p || !p.nuclei || !p.nuclei.costi) return 0;
+return parseFloat(p.nuclei.costi[size] || p.nuclei.costi[String(size)] || 0) || 0;
+}
+function calcCostoProdotto(p, size) {
+if (!p) return 0;
+return calcCostoDistintaRaw((p.distinte || {})[size] || []) + nucleiCost(p, size);
+}
+function catalogoUpdateNuclei(prodId, size, val) {
+const p = catalogo.find(x => x.id === prodId);
+if (!p) return;
+if (!p.nuclei) p.nuclei = {
+nome: 'Nuclei',
+fornitore: 'Nuclei Nord',
+costi: {}
+};
+if (!p.nuclei.costi) p.nuclei.costi = {};
+p.nuclei.costi[size] = parseFloat(val) || 0;
+saveCatalogo();
+const el = document.getElementById('pexpand-' + prodId);
+if (el) el.innerHTML = renderProdExpand(p);
+}
+function toggleProdExpand(id) {
+if (expandedProdId === id) {
+expandedProdId = null;
+} else {
+expandedProdId = id;
+}
+renderCatalogo();
+if (expandedProdId) {
+setTimeout(() => {
+const el = document.getElementById('pcard-' + id);
+if (el) el.scrollIntoView({
+behavior: 'smooth',
+block: 'nearest'
+});
+}, 50);
+}
+}
+function setActiveSize(prodId, size) {
+activeSizeTabs[prodId] = size;
+const el = document.getElementById('pexpand-' + prodId);
+const p = catalogo.find(x => x.id === prodId);
+if (el && p) el.innerHTML = renderProdExpand(p);
+}
+function catalogoUpdateMp(prodId, size, idx, val) {
+const p = catalogo.find(x => x.id === prodId);
+if (!p) return;
+if (!p.distinte[size]) p.distinte[size] = [];
+p.distinte[size][idx].mpId = val;
+saveCatalogo();
+const n = syncLinkedOggetti(prodId, size);
+if (n > 0) toast(`Sincronizzato con ${n} oggett${n === 1 ? 'o' : 'i'} collegat${n === 1 ? 'o' : 'i'}`);
+const el = document.getElementById('pexpand-' + prodId);
+if (el) el.innerHTML = renderProdExpand(p);
+}
+function catalogoUpdateQty(prodId, size, idx, val) {
+const p = catalogo.find(x => x.id === prodId);
+if (!p) return;
+p.distinte[size][idx].qty = parseFloat(val) || 0;
+saveCatalogo();
+syncLinkedOggetti(prodId, size);
+const el = document.getElementById('pexpand-' + prodId);
+if (el) el.innerHTML = renderProdExpand(p);
+}
+function catalogoRemoveRow(prodId, size, idx) {
+const p = catalogo.find(x => x.id === prodId);
+if (!p || !p.distinte[size]) return;
+p.distinte[size].splice(idx, 1);
+saveCatalogo();
+syncLinkedOggetti(prodId, size);
+const el = document.getElementById('pexpand-' + prodId);
+if (el) el.innerHTML = renderProdExpand(p);
+}
+function catalogoAddRow(prodId, size) {
+const p = catalogo.find(x => x.id === prodId);
+if (!p) return;
+if (!p.distinte[size]) p.distinte[size] = [];
+p.distinte[size].push({
+mpId: '',
+qty: 0
+});
+saveCatalogo();
+syncLinkedOggetti(prodId, size);
+const el = document.getElementById('pexpand-' + prodId);
+if (el) el.innerHTML = renderProdExpand(p);
+}
+function catalogoUpdateMolt(prodId, size, val) {
+const p = catalogo.find(x => x.id === prodId);
+if (!p) return;
+if (!p.moltiplicatori) p.moltiplicatori = {};
+p.moltiplicatori[size] = parseFloat(val) || 0;
+saveCatalogo();
+const el = document.getElementById('pexpand-' + prodId);
+if (el) el.innerHTML = renderProdExpand(p);
+}
+function catalogoCopiaAltriSizes(prodId, fromSize) {
+const p = catalogo.find(x => x.id === prodId);
+if (!p) return;
+const altriSizes = (p.sizes || []).filter(s => s !== fromSize);
+if (!altriSizes.length) {
+alert('Nessun\'altra misura disponibile.');
+return;
+}
+if (!confirm(`Copiare la distinta di ${fromSize}×200 su: ${altriSizes.map(s => s + '×200').join(', ')}?`)) return;
+const src = JSON.parse(JSON.stringify(p.distinte[fromSize] || []));
+altriSizes.forEach(s => {
+p.distinte[s] = JSON.parse(JSON.stringify(src));
+});
+saveCatalogo();
+let totalSynced = 0;
+altriSizes.forEach(s => {
+totalSynced += syncLinkedOggetti(prodId, s);
+});
+const el = document.getElementById('pexpand-' + prodId);
+if (el) el.innerHTML = renderProdExpand(p);
+toast(`Distinta copiata su ${altriSizes.length} misure${totalSynced > 0 ? ' — sincronizzati ' + totalSynced + ' oggetti' : ''}`);
+}
+let editProdId = null;
+function openNuovoProdModal(id = null) {
+editProdId = id;
+const p = id ? catalogo.find(x => x.id === id) : null;
+document.getElementById('titleNuovoProd').textContent = p ? 'Modifica Prodotto' : 'Nuovo Prodotto';
+document.getElementById('np_nome').value = p ? p.nome : '';
+document.getElementById('np_cat').value = p ? p.cat : 'materasso';
+document.getElementById('np_note').value = p ? p.note || '' : '';
+document.getElementById('np_s100').checked = p ? (p.sizes || []).includes(100) : false;
+document.getElementById('np_s160').checked = p ? (p.sizes || []).includes(160) : true;
+document.getElementById('np_s180').checked = p ? (p.sizes || []).includes(180) : true;
+document.getElementById('np_s200').checked = p ? (p.sizes || []).includes(200) : false;
+document.getElementById('overlayNuovoProd').classList.add('show');
+setTimeout(() => document.getElementById('np_nome').focus(), 50);
+}
+function closeNuovoProdModal() {
+document.getElementById('overlayNuovoProd').classList.remove('show');
+editProdId = null;
+}
+function editProdMeta(id) {
+openNuovoProdModal(id);
+}
+function saveNuovoProd() {
+const nome = document.getElementById('np_nome').value.trim();
+if (!nome) {
+alert('Inserisci un nome.');
+return;
+}
+const sizes = [ 100, 160, 180, 200 ].filter(s => document.getElementById('np_s' + s).checked);
+if (!sizes.length) {
+alert('Seleziona almeno una misura.');
+return;
+}
+if (editProdId) {
+const p = catalogo.find(x => x.id === editProdId);
+p.nome = nome;
+p.cat = document.getElementById('np_cat').value;
+p.note = document.getElementById('np_note').value.trim();
+p.sizes = sizes;
+sizes.forEach(s => {
+if (!p.distinte[s]) p.distinte[s] = [];
+});
+} else {
+const newDistinte = {};
+sizes.forEach(s => newDistinte[s] = []);
+const newMolt = {};
+sizes.forEach(s => newMolt[s] = 3);
+catalogo.push({
+id: 'dc' + nextCatalogoId++,
+nome: nome,
+cat: document.getElementById('np_cat').value,
+sizes: sizes,
+note: document.getElementById('np_note').value.trim(),
+moltiplicatori: newMolt,
+distinte: newDistinte
+});
+}
+saveCatalogo();
+closeNuovoProdModal();
+renderCatalogo();
+toast(editProdId ? 'Prodotto aggiornato' : 'Prodotto aggiunto');
+}
+function deleteProd(id) {
+if (!confirm('Eliminare questo prodotto dal catalogo?')) return;
+catalogo = catalogo.filter(p => p.id !== id);
+if (expandedProdId === id) expandedProdId = null;
+saveCatalogo();
+renderCatalogo();
+toast('Prodotto eliminato');
+}
+function exportDistinteCSV(){off()}
+function quickQty(id, delta) {
+const o = oggetti.find(x => x.id === id);
+if (!o) return;
+o.qty = Math.max(0, o.qty + delta);
+saveOggetti();
+renderOggetti();
+toast(`${o.desc}: qtà → ${o.qty}`);
+}
+function scaricoAggiungiMagazzino() {
+const btn = document.getElementById('btnScaricoAddMag');
+const model = btn.dataset.lastModel;
+const size = parseInt(btn.dataset.lastSize);
+const qty = parseInt(btn.dataset.lastQty) || 1;
+const SCARICO_TO_PRODNAME = {
+pebble: 'Pebble',
+fern: 'Fern',
+willow: 'Willow',
+cotone: 'Topper Cotone',
+piuma: 'Topper Piuma'
+};
+const desc = SCARICO_TO_PRODNAME[model] || model;
+const prod = catalogo.find(p => p.nome === desc || (p.nome || '').toLowerCase().replace(/\s/g, '') === desc.toLowerCase().replace(/\s/g, ''));
+const newOgg = {
+id: nextOggettoId++,
+desc: desc,
+misura: size + '×200',
+cat: 'materasso',
+loc: 'Atelier',
+qty: qty,
+val: 0,
+note: 'Da produzione',
+distinta: prod ? (prod.distinte[size] || []).map(r => ({
+...r
+})) : [],
+linkedCatalogo: prod ? {
+prodId: prod.id,
+size: size
+} : null
+};
+oggetti.push(newOgg);
+saveOggetti();
+btn.style.display = 'none';
+toast(`Aggiunto in magazzino: ${qty}× ${desc} ${size}×200`);
+switchTab('oggetti');
+}
+function exportLogCSV(){off()}
+function renderDashboard() {
+const c = document.getElementById('dashboardContainer');
+if (!c) return;
+const _today = todayISO();
+const totOggettiVal = oggetti.reduce((s, o) => s + o.val * o.qty, 0);
+const totMpVal = mp.reduce((s, m) => s + mpValore(m), 0);
+const mpAlerts = mp.filter(m => m.soglia > 0 && m.qty <= m.soglia);
+const mpNeg = mp.filter(m => m.qty < 0);
+const ultMov = movimenti.slice(0, 7);
+const annoCorr = String((new Date).getFullYear());
+const acq2026 = ordini.filter(o => o.tipo === 'acquisto' && annoOf(o) === annoCorr);
+const lav2026 = ordini.filter(o => o.tipo === 'lavorazione' && annoOf(o) === annoCorr);
+const valAcq2026 = acq2026.reduce((s, o) => s + ordineTotale(o), 0);
+const valLav2026 = lav2026.reduce((s, o) => s + ordineTotale(o), 0);
+const d30 = addDays(_today, -30);
+const movRecenti = (movimenti || []).filter(m => m.data && m.data >= d30);
+const valCarico30 = movRecenti.filter(m => (m.effetto || m.tipo) === 'carico').reduce((s, m) => s + numIt(m.qty) * numIt(m.costoUnit), 0);
+const valScarico30 = movRecenti.filter(m => (m.effetto || m.tipo) === 'scarico').reduce((s, m) => s + numIt(m.qty) * numIt(m.costoUnit), 0);
+const hero = `<div class="dash-hero">\n    <div class="hero-tile" onclick="switchTab('oggetti')">\n      <div class="hero-lbl">Valore magazzino</div>\n      <div class="hero-val">${fmt(totOggettiVal + totMpVal)}</div>\n      <div class="hero-sub">Oggetti finiti ${fmt(totOggettiVal)}<br>Materie prime ${fmt(totMpVal)}</div>\n    </div>\n    <div class="hero-tile${mpAlerts.length || mpNeg.length ? ' alert' : ''}" onclick="switchTab('materie')">\n      <div class="hero-lbl">Materie prime</div>\n      <div class="hero-val">${mp.length}<span style="font-size:14px;color:var(--gm)"> voci</span></div>\n      <div class="hero-sub">${mpAlerts.length} sotto soglia${mpNeg.length ? ' · <span style="color:#e0a890">' + mpNeg.length + ' in negativo</span>' : ''}</div>\n    </div>\n    <div class="hero-tile" onclick="switchTab('acquisti')">\n      <div class="hero-lbl">Acquisti ${annoCorr}</div>\n      <div class="hero-val">${fmt(valAcq2026)}</div>\n      <div class="hero-sub">${acq2026.length} fatture registrate</div>\n    </div>\n    <div class="hero-tile" onclick="switchTab('lavorazioni')">\n      <div class="hero-lbl">Lavorazioni ${annoCorr}</div>\n      <div class="hero-val">${fmt(valLav2026)}</div>\n      <div class="hero-sub">${lav2026.length} fatture artigiani</div>\n    </div>\n  </div>`;
+const critici = mp.filter(m => m.qty < 0 || m.soglia > 0 && m.qty <= m.soglia).sort((a, b) => a.qty - b.qty);
+const criticiHtml = critici.length ? critici.slice(0, 8).map(m => `<div class="dash-list-row">\n        <span class="dl-main">${m.nome}</span>\n        <span style="font-weight:600;color:${m.qty < 0 ? 'var(--rosso)' : 'var(--arancio)'}">${m.qty} ${m.unita}</span>\n        <span class="dl-sub">soglia ${m.soglia || '—'}</span></div>`).join('') : '<div class="dash-empty">Tutte le materie prime sono sopra soglia ✓</div>';
+const flussoHtml = `\n    <div class="dash-list-row"><span class="dl-main">Carichi ultimi 30gg</span>\n      <span style="font-weight:600;color:var(--verde)">+${fmt(valCarico30)}</span>\n      <span class="dl-sub">${movRecenti.filter(m => (m.effetto || m.tipo) === 'carico').length} movimenti</span></div>\n    <div class="dash-list-row"><span class="dl-main">Consumi ultimi 30gg</span>\n      <span style="font-weight:600;color:var(--rosso)">−${fmt(valScarico30)}</span>\n      <span class="dl-sub">${movRecenti.filter(m => (m.effetto || m.tipo) === 'scarico').length} movimenti</span></div>\n    <div class="dash-list-row"><span class="dl-main">Saldo netto periodo</span>\n      <span style="font-weight:600;color:${valCarico30 - valScarico30 >= 0 ? 'var(--verde)' : 'var(--rosso)'}">${valCarico30 - valScarico30 >= 0 ? '+' : ''}${fmt(valCarico30 - valScarico30)}</span>\n      <span class="dl-sub">${movRecenti.length} totali</span></div>`;
+const movHtml = ultMov.length ? ultMov.map(m => {
+const carico = (m.effetto || m.tipo) === 'carico';
+return `<div class="dash-list-row"><span class="dl-sub" style="min-width:62px">${isoToIt(m.data)}</span>\n      <span class="${carico ? 'log-badge-c' : 'log-badge-s'}" style="font-size:12px">${carico ? 'CARICO' : 'SCARICO'}</span>\n      <span class="dl-main">${m.nome || m.mpNome || ''}</span>\n      <span style="font-weight:600;color:${carico ? 'var(--verde)' : 'var(--rosso)'}">${carico ? '+' : '−'}${Math.round(numIt(m.qty) * 100) / 100} ${m.unita || ''}</span></div>`;
+}).join('') : '<div class="dash-empty">Nessun movimento</div>';
+const catCount = {};
+oggetti.forEach(o => {
+catCount[o.cat] = (catCount[o.cat] || 0) + o.qty;
+});
+const catSorted = Object.entries(catCount).sort((a, b) => b[1] - a[1]);
+const maxCat = catSorted.length ? catSorted[0][1] : 1;
+const catHtml = catSorted.map(([cat, q]) => `<div style="margin-bottom:7px;">\n      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px;"><span><span class="cat-badge cat-${cat}">${CAT_LABELS[cat] || cat}</span></span><span style="font-weight:600">${q} pz</span></div>\n      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(q / maxCat * 100)}%"></div></div></div>`).join('');
+c.innerHTML = `\n  <div style="font-family:'Newsreader',serif;font-size:26px;font-weight:300;margin-bottom:18px;">\n    Panoramica <span style="color:var(--oro);font-style:italic;">Magazzino</span>\n    <span style="font-size:13px;font-family:'Figtree';color:var(--gm);"> · oggi ${isoToIt(_today)}</span>\n  </div>\n  ${hero}\n\n  <div class="dash-sec">Da tenere d'occhio</div>\n  <div class="dash-2col">\n    <div class="dash-card" style="${critici.length ? 'border-top-color:var(--rosso)' : ''}">\n      <div class="dash-card-title">Materie prime critiche</div>\n      ${criticiHtml}\n      <button class="btn btn-out btn-sm" style="margin-top:10px;" onclick="switchTab('materie')">Apri Materie Prime →</button>\n    </div>\n    <div class="dash-card" style="border-top-color:var(--oro)">\n      <div class="dash-card-title">Flusso magazzino · ultimi 30 giorni</div>\n      ${flussoHtml}\n      <button class="btn btn-out btn-sm" style="margin-top:10px;" onclick="switchTab('scarico')">Storico movimenti →</button>\n    </div>\n  </div>\n\n  <div class="dash-sec">Attività &amp; composizione</div>\n  <div class="dash-2col">\n    <div class="dash-card">\n      <div class="dash-card-title">Ultimi movimenti di magazzino</div>\n      ${movHtml}\n      <button class="btn btn-out btn-sm" style="margin-top:10px;" onclick="switchTab('scarico')">Storico movimenti →</button>\n    </div>\n    <div class="dash-card">\n      <div class="dash-card-title">Oggetti finiti per categoria</div>\n      ${catHtml || '<div class="dash-empty">Nessun oggetto</div>'}\n      <div style="display:flex;gap:18px;font-size:13px;color:var(--gs);margin-top:12px;border-top:1px solid var(--gc);padding-top:10px;">\n        <span>Acquisti ${annoCorr}: <strong style="color:var(--oro-s)">${fmt(valAcq2026)}</strong></span>\n        <span>Lavorazioni ${annoCorr}: <strong style="color:var(--oro-s)">${fmt(valLav2026)}</strong></span>\n      </div>\n    </div>\n  </div>`;
+}
+function salvaVersione(){off()}
+function setSaveStatus(){}
+function scheduleSave(){}
+function off(){var m=document.documentElement.lang==='en'?'Switched off in this public demo. In the real tool it works.':'Disattivato in questa demo pubblica. Nello strumento vero funziona.';toast(m)}
+function toast(msg) {
+const t = document.getElementById('toast');
+t.textContent = msg;
+t.classList.add('show');
+setTimeout(() => t.classList.remove('show'), 2200);
+}
+document.addEventListener('keydown', e => {
+if (e.key === 'Escape') {
+closeOggettoModal();
+closeMpModal();
+closeCaricoModal();
+closeDistintaModal();
+closeNuovoProdModal();
+closeOrdineModal();
+closePdfModal();
+closeMpStorico();
+}
+});
+document.getElementById('overlayOggetto').addEventListener('click', e => {
+if (e.target === document.getElementById('overlayOggetto')) closeOggettoModal();
+});
+document.getElementById('overlayMp').addEventListener('click', e => {
+if (e.target === document.getElementById('overlayMp')) closeMpModal();
+});
+document.getElementById('overlayCarico').addEventListener('click', e => {
+if (e.target === document.getElementById('overlayCarico')) closeCaricoModal();
+});
+document.getElementById('overlayDistinta').addEventListener('click', e => {
+if (e.target === document.getElementById('overlayDistinta')) closeDistintaModal();
+});
+document.getElementById('overlayNuovoProd').addEventListener('click', e => {
+if (e.target === document.getElementById('overlayNuovoProd')) closeNuovoProdModal();
+});
+document.getElementById('overlayOrdine').addEventListener('click', e => {
+if (e.target === document.getElementById('overlayOrdine')) closeOrdineModal();
+});
+document.getElementById('overlayPdf').addEventListener('click', e => {
+if (e.target === document.getElementById('overlayPdf')) closePdfModal();
+});
+document.getElementById('overlayMpStorico').addEventListener('click', e => {
+if (e.target === document.getElementById('overlayMpStorico')) closeMpStorico();
+});
+const STATO_ORD = {
+bozza: 'Bozza',
+inviato: 'Inviato',
+consegnato: 'Consegnato',
+annullato: 'Annullato'
+};
+const OGG_CAT_OPTS = [ 'materasso', 'topper', 'letto', 'accessori', 'arredi', 'coperte', 'lenzuola' ];
+function todayISO() {
+return (new Date).toISOString().slice(0, 10);
+}
+function isoToIt(s) {
+if (!s) return '';
+s = String(s).slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+const p = s.split('-');
+return p[2] + '/' + p[1] + '/' + p[0];
+}
+function itToIso(s) {
+if (!s) return '';
+s = String(s).trim();
+if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+const m = s.match(/(\d{1,2})[\/\.\-](\d{1,2})[\/\.\-](\d{2,4})/);
+if (m) {
+let y = m[3];
+if (y.length === 2) y = '20' + y;
+return y + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+}
+return '';
+}
+function addDays(iso, n) {
+if (!iso) return '';
+const d = new Date(iso + 'T00:00:00');
+d.setDate(d.getDate() + n);
+return d.toISOString().slice(0, 10);
+}
+function annoOf(o) {
+return (o.dataOrdine || o.dataConsegna || '').slice(0, 4) || '—';
+}
+function numIt(v) {
+if (v == null) return 0;
+if (typeof v === 'number') return isNaN(v) ? 0 : v;
+let s = String(v).replace(/[^0-9.,\-]/g, '');
+if (!s) return 0;
+if (s.includes(',') && s.includes('.')) {
+s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+} else if (s.includes(',')) {
+s = s.replace(',', '.');
+}
+const f = parseFloat(s);
+return isNaN(f) ? 0 : f;
+}
+function ordineImponibile(o) {
+return (o.righe || []).reduce((s, r) => s + (numIt(r.prezzoTot) || 0), 0);
+}
+function ordineTotale(o) {
+return ordineImponibile(o) + (numIt(o.iva) || 0);
+}
+function ordinePagato(o) {
+return (o.pagamenti || []).filter(p => p.pagato).reduce((s, p) => s + (numIt(p.importo) || 0), 0);
+}
+function ordineResiduo(o) {
+return (o.pagamenti || []).filter(p => !p.pagato).reduce((s, p) => s + (numIt(p.importo) || 0), 0);
+}
+function magToLoc(m) {
+return {
+labnord: 'Lab. Nord',
+labsud: 'Lab. Sud'
+}[m] || 'Altro';
+}
+function findOrCreateFornitore(nome, tipo) {
+if (!nome) return null;
+const low = nome.trim().toLowerCase();
+let f = fornitori.find(x => (x.nome || '').toLowerCase() === low || (x.societa || '').toLowerCase() === low);
+if (f) return f;
+f = {
+id: 'f' + nextFornitoreId++,
+nome: nome.trim(),
+societa: nome.trim(),
+piva: '',
+indirizzo: '',
+email: '',
+condPag: '',
+tipo: tipo || 'materiale',
+note: ''
+};
+fornitori.push(f);
+return f;
+}
+function ordineScaduto(o) {
+const t = todayISO();
+return (o.pagamenti || []).some(p => !p.pagato && p.scadenza && p.scadenza < t);
+}
+function ordineScadenzaProssima(o) {
+const ap = (o.pagamenti || []).filter(p => !p.pagato && p.scadenza).map(p => p.scadenza).sort();
+return ap[0] || '';
+}
+function renderAcquisti() {
+renderDocs('acquisto');
+}
+function renderLavorazioni() {
+renderDocs('lavorazione');
+}
+function renderDocs(tipo) {
+const isAcq = tipo === 'acquisto';
+const pfx = isAcq ? 'acq' : 'lav';
+const q = (document.getElementById(pfx + 'Search').value || '').toLowerCase();
+const fA = document.getElementById(pfx + 'FiltAnno').value;
+const fF = document.getElementById(pfx + 'FiltForn').value;
+const base = ordini.filter(o => o.tipo === tipo);
+const anni = [ ...new Set(base.map(annoOf)) ].filter(a => a !== '—').sort().reverse();
+const selA = document.getElementById(pfx + 'FiltAnno');
+if (selA.options.length - 1 !== anni.length) {
+selA.innerHTML = '<option value="">Tutti gli anni</option>' + anni.map(a => `<option value="${a}">${a}</option>`).join('');
+selA.value = fA;
+}
+const forn = [ ...new Set(base.map(o => o.fornitore).filter(Boolean)) ].sort();
+const selF = document.getElementById(pfx + 'FiltForn');
+if (selF.options.length - 1 !== forn.length) {
+selF.innerHTML = '<option value="">' + (isAcq ? 'Tutti i fornitori' : 'Tutti gli artigiani') + '</option>' + forn.map(f => `<option value="${f.replace(/"/g, '&quot;')}">${f}</option>`).join('');
+selF.value = fF;
+}
+let list = base.filter(o => {
+if (fA && annoOf(o) !== fA) return false;
+if (fF && o.fornitore !== fF) return false;
+if (q) {
+const hay = ((o.numero || '') + ' ' + (o.fornitore || '') + ' ' + (o.note || '') + ' ' + (o.righe || []).map(r => r.desc).join(' ')).toLowerCase();
+if (!hay.includes(q)) return false;
+}
+return true;
+});
+list.sort((a, b) => (b.dataOrdine || '').localeCompare(a.dataOrdine || '') || (b.numero || '').localeCompare(a.numero || ''));
+const annoCorr = String((new Date).getFullYear());
+const valTot = base.reduce((s, o) => s + ordineTotale(o), 0);
+const ytdBase = base.filter(o => annoOf(o) === annoCorr);
+const valYtd = ytdBase.reduce((s, o) => s + ordineTotale(o), 0);
+document.getElementById(pfx + 'Stats').innerHTML = `\n    <div class="stat"><div class="stat-l">${isAcq ? 'Ordini di acquisto' : 'Fatture lavorazione'}</div><div class="stat-v">${base.length}</div></div>\n    <div class="stat"><div class="stat-l">Valore totale (tutti gli anni)</div><div class="stat-v" style="font-size:16px">${fmt(valTot)}</div></div>\n    <div class="stat" style="border-top-color:var(--oro)"><div class="stat-l">Anno ${annoCorr} · ${ytdBase.length} doc.</div><div class="stat-v" style="font-size:16px;color:var(--oro-s)">${fmt(valYtd)}</div></div>`;
+const c = document.getElementById(pfx + 'Container');
+if (!list.length) {
+c.innerHTML = '<div class="empty">Nessun documento trovato.</div>';
+return;
+}
+const rows = list.map(o => {
+const tot = ordineTotale(o);
+const righeTxt = (o.righe || []).filter(r => r.tipo !== 'spesa').map(r => r.desc).join(' · ');
+return `<tr class="ord-row">\n      <td class="ord-link" onclick="openOrdineModal('${o.id}')"><span class="ord-num">${o.numero || '—'}</span></td>\n      <td>${isoToIt(o.dataOrdine) || '—'}</td>\n      <td class="fw5">${o.fornitore || '—'}</td>\n      <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--gs)" title="${(righeTxt || '').replace(/"/g, '&quot;')}">${righeTxt || '—'}</td>\n      <td class="tar fw5">${fmt(tot)}</td>\n      <td class="tac"><button class="mini-act" onclick="openOrdineModal('${o.id}')">Apri</button></td>\n    </tr>`;
+}).join('');
+c.innerHTML = `<div class="tw"><table>\n    <thead><tr><th>${isAcq ? 'N° Ordine' : 'N° Fattura'}</th><th>Data</th><th>${isAcq ? 'Fornitore' : 'Artigiano'}</th><th>${isAcq ? 'Materiali' : 'Prodotti'}</th><th class="tar">Totale</th><th></th></tr></thead>\n    <tbody>${rows}</tbody></table></div>`;
+}
+function exportDocsCSV(){off()}
+let oeData = null, oeIsNew = false;
+function openOrdineModal(id, tipoDefault) {
+if (id) {
+const o = ordini.find(x => x.id === id);
+if (!o) return;
+oeData = JSON.parse(JSON.stringify(o));
+oeIsNew = false;
+} else {
+oeIsNew = true;
+oeData = {
+id: 'o' + nextOrdineId,
+numero: nextOrdineNumero(tipoDefault || 'acquisto'),
+tipo: tipoDefault || 'acquisto',
+fornitore: '',
+fornitoreId: '',
+dataOrdine: todayISO(),
+dataPrevista: '',
+dataConsegna: '',
+stato: 'bozza',
+magazzino: 'altro',
+righe: [],
+iva: 0,
+pagamenti: [],
+note: '',
+storico: false,
+movimentiApplicati: false,
+fonte: 'manuale',
+pdfNome: ''
+};
+}
+renderOrdineEditor();
+document.getElementById('overlayOrdine').classList.add('show');
+}
+function closeOrdineModal() {
+document.getElementById('overlayOrdine').classList.remove('show');
+oeData = null;
+}
+function nextOrdineNumero(tipo) {
+const yr = String((new Date).getFullYear()).slice(2);
+const pre = (tipo === 'lavorazione' ? 'OL-' : 'OA-') + yr + '-';
+let max = 0;
+ordini.forEach(o => {
+const m = (o.numero || '').match(new RegExp('^' + pre.replace(/-/g, '\\-') + '(\\d+)'));
+if (m) max = Math.max(max, parseInt(m[1]));
+});
+return pre + ('00' + (max + 1)).slice(-3);
+}
+function renderOrdineEditor() {
+const o = oeData;
+const isLav = o.tipo === 'lavorazione';
+const imp = ordineImponibile(o), tot = imp + (numIt(o.iva) || 0);
+const fornListId = 'oeFornitoriList';
+const righeHtml = (o.righe || []).map((r, i) => oeRigaHtml(r, i, isLav)).join('') || '<div style="padding:14px;color:var(--gm);font-size:14px;text-align:center;">Nessuna riga — aggiungi prodotti o materiali</div>';
+const body = `\n  <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px;">\n    <div class="modal-title" style="margin-bottom:0">${oeIsNew ? 'Nuovo Ordine' : 'Ordine ' + (o.numero || '')}</div>\n    <span class="tp-badge tp-${o.tipo}">${isLav ? 'Lavorazione' : 'Acquisto'}</span>\n    ${o.fonte === 'pdf' ? '<span class="st-badge st-inviato">da PDF</span>' : ''}\n  </div>\n  <datalist id="${fornListId}">${fornitori.map(f => `<option value="${(f.nome || '').replace(/"/g, '&quot;')}">`).join('')}</datalist>\n  <div class="oe-head">\n    <div><label class="fl">N° Ordine</label><input class="oe-in" id="oe_numero" value="${(o.numero || '').replace(/"/g, '&quot;')}" onchange="oeSet('numero',this.value)"></div>\n    <div><label class="fl">Tipo</label><select class="oe-in" onchange="oeSetTipo(this.value)">\n      <option value="acquisto"${!isLav ? ' selected' : ''}>Acquisto materiali</option>\n      <option value="lavorazione"${isLav ? ' selected' : ''}>Lavorazione (artigiano)</option></select></div>\n    <div style="grid-column:span 2"><label class="fl">Fornitore${isLav ? ' / Artigiano' : ''}</label><input class="oe-in" list="${fornListId}" value="${(o.fornitore || '').replace(/"/g, '&quot;')}" onchange="oeSet('fornitore',this.value)" placeholder="${isLav ? 'Lab. Nord, Lab. Sud...' : 'Tessitura Blu, Nuclei Nord...'}"></div>\n    <div><label class="fl">Data fattura</label><input class="oe-in" type="date" value="${o.dataOrdine || ''}" onchange="oeSet('dataOrdine',this.value)"></div>\n    <div style="grid-column:span 3"><label class="fl">Note</label><input class="oe-in" value="${(o.note || '').replace(/"/g, '&quot;')}" onchange="oeSet('note',this.value)" placeholder="DDT, riferimenti..."></div>\n  </div>\n\n  <div class="oe-sec-title">${isLav ? 'Prodotti realizzati' : 'Materiali acquistati'} · righe ordine</div>\n  <div class="oe-righe-head"><span>Descrizione</span><span class="tar">Q.tà</span><span>Unità</span><span class="tar">€ unit.</span><span class="tar">€ totale</span><span>${isLav ? 'Collega catalogo' : 'Collega magazzino'}</span><span></span></div>\n  <div id="oeRighe">${righeHtml}</div>\n  <div style="display:flex;gap:8px;margin-top:8px;">\n    <button class="btn btn-out btn-sm" onclick="oeAddRiga('merce')">+ ${isLav ? 'Prodotto' : 'Materiale'}</button>\n    <button class="btn btn-out btn-sm" onclick="oeAddRiga('spesa')">+ Spesa (trasporto/imballo)</button>\n  </div>\n\n  <div class="oe-tot-bar">\n    <div><div class="oe-tot-lbl">Imponibile</div><div class="oe-tot-num" id="oeImp">${fmt(imp)}</div></div>\n    <div><div class="oe-tot-lbl">IVA €</div><input class="oe-in" style="width:90px;text-align:right" type="number" step="0.01" value="${o.iva || 0}" onchange="oeSet('iva',this.value)"></div>\n    <div><div class="oe-tot-lbl">Totale</div><div class="oe-tot-num accent" id="oeTot">${fmt(tot)}</div></div>\n  </div>\n\n  ${oeMagazzinoBox()}\n\n  <div class="ma" style="margin-top:18px;">\n    ${!oeIsNew ? `<button class="btn btn-red" style="margin-right:auto" onclick="oeDelete()">Elimina ordine</button>` : ''}\n    <button class="btn btn-out" onclick="closeOrdineModal()">Annulla</button>\n    <button class="btn btn-accent" onclick="oeSave()">Salva ordine</button>\n  </div>`;
+document.getElementById('ordineModalBody').innerHTML = body;
+oeRefreshTotals();
+}
+function oeRigaHtml(r, i, isLav) {
+if (r.tipo === 'spesa') {
+return `<div class="oe-riga riga-spesa">\n      <input class="oe-in" value="${(r.desc || '').replace(/"/g, '&quot;')}" placeholder="Trasporto / imballo / bollo" onchange="oeRiga(${i},'desc',this.value)">\n      <span></span><span></span><span></span>\n      <input class="oe-in" style="text-align:right" type="number" step="0.01" value="${r.prezzoTot || 0}" onchange="oeRiga(${i},'prezzoTot',this.value)">\n      <span style="font-size:12.5px;color:var(--gm);">spesa</span>\n      <button class="mini-act danger" onclick="oeDelRiga(${i})" style="padding:3px 6px">✕</button>\n    </div>`;
+}
+let link = '';
+if (isLav) {
+const prodOpts = '<option value="">— nessun collegamento —</option>' + catalogo.map(p => `<option value="${p.id}"${r.prodId === p.id ? ' selected' : ''}>${p.nome}</option>`).join('');
+let sizeSel = '';
+if (r.prodId) {
+const p = catalogo.find(x => x.id === r.prodId);
+const sizes = p && p.sizes || [ 100, 160, 180, 200 ];
+sizeSel = `<select class="oe-in" style="margin-top:3px" onchange="oeRiga(${i},'size',this.value)"><option value="">misura…</option>${sizes.map(s => `<option value="${s}"${String(r.size) === String(s) ? ' selected' : ''}>${s}×200</option>`).join('')}</select>`;
+}
+link = `<select class="oe-in" onchange="oeRiga(${i},'prodId',this.value)">${prodOpts}</select>${sizeSel}\n      <select class="oe-in" style="margin-top:3px" onchange="oeRiga(${i},'oggCat',this.value)">${OGG_CAT_OPTS.map(c => `<option value="${c}"${(r.oggCat || 'materasso') === c ? ' selected' : ''}>${CAT_LABELS[c] || c}</option>`).join('')}</select>`;
+} else {
+link = `<select class="oe-in" onchange="oeRiga(${i},'mpId',this.value)">\n      <option value="">— nessun collegamento —</option>\n      ${mp.map(m => `<option value="${m.id}"${r.mpId === m.id ? ' selected' : ''}>${m.nome}</option>`).join('')}</select>`;
+}
+return `<div class="oe-riga">\n    <input class="oe-in" value="${(r.desc || '').replace(/"/g, '&quot;')}" placeholder="Descrizione" onchange="oeRiga(${i},'desc',this.value)">\n    <input class="oe-in" style="text-align:right" type="number" step="0.01" value="${r.qty || 0}" onchange="oeRiga(${i},'qty',this.value)">\n    <input class="oe-in" value="${(r.unita || '').replace(/"/g, '&quot;')}" placeholder="pz" onchange="oeRiga(${i},'unita',this.value)">\n    <input class="oe-in" style="text-align:right" type="number" step="0.0001" value="${r.prezzoUnit || 0}" onchange="oeRiga(${i},'prezzoUnit',this.value)">\n    <input class="oe-in" style="text-align:right" type="number" step="0.01" value="${r.prezzoTot || 0}" onchange="oeRiga(${i},'prezzoTot',this.value)">\n    <div>${link}</div>\n    <button class="mini-act danger" onclick="oeDelRiga(${i})" style="padding:3px 6px">✕</button>\n  </div>`;
+}
+function oePagHtml(p, i) {
+const cls = p.pagato ? '' : p.scadenza && p.scadenza < todayISO() ? 'scad-late' : '';
+return `<div class="oe-pag">\n    <input class="oe-in" value="${(p.desc || '').replace(/"/g, '&quot;')}" placeholder="Saldo / acconto" onchange="oePag(${i},'desc',this.value)">\n    <input class="oe-in" style="text-align:right" type="number" step="0.01" value="${p.importo || 0}" onchange="oePag(${i},'importo',this.value)">\n    <input class="oe-in" type="date" value="${p.dataFattura || ''}" onchange="oePag(${i},'dataFattura',this.value)">\n    <input class="oe-in ${cls}" type="date" value="${p.scadenza || ''}" onchange="oePag(${i},'scadenza',this.value)">\n    <input class="oe-in" value="${(p.numFattura || '').replace(/"/g, '&quot;')}" placeholder="n°" onchange="oePag(${i},'numFattura',this.value)">\n    <label class="tac" style="display:flex;align-items:center;justify-content:center;"><input type="checkbox" ${p.pagato ? 'checked' : ''} onchange="oePag(${i},'pagato',this.checked)"></label>\n    <button class="mini-act danger" onclick="oeDelPag(${i})" style="padding:3px 6px">✕</button>\n  </div>`;
+}
+function oeSet(k, v) {
+oeData[k] = k === 'iva' ? numIt(v) : v;
+if (k === 'iva') oeRefreshTotals();
+}
+function oeSetTipo(v) {
+oeData.tipo = v;
+if (oeIsNew) oeData.numero = nextOrdineNumero(v);
+renderOrdineEditor();
+}
+function oeRiga(i, k, v) {
+const r = oeData.righe[i];
+if (!r) return;
+if (k === 'qty' || k === 'prezzoUnit' || k === 'prezzoTot') v = numIt(v);
+r[k] = v;
+if (k === 'qty' || k === 'prezzoUnit') {
+r.prezzoTot = Math.round(numIt(r.qty) * numIt(r.prezzoUnit) * 100) / 100;
+}
+if (k === 'prezzoTot' && numIt(r.qty) > 0) {
+r.prezzoUnit = Math.round(numIt(r.prezzoTot) / numIt(r.qty) * 1e4) / 1e4;
+}
+if (k === 'prodId') {
+r.size = '';
+renderOrdineEditor();
+return;
+}
+renderOrdineEditor();
+}
+function oeAddRiga(tipo) {
+oeData.righe.push({
+tipo: tipo,
+desc: '',
+qty: tipo === 'spesa' ? 1 : 1,
+unita: tipo === 'spesa' ? '' : oeData.tipo === 'lavorazione' ? 'pz' : '',
+prezzoUnit: 0,
+prezzoTot: 0,
+mpId: null,
+prodId: null,
+size: null,
+oggCat: 'materasso',
+distinta: [],
+distintaTesto: []
+});
+renderOrdineEditor();
+}
+function oeDelRiga(i) {
+oeData.righe.splice(i, 1);
+renderOrdineEditor();
+}
+function oePag(i, k, v) {
+const p = oeData.pagamenti[i];
+if (!p) return;
+if (k === 'importo') v = numIt(v);
+p[k] = v;
+if (k === 'pagato' && v && !p.dataPagamento) p.dataPagamento = todayISO();
+renderOrdineEditor();
+}
+function oeAddPag() {
+oeData.pagamenti.push({
+desc: 'Rata',
+importo: 0,
+dataFattura: '',
+scadenza: '',
+numFattura: '',
+modalita: 'Bonifico',
+pagato: false,
+dataPagamento: ''
+});
+renderOrdineEditor();
+}
+function oeDelPag(i) {
+oeData.pagamenti.splice(i, 1);
+renderOrdineEditor();
+}
+function oeGenPag() {
+const tot = ordineImponibile(oeData) + (numIt(oeData.iva) || 0);
+const base = oeData.dataConsegna || oeData.dataPrevista || oeData.dataOrdine;
+oeData.pagamenti = [ {
+desc: 'Saldo',
+importo: Math.round(tot * 100) / 100,
+dataFattura: oeData.dataConsegna || oeData.dataOrdine || '',
+scadenza: base ? addDays(base, 45) : '',
+numFattura: '',
+modalita: 'Bonifico',
+pagato: false,
+dataPagamento: ''
+} ];
+renderOrdineEditor();
+}
+function oeRefreshTotals() {
+const imp = ordineImponibile(oeData), tot = imp + (numIt(oeData.iva) || 0);
+const ei = document.getElementById('oeImp'), et = document.getElementById('oeTot');
+if (ei) ei.textContent = fmt(imp);
+if (et) et.textContent = fmt(tot);
+const paid = ordinePagato(oeData), pSum = (oeData.pagamenti || []).reduce((s, p) => s + (numIt(p.importo) || 0), 0);
+const info = document.getElementById('oePagInfo');
+if (info) {
+let msg = 'Rate: ' + fmt(pSum) + ' · Pagato: ' + fmt(paid);
+if (Math.abs(pSum - tot) > .5) msg += ' ⚠ non corrisponde al totale ' + fmt(tot);
+info.textContent = msg;
+}
+}
+function oeMagazzinoBox() {
+const o = oeData, isLav = o.tipo === 'lavorazione';
+const merce = (o.righe || []).filter(r => r.tipo !== 'spesa');
+const collegate = merce.filter(r => isLav ? r.prodId && r.size : r.mpId);
+let inner;
+if (o.storico) {
+inner = '<span style="font-size:13px;color:var(--gs)">Ordine storico 2024-25 — già compreso nello stato di dicembre 2025: non movimenta le giacenze.</span>';
+} else {
+const movs = genMovimentiOrdine(o), agg = {};
+movs.forEach(m => {
+const k = m.refId;
+if (!agg[k]) agg[k] = {
+nome: m.nome,
+unita: m.unita,
+eff: m.effetto,
+q: 0
+};
+agg[k].q += numIt(m.qty);
+});
+const attivo = o.stato === 'consegnato';
+const lines = Object.values(agg).map(a => `<span style="display:inline-block;margin:2px 12px 2px 0;font-size:13px;color:${a.eff === 'carico' ? 'var(--verde)' : 'var(--rosso)'}">${a.eff === 'carico' ? '▲ carico' : '▼ scarico'} ${a.nome}: ${a.eff === 'carico' ? '+' : '−'}${Math.round(a.q * 1e3) / 1e3} ${a.unita}</span>`).join('');
+inner = `<div style="font-size:13px;color:var(--gs);flex:1;min-width:240px;">\n      ${attivo ? '<b style="color:var(--verde)">✓ Consegnato — movimenta automaticamente le giacenze:</b>' : '<b style="color:var(--gs)">Non consegnato</b> — movimenterà le giacenze quando lo stato sarà «Consegnato».'}\n      <div style="margin-top:4px">${lines || '<span style="color:var(--gm)">Nessuna riga collegata. ' + (isLav ? 'Collega ogni prodotto a un modello del catalogo per scaricare le materie prime della distinta base.' : 'Collega ogni materiale a una voce di magazzino per caricarne la giacenza.') + '</span>'}</div>\n      ${collegate.length < merce.length ? `<div style="margin-top:4px;color:var(--arancio);font-size:13px">⚠ ${merce.length - collegate.length} di ${merce.length} righe non collegate — non movimentano materie prime.</div>` : ''}\n    </div>`;
+}
+return `<div style="background:var(--sfondo);border:1px solid var(--gc);padding:10px 12px;margin-top:12px;display:flex;align-items:flex-start;gap:12px;">\n    <span style="font-size:13px;color:var(--oro-s);font-weight:600;padding-top:2px;">Magazzino</span>${inner}</div>`;
+}
+function oeSave() {
+if (!oeData.numero) {
+oeData.numero = nextOrdineNumero(oeData.tipo);
+}
+oeData.imponibile = ordineImponibile(oeData);
+oeData.totale = ordineTotale(oeData);
+if (oeData.fornitore) {
+const f = findOrCreateFornitore(oeData.fornitore, oeData.tipo === 'lavorazione' ? 'artigiano' : 'materiale');
+if (f) oeData.fornitoreId = f.id;
+}
+if (oeIsNew) {
+oeData.id = 'o' + nextOrdineId++;
+ordini.push(oeData);
+} else {
+const idx = ordini.findIndex(x => x.id === oeData.id);
+if (idx >= 0) ordini[idx] = oeData;
+}
+syncMagazzino();
+saveOrdini();
+saveMpData();
+saveOggetti();
+closeOrdineModal();
+renderAcquisti();
+renderLavorazioni();
+toast('Documento salvato');
+}
+function oeDelete() {
+if (!confirm('Eliminare definitivamente ' + (oeData.numero || '') + '?')) return;
+ordini = ordini.filter(x => x.id !== oeData.id);
+syncMagazzino();
+saveOrdini();
+saveMpData();
+saveOggetti();
+closeOrdineModal();
+renderAcquisti();
+renderLavorazioni();
+toast('Documento eliminato');
+}
+function mkMov(effetto, refId, nome, qty, unita, costoUnit, o, extra) {
+return {
+id: 'mv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+data: o.dataConsegna || o.dataOrdine || todayISO(),
+effetto: effetto,
+cosa: 'mp',
+refId: refId || null,
+nome: nome || '',
+qty: numIt(qty),
+unita: unita || '',
+costoUnit: numIt(costoUnit),
+costoTot: Math.round(numIt(qty) * numIt(costoUnit) * 100) / 100,
+loc: o.magazzino || 'altro',
+ordineId: o.id,
+ordineNumero: o.numero || '',
+origine: 'ordine',
+note: extra || ''
+};
+}
+function genMovimentiOrdine(o) {
+const out = [];
+(o.righe || []).forEach(r => {
+if (r.tipo === 'spesa') return;
+const qn = numIt(r.qty) || 0;
+if (qn <= 0) return;
+if (o.tipo === 'acquisto') {
+if (r.mpId) {
+const m = mp.find(x => x.id === r.mpId);
+out.push(mkMov('carico', r.mpId, m ? m.nome : r.desc, qn, r.unita || (m ? m.unita : ''), r.prezzoUnit, o));
+}
+} else {
+let dd = null;
+if (r.distinta && r.distinta.length) {
+dd = r.distinta;
+} else if (r.prodId && r.size) {
+const p = catalogo.find(x => x.id === r.prodId);
+if (p) dd = (p.distinte || {})[r.size] || (p.distinte || {})[String(r.size)] || [];
+}
+(dd || []).forEach(c => {
+const m = mp.find(x => x.id === c.mpId);
+out.push(mkMov('scarico', c.mpId, m ? m.nome : c.mpId, numIt(c.qty) * qn, m ? m.unita : '', m ? m.prezzo : 0, o, 'per ' + (r.desc || '')));
+});
+}
+});
+return out;
+}
+function rebuildMovimentiFromOrdini() {
+movimenti = movimenti.filter(m => m.origine !== 'ordine');
+(ordini || []).forEach(o => {
+const attivo = o.stato === 'consegnato';
+o.movimentiApplicati = attivo;
+if (attivo) movimenti = genMovimentiOrdine(o).concat(movimenti);
+});
+movimenti.sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
+}
+function recomputeGiacenze() {
+const acc = {};
+(movimenti || []).forEach(m => {
+const id = m.refId || m.mpId;
+if (!id) return;
+if (m.cosa && m.cosa !== 'mp') return;
+const eff = m.effetto || m.tipo;
+const q = numIt(m.qty) || 0;
+if (eff === 'carico') acc[id] = (acc[id] || 0) + q; else if (eff === 'scarico') acc[id] = (acc[id] || 0) - q;
+});
+mp.forEach(m => {
+m.qty = Math.round(((numIt(m.qtyIniziale) || 0) + (acc[m.id] || 0)) * 1e3) / 1e3;
+});
+}
+function mpFlusso(id, eff) {
+let s = 0;
+(movimenti || []).forEach(m => {
+if ((m.refId || m.mpId) === id && (m.cosa === undefined || m.cosa === 'mp') && (m.effetto || m.tipo) === eff) s += numIt(m.qty) || 0;
+});
+return Math.round(s * 1e3) / 1e3;
+}
+function mpValore(m) {
+return Math.max(0, numIt(m.qty) || 0) * (numIt(m.prezzo) || 0);
+}
+function syncMagazzino() {
+rebuildMovimentiFromOrdini();
+recomputeGiacenze();
+}
+function openMpStorico(mpId) {
+const m = mp.find(x => x.id === mpId);
+if (!m) return;
+const movs = (movimenti || []).filter(mv => (mv.refId || mv.mpId) === mpId && (mv.cosa === undefined || mv.cosa === 'mp')).sort((a, b) => String(a.data || '').localeCompare(String(b.data || '')));
+const iniz = numIt(m.qtyIniziale) || 0;
+const acq = mpFlusso(mpId, 'carico'), cons = mpFlusso(mpId, 'scarico');
+let bal = iniz;
+const body = movs.map(mv => {
+const carico = (mv.effetto || mv.tipo) === 'carico';
+const q = numIt(mv.qty) || 0;
+bal = Math.round((bal + (carico ? q : -q)) * 1e3) / 1e3;
+const ord = mv.ordineId ? ordini.find(o => o.id === mv.ordineId) : null;
+const rif = ord ? `<span class="ord-link" onclick="closeMpStorico();openOrdineModal('${ord.id}')"><span class="ord-num">${ord.numero || ''}</span></span> · ${ord.fornitore || ''}` : mv.note || (mv.origine === 'manuale' ? 'rettifica manuale' : mv.origine === 'produzione' ? 'produzione' : '—');
+return `<tr>\n      <td>${isoToIt(mv.data)}</td>\n      <td>${carico ? '<span class="log-badge-c">CARICO</span>' : '<span class="log-badge-s">SCARICO</span>'}</td>\n      <td style="font-size:13px;color:var(--gs)">${rif}</td>\n      <td class="tar" style="color:var(--verde)">${carico ? '+' + Math.round(q * 1e3) / 1e3 : ''}</td>\n      <td class="tar" style="color:var(--rosso)">${carico ? '' : '−' + Math.round(q * 1e3) / 1e3}</td>\n      <td class="tar fw5" style="color:${bal < 0 ? 'var(--rosso)' : 'var(--nero)'}">${bal} ${m.unita}</td>\n    </tr>`;
+}).join('');
+document.getElementById('mpStoricoBody').innerHTML = `\n    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:4px;">\n      <div class="modal-title" style="margin-bottom:0">${m.nome}</div>\n      <span class="cat-badge" style="background:var(--sfondo);color:var(--gs)">${MP_CAT_LABELS[m.cat] || m.cat}</span>\n    </div>\n    <div class="oe-tot-bar" style="margin:8px 0 14px;">\n      <div><div class="oe-tot-lbl">Saldo iniziale</div><div class="oe-tot-num">${iniz} ${m.unita}</div></div>\n      <div><div class="oe-tot-lbl">Acquistato</div><div class="oe-tot-num" style="color:#9fd4ad">+${acq} ${m.unita}</div></div>\n      <div><div class="oe-tot-lbl">Consumato</div><div class="oe-tot-num" style="color:#e0a890">−${cons} ${m.unita}</div></div>\n      <div><div class="oe-tot-lbl">Giacenza attuale</div><div class="oe-tot-num accent">${m.qty} ${m.unita}</div></div>\n      <div><div class="oe-tot-lbl">Valore</div><div class="oe-tot-num">${fmt(mpValore(m))}</div></div>\n    </div>\n    <div class="tw"><table>\n      <thead><tr><th>Data</th><th>Movimento</th><th>Documento / origine</th><th class="tar">Carico</th><th class="tar">Scarico</th><th class="tar">Saldo</th></tr></thead>\n      <tbody>\n        <tr style="background:var(--sfondo)"><td colspan="5" style="font-style:italic;color:var(--gs)">Saldo iniziale (prima del 2024)</td><td class="tar fw5">${iniz} ${m.unita}</td></tr>\n        ${body || '<tr><td colspan="6" style="text-align:center;color:var(--gm);padding:20px">Nessun movimento registrato per questa materia prima.</td></tr>'}\n      </tbody>\n    </table></div>\n    <div class="ma" style="margin-top:16px;">\n      <button class="btn btn-out" onclick="closeMpStorico()">Chiudi</button>\n      <button class="btn btn-accent" onclick="closeMpStorico();openMpModal('${m.id}')">Modifica materia prima</button>\n    </div>`;
+document.getElementById('overlayMpStorico').classList.add('show');
+}
+function closeMpStorico() {
+document.getElementById('overlayMpStorico').classList.remove('show');
+}
+let pdfState = null;
+function openPdfModal(){off()}
+function closePdfModal() {
+document.getElementById('overlayPdf').classList.remove('show');
+pdfState = null;
+}
+load();
+syncMagazzino();
+syncAllLinkedOggetti();
+renderDashboard();
+document.addEventListener('keydown', function(e) {
+if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+e.preventDefault();
+salvaVersione();
+}
+});
+</script>
+</body></html>
