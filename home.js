@@ -1,0 +1,181 @@
+// The home page: one bed that answers five questions, two things to try, and a carousel
+const tall=()=>innerWidth<=820||innerWidth<innerHeight,chaps=[...document.querySelectorAll('.chap')],N=chaps.length,WORK=[['Website','website'],['Quotes and prices','quotes'],['Stock','stock'],['Contacts','contacts'],['Analysis','analysis']];
+const secs=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':'');
+
+// ---------- the choices next to the bed: fabric and size
+$('swatches').insertAdjacentHTML('beforeend',Object.entries(FAB).map(([n,f])=>`<span><input type="radio" name="fab" id="fab${n}" value="${n}" aria-label="${n}"${n===order.fabric?' checked':''}><label for="fab${n}" title="${n}"><i style="--a:${f.frame}"></i></label></span>`).join(''));
+$('swatches').addEventListener('change',e=>{order.fabric=e.target.value;tell()});
+const WIDE=['90 × 200','160 × 200','180 × 200','200 × 200'],zi=()=>{const i=WIDE.indexOf(order.size);return i<0?2:i};
+$('bedsize').innerHTML=WIDE.slice(1).map((z,i)=>`<input type="radio" name="wide" id="wide${i}" value="${z}"${z===order.size?' checked':''}><label for="wide${i}">${z.slice(0,3)} cm</label>`).join('');
+$('bedsize').addEventListener('change',e=>{order.size=e.target.value;tell()});
+const cost=()=>{const i=zi(),m=five(LIST[order.bed][i]*order.k[order.bed]);return[PART.base[i],m,PART.topper[i],PART.base[i]+m+PART.topper[i]]};
+{const f=()=>{$('bedsum').textContent=euro(cost()[3])};order.on.push(f);f()}
+
+// ---------- your own visit, as the chart at stop five
+const visit=()=>{const t=spent.slice(),m=Math.max(...t),n=t.indexOf(m);let k=0;t.forEach((v,i)=>{if(v<t[k])k=i});
+ $('visit').innerHTML=m<4?'You only just got here, so there is little to count. Scroll back and it fills up.':`You spent the most time with <b>${WORK[n][0].toLowerCase()}</b>, ${secs(m)}. ${t[k]<m*.6?`The least with ${WORK[k][0].toLowerCase()}, ${secs(t[k])}. That is the page I would look at first.`:'The rest is close behind.'}`};
+visit();
+
+// ---------- the bed
+{
+ const view=$('view'),cv=$('bed'),wire=$('wire'),dot=$('dot'),dim=$('dim'),glow=$('glow'),stage=$('stage'),tagBox=$('tags');
+ let bed=null;try{bed=window.makeBed(cv,Math.min(innerWidth,innerHeight)<700);if(bed)bed.scale=1}catch(e){console.warn(e)}
+ // down feathers come out of the pillows
+ const fluff=(x,y,n,wide=60,high=130)=>{if(calm)return;for(let i=0;i<n;i++){const f=document.createElementNS('http://www.w3.org/2000/svg','svg');f.setAttribute('viewBox','0 0 32 32');f.setAttribute('class','fluff');f.innerHTML='<path d="M3 29C3 13 13 3 29 3c0 16-10 25-24 24" fill="#fff"/><path d="M3 29L21 11" stroke="#cfcdc4" stroke-width="1.4" fill="none"/>';view.append(f);const a=(Math.random()-.5)*wide,u=high*(.5+Math.random()*.7),k=.5+Math.random()*.7,q=Math.random()*360,s=Math.random()<.5?-1:1,T=(dx,dy,r)=>`translate(${x-13+dx}px,${y-13+dy}px) rotate(${q+r*s}deg) scale(${k})`;f.animate([{transform:T(0,0,0),opacity:0},{transform:T(a,-u*.8,60),opacity:1,offset:.16,easing:'ease-in-out'},{transform:T(a*1.5+34*s,-u*.45,130),opacity:1,offset:.42,easing:'ease-in-out'},{transform:T(a*1.5-26*s,u*.1,70),opacity:1,offset:.7,easing:'ease-in-out'},{transform:T(a*1.9+20*s,u*.7,150),opacity:0}],{duration:2600+Math.random()*1900,delay:Math.random()*160,fill:'both'}).onfinish=()=>f.remove()}};
+ if(!bed){view.classList.add('still');document.body.classList.add('plain');document.querySelector('#ready .lead').textContent='Every business has something that is missing or typed twice. Tell me yours.'}else{
+ bed.paint(FAB[order.fabric],1);document.body.classList.add('alive');
+ const O=bed.closed,rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),END=N-1;
+ // yaw, pitch, distance, height looked at, layer offsets, dimming, background
+ const st=(y,p,t,o,b)=>[y,p,8,t,...o,0,0,0,0,0,...rgb(b)],LIFT=[0,O[1],O[2]+.46,O[3]+.9,O[4]+.9];
+ const S=[st(.6,.33,.56,O,'#e3e2dd'),st(-.55,.3,1,LIFT,'#dfe0dc'),st(.6,.34,.52,O,'#e4e1da'),st(.5,.3,.6,O,'#dfe1db'),st(.42,.62,.3,O,'#e2e0dc'),st(.3,.24,1.1,O,'#dedfd9'),st(-.6,.33,.52,O,'#e3e2dd')];
+ let cur=null,prog=0,raw=0,yaw=0,vy=0,press=0,vp=0,hold=0,at=[0,0],aim=[0,0],on=false,t0=0,drop=0,landed=false,last=0,visible=true,slow=0,seen=0,scene=null,drag=null,was='',drawn=0;
+ let sc=0,scT=0,lift=[0,0,0,0,0],w4=0,w5=0,wOpen=0,pile=[],pileT=0,gone=0,unit=5;
+ const where=()=>{const c=innerHeight/2,m=chaps.map(x=>{const r=x.getBoundingClientRect();return r.top+r.height/2});let i=0;while(i<N-2&&m[i+1]<c)i++;const gap=m[i+1]-m[i],free=Math.min(gap,innerHeight*1.28);return i+clamp((c-m[i]-(gap-free)/2)/free,0,1)};
+ // the free space next to the words; the bed is always scaled to fit it whole, and names need room on its right
+ let R=[],edge=[];const room=()=>{const w=innerWidth,h=Math.min(innerHeight,$('svh').offsetHeight||innerHeight),H=cv.clientHeight,bar=$('bar').offsetHeight,phone=w<=820;edge=[];R=chaps.map((c,i)=>{if(i===END){const r=stage.getBoundingClientRect();return[r.left/w*2-1,r.right/w*2-1,-r.height/H,r.height/H]}const d=c.firstElementChild,L=d.getBoundingClientRect().left,t=d.offsetHeight,x=Math.max(18,L*.55),wide=[...d.children].reduce((m,e)=>Math.max(m,e.offsetWidth),0),low=h-(phone?bar:0)-14,b=tall()?[18,w-18,i?(phone?18:bar+18):t+14,i?low-t-44:low]:[L+wide+(i?64:24),Math.min(w-x,L+1300),bar+22,h-34],names=i>0&&i<4?(tall()?104:158):0;
+  if(names){b[1]-=names;edge[i]=b[1]}if(i===5)b[2]+=tall()?34:44;if(i===2&&tall()){b[0]+=Math.max(26,(b[1]-b[0])*.1);b[3]-=26}return[b[0]/w*2-1,b[1]/w*2-1,1-b[3]/H*2,1-b[2]/H*2]})};room();addEventListener('resize',()=>{room();was='';start()});if(document.fonts)document.fonts.ready.then(room);
+ const state=p=>{const i=Math.min(Math.floor(p),N-2),t=smooth(clamp((p-i-.2)/.6,0,1)),a=[...S[i],...R[i],0],b=[...S[i+1],...R[i+1],+(i+1===END)];return a.map((v,k)=>mix(v,b[k],t))};
+ // on a phone the words step back when they reach the bed, so the bed is never behind them
+ const Q=[...document.querySelectorAll('.open,.q')].map(c=>({d:c.firstElementChild,o:1})),words=on=>{const h=innerHeight;for(const q of Q){const o=!on?1:q===Q[0]?smooth(clamp(1.9-scrollY/h*3,0,1)):smooth(clamp((q.d.getBoundingClientRect().bottom-h*.5)/(h*.3),0,1));if(Math.abs(o-q.o)>.01||o!==q.o&&(o===0||o===1)){q.o=o;q.d.style.opacity=o;q.d.style.visibility=o?'':'hidden'}}};
+ const near=(p,n)=>{const i=Math.min(Math.floor(p),N-2),t=smooth(clamp((p-i-.2)/.6,0,1));return i===n?1-t:i+1===n?t:0};
+
+ // ---------- names with a thin line to the thing they belong to
+ const pool=[];let rows=[];
+ const tags=(list,o=1)=>{rows=list;while(pool.length<list.length){const e=document.createElement('p');tagBox.append(e);pool.push({e,h:''})}
+  let d='',c='';pool.forEach((q,i)=>{const t=list[i];if(!t){if(q.o!==0)q.e.style.opacity=q.o=0;return}if(q.h!==t.h||q.c!==t.c){q.e.innerHTML=q.h=t.h;q.e.className=q.c=t.c||'';q.H=q.e.offsetHeight;q.W=q.e.offsetWidth}t.q=q;t.o=(t.o??1)*o;const v=t.o.toFixed(2);if(q.o!==v)q.e.style.opacity=q.o=v});
+  const put=(t,x,y)=>{t.q.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`},ring=(x,y)=>`M${x-3} ${y}a3 3 0 1 0 6 0a3 3 0 1 0 -6 0`;
+  // beside: one column, never on top of each other
+  for(const s of[1,-1]){const col=list.filter(t=>t.side===s).sort((a,b)=>(a.want??a.y)-(b.want??b.y));let y=-1e9,sum=0;for(const t of col){t.t=Math.max(t.want??t.y,y);y=t.t+t.q.H+(t.c?10:tall()?7:18);sum+=t.t-(t.want??t.y)}const m=col.length?sum/col.length:0;
+   for(const t of col){const ty=t.t-m,x=t.to;put(t,s>0?Math.min(x+10,innerWidth-8-t.q.W):Math.max(x-10-t.q.W,8),ty-t.q.H/2);if(t.o>.35){const k=x-s*Math.min(26,Math.abs(x-t.x)*.5);d+=`M${t.x.toFixed(1)} ${t.y.toFixed(1)}L${k.toFixed(1)} ${ty.toFixed(1)}H${x.toFixed(1)}`;c+=ring(t.x,t.y)}}}
+  // above: a short post
+  for(const t of list)if(t.side===0){put(t,t.x-t.q.W/2,t.y-t.q.H-(t.post??22)-4);if(t.post!==0&&t.o>.35){d+=`M${t.x.toFixed(1)} ${t.y.toFixed(1)}v${-(t.post??22)}`;c+=ring(t.x,t.y)}}
+  wire.setAttribute('d',d);dot.setAttribute('d',c);wire.style.opacity=dot.style.opacity=o};
+ // the corner of a layer that is furthest to the right
+ const corner=(l,g)=>{const y=bed.base[l]+bed.offsets[l]+bed.heights[l]*(l===0?.62:.5);return[[-.9,1.02],[.9,1.02],[.9,-1.02],[-.9,-1.02]].map(c=>bed.project(c[0]*g,y,c[1])).sort((a,b)=>b[0]-a[0])[0]};
+ const beside=(l,h,o=1)=>{const q=corner(l,bed.girth);return{h,x:q[0],y:q[1],to:edge[sc]+(tall()?6:22),side:1,o}};
+ const says=t=>{const i=zi(),b=order.bed,g=(FIT.find(f=>order.size.startsWith(f[0]+' '))||[0,i?1:.55])[1],m=BOM[b],n=x=>String(+(x*g).toFixed(1));
+  if(sc===1)return[beside(3,'<b>The topper</b>down, for softness'),beside(2,'<b>The mattress</b>springs and wool'),beside(0,'<b>The bed</b>frame, feet, headboard')];
+  if(sc===2){const c=cost();return[beside(3,`<b>${euro(c[2])}</b>topper`),beside(2,`<b>${euro(c[1])}</b>mattress`),beside(0,`<b>${euro(c[0])}</b>bed`)]}
+  if(sc===3)return[[0,`<b>−${n(m[1])} m</b>fabric`],[1,`<b>−${m[0]}</b>spring unit`+(m[0]>1?'s':'')],[2,`<b>−${n(m[2])} kg</b>wool`],[3,`<b>−${n(m[3])} kg</b>linen`]].map(([l,h],k)=>({...beside(l===1?0:l,h,smooth(clamp((t-land(l)-.1)/.4,0,1))),...(l===1?(()=>{const q=corner(1,bed.girth);return{x:q[0],y:q[1]}})():{})}));
+  if(sc===4){const K=bed.crowdAt,few=K.length<15,up=(k,h,c)=>{const[x,z]=K[k]||[0,0],q=bed.project(x,1.12,z-.9);return{h,x:q[0],y:q[1],side:0,c:'m note',o:smooth(clamp((t-1.2-k*.04)/.5,0,1))}},you=bed.project(0,1.14,-1),list=[{h:'<b>You</b>call back today',x:you[0],y:you[1],side:0,c:'m note mine',post:tall()?20:34,o:smooth(clamp((t-.7)/.5,0,1))}];
+   const pick=(cx,cz)=>K.findIndex(q=>Math.abs(q[0]-cx*2.55)<.1&&Math.abs(q[1]+cz*3.25)<.1);return few?[...list,up(pick(1,2),'<b>12 January</b>send the quote')]:[...list,up(pick(-2,1),'<b>12 January</b>send the quote'),up(pick(2,1),'<b>15 January</b>ask for the fabric'),up(pick(0,3),'<b>February</b>say hello')]}
+  if(sc===5)return spent.map((s,i)=>{const n=pile.filter(q=>q.i===i&&t>q.t+.4).length,q=bed.project((i-2)*2.3,n*.268+.02,0);return{h:`<b>${secs(s)}</b>${WORK[i][0].split(' ')[0]}`,x:q[0],y:q[1]-(tall()?2:8),side:0,post:0,c:i===spent.indexOf(Math.max(...spent))?'m mine':'m',o:smooth(clamp((t-.4-i*.12)/.4,0,1))}});
+  return[]};
+ // stop two: how wide and how long
+ const rule=(o,t)=>{if(o<.02){if(dim.getAttribute('d'))dim.setAttribute('d','');return[]}const g=bed.girth,a=bed.project(-.95*g,0,1.36),b=bed.project(.95*g,0,1.36),e=bed.project(.95*g+.34,0,1.02),f=bed.project(.95*g+.34,0,-1.02),tick=(p,q)=>{const x=q[0]-p[0],y=q[1]-p[1],l=Math.hypot(x,y)||1,u=-y/l*5,v=x/l*5;return`M${p[0]} ${p[1]}L${q[0]} ${q[1]}M${p[0]-u} ${p[1]-v}l${u*2} ${v*2}M${q[0]-u} ${q[1]-v}l${u*2} ${v*2}`};
+  dim.setAttribute('d',tick(a,b)+(tall()?'':tick(e,f)));dim.style.opacity=o;const m=(p,q,h,dx)=>({h,x:(p[0]+q[0])/2+dx,y:(p[1]+q[1])/2+46,side:0,post:0,c:'m'});return[m(a,b,order.size.split(' ')[0]+' cm',-26),...(tall()?[]:[m(e,f,'200 cm',34)])]};
+ const land=l=>.75+l*.72;
+
+ // ---------- the carousel: one thing in front, large and awake, the others behind it
+ let ring=0,pos=0,to=null,tw=null,front=0,rest0=0,hop=0,mine=false,puffT=0;const VIEW=[.6,.5,.75,.28,.55,.5,1.05,.45];
+ const NEED=[['Beds','On this page it was a bed.','One website and four office tools, and the bed you coloured yourself.',[]],
+  ['Logistics','Parcels nobody can trace?','I would build one page where every scan writes itself down.',[[1,'<b>08:12</b>left Milan'],[1,'<b>14:40</b>Zurich'],[-1,'<b>17:05</b>at the door']]],
+  ['Cafés','A café that guesses what to buy?','I would read last month’s sales and write tomorrow’s order.',[[1,'<b>Friday</b>240 cups',.62,.7],[-1,'<b>Order</b>18 l of milk',.86,.1]]],
+  ['Apps','An app people give up on?','I would find the screen where they leave, and test a better one.',[[1,'<b>Screen 3</b>most leave here'],[-1,'<b>Test</b>A or B?']]],
+  ['Factories','A factory that runs on paper?','I would give every order one place, from cutting to delivery.',[[1,'<b>Order 118</b>being sewn',.62,.3],[-1,'<b>Order 119</b>waits for parts']]],
+  ['Shops','A shop with three price lists?','I would keep one list, and let every quote and label read from it.',[[1,'<b>1 list</b>shop, web, trade'],[-1,'<b>€89</b>the same everywhere']]],
+  ['Fashion','Stock counted by hand?','I would let invoices and sales do the counting.',[[1,'<b>Size 42</b>3 left',.7,.3],[-1,'<b>Monday</b>order again']]],
+  ['Numbers','Numbers nobody trusts?','I would test them on the past first, and show how sure we can be.',[[1,'<b>Next month</b>and how sure',.8,.72],[-1,'<b>Tested</b>on last year']]]];
+ $('kind').innerHTML=NEED.map((q,i)=>`<button type="button" data-k="${i}">${q[0]}</button>`).join('');
+ const face=w=>{front=w;const q=$('need');q.textContent=NEED[w][1];$('idea').textContent=NEED[w][2];[...$('kind').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===w));q.classList.remove('sw');void q.offsetWidth;q.classList.add('sw')};face(0);
+ $('kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=NEED.length,k=+b.dataset.k,a=Math.round(pos);let v=((k-a)%n+n)%n;if(v>n/2)v-=n;to=a+v;tw=null;mine=true;if(ring<.5)face(k);start()});
+
+ const TURN=.8;function frame(now){
+  if(!visible){on=false;return}requestAnimationFrame(frame);
+  const dt=Math.min((now-last)/1000||.016,.05);last=now;if(!t0)t0=drop=now;const T=(now-t0)/1000;
+  const p=where(),goal=state(p),k=calm||!cur?1:1-Math.exp(-dt*9);cur=cur?cur.map((v,i)=>mix(v,goal[i],k)):goal;prog=p;
+  vp+=((hold-press)*170-vp*11)*dt;press+=vp*dt;if(press<.003)at=aim;else at=at.map((v,i)=>mix(v,aim[i],1-Math.exp(-dt*12)));if(!drag){vy+=(-raw*3.2-vy*3.4)*dt;raw+=vy*dt}const lim=TURN*Math.tanh(raw/TURN);yaw=calm?lim:mix(yaw,lim,1-Math.exp(-dt*22));
+  const portrait=tall(),first=clamp(1-p*1.6,0,1),final=clamp(1-(END-p)*1.6,0,1),box=stage.getBoundingClientRect();
+  if(p>END-.55&&!landed&&box.top+box.height*.5<innerHeight-(portrait?60:0)){landed=true;drop=now;if(!calm)setTimeout(()=>{const q=bed.project(0,1,-.5);fluff(q[0],q[1],9,cv.clientWidth*.42,cv.clientHeight*.4)},1150)}
+  if(p<END-1)landed=false;
+  // which question the bed is answering, and for how long
+  let s=0;for(let i=1;i<6;i++)if(near(p,i)>.5)s=i;if(s!==sc){if(sc===5)gone=now;sc=s;scT=now;part.now=s-1;if(s===5){const m=Math.max(...spent);unit=[2,5,10,15,20,30,60,120,300,600].find(u=>m/u<=(portrait?9:8))||900;pile=[];gone=0;spent.forEach((v,i)=>{for(let j=0;j<Math.round(v/unit)||j<1&&v>0;j++)pile.push({i,j,t:.2+i*.1+j*.1})});$('unit').textContent=`One mattress is ${secs(unit)}.`;visit()}}
+  const t=calm?99:(now-scT)/1000;let busy=t<(s===4?3.2:s===5?2:1.5);
+  w4=mix(w4,near(p,4),k);w5=mix(w5,near(p,5),k);
+  const wide=[.62,.89,1,1.11][zi()],dg=wide-bed.girth;bed.girth=calm||Math.abs(dg)<.0005?wide:bed.girth+dg*(1-Math.exp(-dt*8));if(Math.abs(dg)>.0005)busy=true;
+  let{dist,sx,sy}=bed.fit(cur[0]+yaw,cur[1],cur[3],cur.slice(4,9),cur.slice(17,21));
+  const cols=bed.crowdAt.length<15?1:2;for(const[w,G]of[[w4,{box:[cols*2.55+1.05,-3*3.25-1.3,1.1,.95]}],[w5,{box:[5.6,-1.05,1.05,Math.max(1.3,Math.max(1,...pile.map(q=>q.j+1))*.268+.15)]}]])if(w>.001){const F=bed.fit(cur[0]+yaw,cur[1],cur[3],cur.slice(4,9),cur.slice(17,21),G);dist=mix(dist,F.dist,w);sx=mix(sx,F.sx,w);sy=mix(sy,F.sy,w)}
+  bed.offsets=cur.slice(4,9);bed.dim=cur.slice(9,14);bed.squash=[1,1,1,1,1];
+  // stop three: the bed is taken away and made again, one part after the other
+  for(let i=1;i<5;i++){if(sc===3&&t<6){busy=true;const b=t-land(i);let h=b<0?Math.min(1,smooth(clamp(t/.55,0,1))):Math.max(0,1-b/.42);h=b<0?h:h*h;lift[i]=3.3*h;if(b>=.42){const c=b-.42;bed.squash[i]=1-.05*Math.exp(-c*7)*Math.cos(c*22)*(i===1?0:1)}}else lift[i]=lift[i]<.004?0:lift[i]*Math.exp(-dt*7);bed.offsets[i]+=lift[i]}
+  // stop four: everybody else's beds
+  const c0=bed.crowd;bed.crowd=calm?+(sc===4):clamp(c0+dt*(sc===4?.75:-2.4),0,1);bed.crowdDim=.42;if(bed.crowd!==c0)busy=true;
+  // stop five: the visit, counted in mattresses
+  if(pile.length&&(sc===5||now-gone<450)){const u=sc===5?0:3.6*((now-gone)/450)**2;if(sc===5){const last=pile.filter(q=>q.i===4),n=Math.min(10,Math.round(spent[4]/unit));if(n>last.length)pile.push({i:4,j:last.length,t:t})}
+   bed.tower(pile.map(q=>{const h=Math.max(0,1-Math.max(0,t-q.t)/.4);return[(q.i-2)*2.3+.02*Math.sin(q.j*2.4+q.i),.02*Math.cos(q.j*1.7),q.j*.268+u+(sc===5?3.4*h*h:0)]}));if(sc!==5||pile.some(q=>t<q.t+.5))busy=true}else if(bed.pile)bed.tower([]);
+  const far=Math.max(w4,w5*.6);bed.area=far>.004?{x:0,z:mix(0,w4>w5?-4.4:0,far),r:mix(2.1,9.4,far)}:null;
+  const D=(now-drop)/1000,open=final>.55&&landed&&(calm||D>1.2);ring=calm?+open:clamp(ring+dt*(open?1.05:-2.6),0,1);const e=smooth(ring);bed.wide=e;bed.self=bed.orbit=null;
+  if(w5>.002&&!e)bed.self=[0,0,0,Math.max(.001,1-smooth(clamp(w5*1.35,0,1))),0,0];
+  let show=[];
+  if(e>0){busy=true;const n=bed.things+1,cam=cur[0]+yaw;
+   if(!drag){if(to!=null){if(!tw||tw.b!==to)tw={a:pos,b:to,s:now,d:900+240*Math.min(3,Math.abs(to-pos))};const u=calm?1:clamp((now-tw.s)/tw.d,0,1);pos=mix(tw.a,tw.b,u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2);if(u===1){to=tw=null;rest0=hop=now}}else if(open&&!calm&&!mine&&ring===1&&now-rest0>(front?4300:2200))to=Math.round(pos)+1}
+   // one thing at a time stands in front, large and in full colour; the others wait behind it, smaller and paler
+   const G=portrait?{r:1.36,z:-1,f:1.25,w:.74,h:1.2}:{r:1.66,z:-1.05,f:1.35,w:.86,h:1.3},F=bed.fit(cam,cur[1],cur[3],cur.slice(4,9),cur.slice(17,21),G);dist=mix(dist,F.dist,e);sx=mix(sx,F.sx,e);sy=mix(sy,F.sy,e);
+   const sn=Math.sin(cam),cs=Math.cos(cam),b=(now-hop)/1000,jump=calm||b>1.6?0:Math.exp(-b*5)*Math.sin(b*15)*.055,put=i=>{let v=((i-pos)%n+n)%n;if(v>n/2)v-=n;const a=v/n*Math.PI*2,g=smooth(v<0?clamp((.56+v)/.22,0,1):clamp((.68-v)/.26,0,1)),q=i?g*e:mix(1,g,e),[sr,sh]=bed.size[i],hero=Math.min(G.w/sr,G.h/sh),small=i?.3/Math.max(sr,sh*.55):.245,
+    r=G.r*(i?mix(.3,1,e):1),fly=4*q*(1-q)*e,x=mix(Math.sin(a)*r,0,q)+Math.sign(v)*.42*fly,z=mix(G.z+Math.cos(a)*r,G.f*e,q),s=i?mix(small,hero,g)*e:mix(1,mix(small,hero*1.1,g),e),up=calm?0:.03*(1+Math.sin(now*.0013+i*1.9))*(1-q);
+    return[x*cs+z*sn,(i?.02:0)*(1-q)+(up+.16*fly)*e,z*cs-x*sn,s,cam+VIEW[i]-(i===3?.75*Math.sin(a):v*.87)+(calm?0:.09*Math.sin(now*.0007)*g*(i?1:0))-(i?0:cam*(1-e)+VIEW[0]*(1-e)),(1-q)*(.3+.22*(1-Math.cos(a))/2)*e,(i===7?mix(.4,1,g):1)*(1+jump*g)]};
+   bed.self=put(0);bed.orbit=Array.from({length:n-1},(_,i)=>put(i+1));const w=((Math.round(pos)%n)+n)%n;if(w!==front)face(w);
+   // what I would build, written next to it
+   const calmly=smooth(clamp(1-Math.abs(pos-Math.round(pos))*7,0,1))*(ring===1?1:0);if(w&&calmly>0){const me=bed.orbit[w-1],[sr,sh]=bed.size[w],half=sr*me[3]*.86;show=NEED[w][3].map(([side,h,f=1,fy],i)=>({h,side,f,fy,c:side<0?'note e':'note',o:calmly,want:0,me,half,sh,i}))}
+   if(!calm&&calmly>.9&&(w===2||w===4)&&now-puffT>520){puffT=now;const me=bed.orbit[w-1],l=w===2?[(Math.random()-.5)*.08,.17,0]:[.17,.42,-.09],a=me[4],q=()=>bed.project(me[0]+me[3]*(Math.cos(a)*l[0]+Math.sin(a)*l[2]),me[1]+me[3]*l[1],me[2]+me[3]*(-Math.sin(a)*l[0]+Math.cos(a)*l[2]));frame.puff=q}}
+  else{pos=0;to=tw=null;mine=false;rest0=now;if(front)face(0)}
+  sy+=cur[21]*(1-(box.top+box.height/2)/cv.clientHeight*2);
+  const drops=Math.max(first,final),wait=final>0&&!landed;let falling=false;
+  if(!calm&&drops>0&&(wait||D<2.2)){falling=true;for(let i=1;i<5;i++){const s=wait?-1:D-.1-i*.17;let h=s<0?1:Math.max(0,1-s/.42);h=h*h;bed.offsets[i]+=h*(portrait?.22+i*.13:2.6+i*.5)*drops;const b=s-.42;if(b>0)bed.squash[i]=1-.045*Math.exp(-b*7)*Math.cos(b*22)*drops*(i===1?0:1)}}
+  const bg='#'+cur.slice(14,17).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');view.style.backgroundColor=bg;words(portrait);
+  scene={yaw:cur[0]+yaw+(calm?0:.05*Math.sin(T*.45)*first+.16*Math.sin((now-drop)/1000*.5)*(landed?final:0)*(1-e)),pitch:cur[1],dist,ty:cur[3],sx,sy,bg,press:[at[0],at[1],press,.21]};
+  const rest=T>3&&!busy&&!falling&&!drag&&!bed.painting&&Math.abs(vp)+Math.abs(press)<.0004&&Math.abs(yaw)+Math.abs(raw)<.002&&!first&&!final&&cur.every((v,i)=>Math.abs(v-goal[i])<(i<14||i>16?.0006:.4)),size=cv.clientWidth+'x'+cv.clientHeight;
+  if(!(rest&&was===size)){bed.render(scene);drawn++;
+   if(sc){const o=smooth(clamp((near(p,sc)-.72)/.24,0,1)),m=sc===2?rule(o,t):rule(0,t);tags(o>0?[...says(t),...m]:[],o)}
+   else{rule(0,0);tags(show.map(t=>{const{me,sh,side,i}=t,half=t.half*t.f,c=Math.cos(cur[0]+yaw),n=Math.sin(cur[0]+yaw),y=t.fy??[.74,.3,.52][i]*(side<0?.8:1),q=bed.project(me[0]+c*half*side,me[1]+sh*me[3]*y,me[2]-n*half*side),lim=side>0?box.right-(portrait?96:150):box.left+(portrait?96:150);return{...t,x:q[0],y:q[1],want:q[1],to:side>0?Math.min(q[0]+(portrait?14:54),lim):Math.max(q[0]-(portrait?14:54),lim)}}))}
+   if(frame.puff){const q=frame.puff(),f=document.createElement('i');frame.puff=null;f.className='puff';f.style.cssText=`--x:${q[0]}px;--y:${q[1]}px;--d:${(Math.random()-.3)*34}px`;view.append(f);f.onanimationend=()=>f.remove()}}was=rest?size:'';
+  if(e>0){const l=e*(.9+.1*Math.cos((pos-Math.round(pos))*Math.PI*2)),q=bed.project(Math.sin(cur[0]+yaw)*1.35,.62,Math.cos(cur[0]+yaw)*1.35),k=(cur[18]-cur[17])*cv.clientWidth*.42;glow.style.transform=`translate(${q[0]-k}px,${q[1]-k}px)`;glow.style.width=glow.style.height=k*2+'px';glow.style.opacity=l}else if(glow.style.opacity!=='0')glow.style.opacity=0;
+  if(T>2&&bed.scale>.55){seen++;slow+=dt>.024?1:0;if(seen===50){if(slow>30)bed.scale*=.87;seen=slow=0}}
+ }
+ cv.addEventListener('webglcontextlost',()=>{view.classList.add('still')});
+ var start=()=>{was='';if(!on&&visible){on=true;cur=null;raw=yaw=vy=press=vp=0;last=performance.now();requestAnimationFrame(frame)}};
+ order.on.push(()=>{bed.paint(FAB[order.fabric]);start()});part.tick=()=>{if(sc===5){visit();was=''}};
+ const inview=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?inview.add(e.target):inview.delete(e.target));visible=inview.size>0;if(!visible)part.now=-1;else if(sc)part.now=sc-1;start()});chaps.forEach(c=>io.observe(c));
+ const spot=e=>{const r=cv.getBoundingClientRect();return scene&&sc<4?bed.hit(e.clientX-r.left,e.clientY-r.top,scene):null};
+ cv.addEventListener('pointermove',e=>{if(drag&&drag.pos!=null){pos=drag.pos-(e.clientX-drag.x)/150;cv.style.cursor='grabbing';return}
+  if(ring>.5){hold=0;cv.style.cursor='grab';return}
+  if(drag){const dx=e.clientX-drag.x;drag.far=Math.max(drag.far,Math.abs(dx));raw=clamp(drag.y+dx*.0052,-2.2,2.2);const n=e.timeStamp;if(n>drag.t){vy=mix(vy,clamp((e.clientX-drag.lx)*.0052/((n-drag.t)/1000),-2.4,2.4),.4);drag.t=n;drag.lx=e.clientX}}
+  const h=spot(e);if(h){aim=h;hold=drag?(drag.far<8?.085:0):.035}else hold=0;was='';cv.style.cursor=drag?'grabbing':h?'pointer':'grab'});
+ cv.addEventListener('pointerdown',e=>{if(e.button)return;was='';if(ring>.5){drag={x:e.clientX,pos};to=tw=null;mine=true;cv.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')e.preventDefault();return}const h=spot(e);if(h){aim=h;hold=.085;fluff(e.clientX,e.clientY,2)}raw=TURN*Math.atanh(clamp(yaw/TURN,-.98,.98));drag={x:e.clientX,y:raw,far:0,t:e.timeStamp,lx:e.clientX};cv.setPointerCapture(e.pointerId);vy=0;if(e.pointerType==='mouse')e.preventDefault()});
+ const up=e=>{if(drag&&drag.pos!=null){const m=pos-drag.pos;to=Math.abs(m)<.04?Math.round(drag.pos)+1:Math.round(pos+Math.sign(m)*.2);drag=null;return}if(drag&&e.timeStamp-drag.t>80)vy=0;drag=null;hold=0};addEventListener('pointerup',up);addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{hold=0});
+ window.__bed=()=>({fr:drawn,ring,pos,front,off:bed.offsets.slice(),yaw,raw,p:prog,sc,scene,scale:bed.scale,drawn,press,landed,crowd:bed.crowd,pile:pile.length,rows:rows.map(r=>r.h.replace(/<[^>]+>/g,' ').trim())});
+ start()}
+}
+
+// ---------- the bar: which question you are at
+{
+ const B=$('bar'),lis=[...$('steps').children],ids=['w1','w2','w3','w4','w5'].map($),end=$('ready'),rest=$('more'),go=$('gNext');let now=-9;
+ const look=()=>{const c=innerHeight*.55;let i=-1;ids.forEach((e,k)=>{if(e.getBoundingClientRect().top<=c)i=k});if(rest.getBoundingClientRect().top<=c)i=5;if(end.getBoundingClientRect().top<=c)i=6;B.classList.toggle('on',scrollY>innerHeight*.5);if(i===now)return;now=i;const w=WORK[i];
+  lis.forEach((l,k)=>{l.className=k===i?'now':'';l.firstChild.toggleAttribute('aria-current',k===i)});B.classList.toggle('end',i===6);
+  $('gStep').textContent=w?w[0]:i===5?'After hours':i===6?'And what do you need?':'Kutay Uysaler';$('gName').textContent=w?`${i+1} of 5`:i===5?'Two things to try':i===6?'Pick your business':'Data and growth analyst';
+  go.textContent=w?'Try it':i<0?'See how':'Write to me';go.className='btn go '+(i>4?'call':'fill');go.href=w?w[1]+'.html':i<0?'#w1':'https://www.linkedin.com/in/kutayuysaler'};
+ addEventListener('scroll',look,{passive:true});addEventListener('resize',look);look();
+}
+
+// ---------- Delphi: real home prices, real tests
+{
+ const D={"New York":{"hist":[610.5,616.7,620.6,621.3,618.8,616.2,614.1,612.7,611.9,610.5,610.8,612.9,616.9,621.1,624.8,628.1,630.8,633.2,635.5,638.3,641.2,645.3,650.7,656.9,661.6,664.7,667.4,671.2,675.3,678.8,681.6,683.4,684.5,685.8,687.5,689.9,691.7,693.1,694.3,695.1,696.5,698.8,702.2,705.6,708.6,712.2,716.0,718.4],"pt":[720.2,721.6,722.6,723.3,723.9,725.1,726.8,728.9,731.1,733.6,737.0,740.7],"lo":[718.5,717.6,715.6,712.7,710.4,708.7,706.8,703.3,700.9,700.2,702.8,703.6],"hi":[721.8,725.7,729.7,733.9,737.7,741.7,747.5,755.4,762.6,768.6,772.8,779.7],"m":1.3,"n":2.8,"no":false},"Chicago":{"hist":[300.4,302.6,303.1,302.5,300.8,299.4,298.6,298.2,297.6,297.4,298.1,299.8,302.0,304.7,307.2,309.7,311.6,313.0,313.9,314.6,315.2,316.6,319.1,322.0,324.1,325.4,326.1,327.0,328.1,329.1,330.1,331.4,332.7,334.1,334.9,335.6,335.9,336.2,337.1,338.1,339.4,340.7,342.3,344.1,345.7,347.5,348.9,349.9],"pt":[350.7,351.4,352.3,353.3,354.8,356.3,358.0,359.6,361.2,362.8,364.3,365.5],"lo":[349.7,348.8,347.5,346.4,343.8,341.5,341.6,342.2,343.3,344.5,348.6,349.0],"hi":[351.7,354.0,357.2,360.4,366.1,371.8,375.2,378.0,380.0,382.1,380.8,382.7],"m":2.2,"n":2.8,"no":false},"Miami":{"hist":[434.0,443.5,450.5,454.8,456.4,457.3,458.3,459.4,460.0,460.3,460.9,462.5,465.1,468.7,472.5,476.2,479.2,482.1,485.1,487.8,490.3,492.3,494.4,496.5,498.2,498.8,499.0,499.0,499.0,498.6,497.6,496.8,496.1,495.4,493.4,490.7,487.5,484.3,480.7,477.7,475.7,474.7,474.0,473.5,473.4,473.6,473.9,473.7],"pt":[472.4,471.3,469.7,468.7,468.7,470.1,471.7,473.5,475.4,477.7,480.5,482.7],"lo":[471.0,468.1,460.5,454.5,445.9,440.7,437.4,432.7,423.4,428.9,435.9,442.3],"hi":[473.7,474.5,479.0,483.4,492.7,501.4,508.8,518.1,533.7,532.1,529.7,526.7],"m":4.0,"n":4.7,"no":false},"Austin":{"hist":[571.5,579.1,578.2,570.2,558.1,546.8,537.0,528.3,520.0,512.4,506.2,501.7,499.3,498.3,497.3,495.8,493.5,490.7,487.6,484.5,482.0,480.2,479.6,479.5,478.8,476.9,474.5,472.6,471.6,470.8,469.9,468.3,466.1,463.7,460.9,458.0,454.5,450.8,447.3,444.9,443.6,442.7,441.5,440.0,438.3,436.2,433.5,430.5],"pt":[430.5,430.5,430.5,430.5,430.5,430.5,430.5,430.5,430.5,430.5,430.5,430.5],"lo":[422.7,415.3,409.4,403.4,394.0,383.3,374.7,369.8,370.3,375.5,366.2,350.7],"hi":[438.5,446.2,452.7,459.4,470.3,483.5,494.6,501.2,500.4,493.5,506.0,528.5],"m":5.8,"n":5.8,"no":true}},tabs=$('city'),box=$('delphi'),say=$('delphiSay'),NS=Object.keys(D);
+ let at='New York';const show=n=>{at=n;const d=D[n],W=Math.max(260,box.clientWidth||560),H=W<420?230:290,L=50,R=58,T=14,B=28,all=[...d.hist,...d.lo,...d.hi],step=[10,20,25,50,100].find(s=>(Math.max(...all)-Math.min(...all))/s<=4.6)||100,lo=Math.floor(Math.min(...all)/step)*step,hi=Math.ceil(Math.max(...all)/step)*step,m=d.hist.length,x=i=>L+(W-L-R)*i/(m+11),y=v=>T+(H-T-B)*(hi-v)/(hi-lo),P=(a,o)=>a.map((v,i)=>`${i?'L':'M'}${x(i+o).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));let g='';for(let v=lo;v<=hi;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e5de"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">$${v}k</text>`;
+  // the line of history starts in May 2022
+  ['2023','2024','2025','2026','2027'].forEach((q,i)=>{const k=8+i*12;if(k<=m+11&&(W>420||i%2===0))g+=`<text x="${x(k)}" y="${H-6}" text-anchor="middle">${q}</text>`});
+  const J=[d.hist[m-1]],f=[...J,...d.pt],lw=[...J,...d.lo],up=[...J,...d.hi],end=d.pt[11],band=P(up,m-1)+lw.map((v,i)=>[v,i]).reverse().map(([v,i])=>`L${x(i+m-1).toFixed(1)} ${y(v).toFixed(1)}`).join('')+'Z';
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Home prices in ${n}: ${Math.round(d.hist[0])} thousand dollars in May 2022, ${Math.round(d.hist[m-1])} thousand in April 2026. ${d.no?'No forecast, only a range':'Forecast'} for April 2027: ${Math.round(d.lo[11])} to ${Math.round(d.hi[11])} thousand.">${g}<path d="${band}" fill="#a5472a" opacity=".15"/><path d="${P(d.hist,0)}" fill="none" stroke="#22241f" stroke-width="2.2" stroke-linejoin="round"/><path d="${P(f,m-1)}" fill="none" stroke="#a5472a" stroke-width="2.2" ${d.no?'stroke-dasharray="3 6"':''}/><circle cx="${x(m+11)}" cy="${y(end)}" r="4" fill="#a5472a"/><text x="${x(m+11)+10}" y="${y(end)+5}" style="font-weight:600;fill:#22241f">$${Math.round(end)}k</text></svg><div class="key"><span><i style="border-color:#22241f"></i>Real prices</span><span><i style="border-color:#a5472a;${d.no?'border-top-style:dotted':''}"></i>${d.no?'“Nothing changes”':'Forecast'}</span><span><i style="border:0;height:10px;background:#a5472a26"></i>8 times in 10 it lands here</span></div>`;
+  say.innerHTML=d.no?`<b>Delphi says no.</b> It tested its methods on the past, and the best one did not beat the simple guess “nothing changes”. So it shows a range and claims no more than that.`:`<b>Delphi says yes.</b> Tested on the past, it missed by ${d.m}% on average. The simple guess “nothing changes” missed by ${d.n}%. So this forecast has earned its place.`};
+ tabs.innerHTML=NS.map(n=>`<button type="button">${n}</button>`).join('');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});show(at);let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;show(at)}});
+}
+
+// ---------- Plotline: what happened, and what was added
+{
+ const L=[['Maya cancelled an hour before dinner.',1,'You could have filmed it, so it stays.'],['She wrote “sorry, long day”.',1,'Those are her words, so they stay.'],['She does not want to see me.',0,'It could also be that the day really was long.'],['She always does this.',0,'Always? The app would ask when it happened before.']],note=$('note'),say=$('noteSay'),got=new Set(),done=new Set();
+ note.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}">${l[0]}</button>`).join(' ');
+ const ask='Two of these four sentences did not happen. Tap them.';say.textContent=ask;
+ note.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=L[b.dataset.i];b.className=l[1]?'fact':'guess';if(!done.has(l)){done.add(l);$(l[1]?'did':'added').insertAdjacentHTML('beforeend',`<li>${l[0]}</li>`)}if(!l[1])got.add(b.dataset.i);
+  say.innerHTML=`<b>${l[1]?'That happened.':'That is a guess.'}</b> ${l[2]}`+(got.size===2?` You found both. <br><button type="button" id="seeApp">See how the app draws it</button>`:'')});
+ say.addEventListener('click',e=>{if(e.target.id!=='seeApp')return;const c=$('plot');c.classList.add('shown');c.innerHTML='<img src="img/plotline.webp" width="1280" height="800" alt="Plotline: you in the middle, the people in your stories around you."><p>You are in the middle. The people you wrote about most recently sit closest.</p><p class="ask0">An example with invented people. The app is not public yet.</p>'});
+}
