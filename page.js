@@ -30,7 +30,7 @@ const LIST={Pebble:[1055,1285,1405,1505],Fern:[1345,1645,1785,1915],Willow:[1705
  // the free space next to the words, for every chapter; the bed is always scaled to fit it whole
  const stage=$('stage');let R=[];const room=()=>{const w=innerWidth,h=Math.min(innerHeight,$('svh').offsetHeight||innerHeight),H=cv.clientHeight,bar=$('bar').offsetHeight,phone=w<=820;R=chaps.map((c,i)=>{if(i===N-1){const r=stage.getBoundingClientRect();return[r.left/w*2-1,r.right/w*2-1,-r.height/H,r.height/H]}const d=c.firstElementChild,L=d.getBoundingClientRect().left,t=d.offsetHeight,x=Math.max(18,L*.55),wide=[...d.children].reduce((m,e)=>Math.max(m,e.offsetWidth),0),low=h-(phone?bar:0)-14,b=tall()?[18,w-18,i?(phone?18:bar+18):t+14,i?low-t-44:low]:[L+wide+(i?64:24),Math.min(w-x,L+1300),bar+22,h-34];return[b[0]/w*2-1,b[1]/w*2-1,1-b[3]/H*2,1-b[2]/H*2]})};room();addEventListener('resize',()=>{room();start()});if(document.fonts)document.fonts.ready.then(room);
  const state=p=>{const i=Math.min(Math.floor(p),S.length-2),t=smooth(clamp((p-i-.2)/.6,0,1)),a=[...S[i],...R[i],0],b=[...S[i+1],...R[i+1],+(i+1===N-1)];return a.map((v,k)=>mix(v,b[k],t))};
- let ring=0,pos=0,to=0,turned=0,front=0;const NEED=['In this tour it was a bed.','Parcels nobody can trace?','A café that guesses what to buy?','An app people give up on?','A factory that runs on paper?','A shop with three price lists?','Stock counted by hand?','Numbers nobody trusts?'];
+ let ring=0,pos=0,to=null,front=0;const glow=$('glow');const VIEW=[.6,.5,.75,.28,.55,.5,1.05,.45],NEED=['In this tour it was a bed.','Parcels nobody can trace?','A café that guesses what to buy?','An app people give up on?','A factory that runs on paper?','A shop with three price lists?','Stock counted by hand?','Numbers nobody trusts?'];
  const TURN=.8;function frame(now){
   if(!visible){on=false;return}requestAnimationFrame(frame);
   const dt=Math.min((now-last)/1000||.016,.05);last=now;if(!t0)t0=drop=now;const T=(now-t0)/1000;
@@ -45,21 +45,25 @@ const LIST={Pebble:[1055,1285,1405,1505],Fern:[1345,1645,1785,1915],Willow:[1705
   const D=(now-drop)/1000;
   // the last word: the bed becomes one of many things on a carousel, and each comes to the front in turn
   const open=final>.55&&landed&&(calm||D>1.2);ring=calm?+open:clamp(ring+dt*(open?1.05:-2.6),0,1);const e=smooth(ring);bed.wide=e;bed.self=bed.orbit=null;
-  if(e>0){const n=bed.things+1,cam=cur[0]+yaw;if(open&&!drag&&!calm&&ring===1&&now-turned>2300){turned=now;to=Math.round(to)+1}if(!drag)pos=calm?to:mix(pos,to,1-Math.exp(-dt*3.4));
-   const F=bed.fit(cam,cur[1],cur[3],cur.slice(4,9),cur.slice(17,21),portrait?2.45:2.2);dist=mix(dist,F.dist,e);sx=mix(sx,F.sx,e);sy=mix(sy,F.sy,e);
-   const put=i=>{const a=cam+(i-pos)/n*Math.PI*2,f=Math.pow(Math.max(Math.cos(a-cam),0),8),s=i?1.62*e*(1+.3*f):mix(1,.43*(1+.34*f),e),r=1.72*(i?mix(.35,1,e):e),up=calm?0:.035*(1+Math.sin(now*.0013+i*1.9));return[Math.sin(a)*r,(i?.05:0)+(up+.05*f)*e,Math.cos(a)*r,s,i===3?cam+.3+.5*Math.sin(a-cam):i?a+.5:mix(0,a+.6,e)]};
+  if(e>0){const n=bed.things+1,cam=cur[0]+yaw;if(!drag){if(to!=null){pos=calm?to:mix(pos,to,1-Math.exp(-dt*4.2));if(Math.abs(to-pos)<.004){pos=to;to=null}}else if(open&&!calm&&ring===1)pos+=dt*.25}
+   // one thing at a time stands in front, large and in full colour; the others keep turning behind it, smaller and paler
+   const G=portrait?{r:1.36,z:-1,f:1.25,w:1,h:1.42}:{r:1.62,z:-1.05,f:1.35,w:1.04,h:1.42},F=bed.fit(cam,cur[1],cur[3],cur.slice(4,9),cur.slice(17,21),G);dist=mix(dist,F.dist,e);sx=mix(sx,F.sx,e);sy=mix(sy,F.sy,e);
+   const sn=Math.sin(cam),cs=Math.cos(cam),put=i=>{let v=((i-pos)%n+n)%n;if(v>n/2)v-=n;const a=v/n*Math.PI*2,g=smooth(v<0?clamp((.56+v)/.22,0,1):clamp((.68-v)/.26,0,1)),q=i?g*e:mix(1,g,e),[sr,sh]=bed.size[i],hero=Math.min(G.w/sr,G.h/sh),small=i?.3/Math.max(sr,sh*.55):.245,
+    r=G.r*(i?mix(.3,1,e):1),fly=4*q*(1-q)*e,x=mix(Math.sin(a)*r,0,q)+Math.sign(v)*.42*fly,z=mix(G.z+Math.cos(a)*r,G.f*e,q),s=i?mix(small,hero,g)*e:mix(1,mix(small,hero*1.1,g),e),up=calm?0:.03*(1+Math.sin(now*.0013+i*1.9))*(1-q);
+    return[x*cs+z*sn,(i?.02:0)*(1-q)+(up+.16*fly)*e,z*cs-x*sn,s,cam+VIEW[i]-(i===3?.75*Math.sin(a):v*.87)-(i?0:cam*(1-e)+VIEW[0]*(1-e)),(1-q)*(.3+.22*(1-Math.cos(a))/2)*e]};
    bed.self=put(0);bed.orbit=Array.from({length:n-1},(_,i)=>put(i+1));const w=((Math.round(pos)%n)+n)%n;if(w!==front){front=w;const q=$('need');q.textContent=NEED[w];q.classList.remove('sw');void q.offsetWidth;q.classList.add('sw')}}
-  else{pos=to=0;turned=now;if(front){front=0;$('need').textContent=NEED[0]}}
+  else{pos=0;to=null;if(front){front=0;$('need').textContent=NEED[0]}}
   sy+=cur[21]*(1-(box.top+box.height/2)/cv.clientHeight*2);
   const show=Math.max(first,final),wait=final>0&&!landed;let falling=false;
   if(!calm&&show>0&&(wait||D<2.2)){falling=true;for(let i=1;i<5;i++){const s=wait?-1:D-.1-i*.17;let h=s<0?1:Math.max(0,1-s/.42);h=h*h;bed.offsets[i]+=h*(portrait?.22+i*.13:2.6+i*.5)*show;const b=s-.42;if(b>0)bed.squash[i]=1-.045*Math.exp(-b*7)*Math.cos(b*22)*show*(i===1?0:1)}}
   const bg='#'+cur.slice(14,17).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');view.style.backgroundColor=bg;
   if(portrait)chaps.forEach(c=>c.style.setProperty('--veil',bg));
-  scene={yaw:cur[0]+yaw+(calm?0:.05*Math.sin(T*.45)*first+.16*Math.sin((now-drop)/1000*.5)*(landed?final:0)),pitch:cur[1],dist,ty:cur[3],sx,sy,bg,press:[at[0],at[1],press,.21]};
+  scene={yaw:cur[0]+yaw+(calm?0:.05*Math.sin(T*.45)*first+.16*Math.sin((now-drop)/1000*.5)*(landed?final:0)*(1-e)),pitch:cur[1],dist,ty:cur[3],sx,sy,bg,press:[at[0],at[1],press,.21]};
   const rest=T>3&&!falling&&!drag&&!bed.painting&&Math.abs(vp)+Math.abs(press)<.0004&&Math.abs(yaw)+Math.abs(raw)<.002&&!first&&!final&&cur.every((v,i)=>Math.abs(v-goal[i])<(i<14||i>16?.0006:.4)),size=cv.clientWidth+'x'+cv.clientHeight;if(!(rest&&was===size)){bed.render(scene);drawn++}was=rest?size:'';
+  if(e>0){const t=e*(.9+.1*Math.cos((pos-Math.round(pos))*Math.PI*2)),q=bed.project(Math.sin(cur[0]+yaw)*1.35,.62,Math.cos(cur[0]+yaw)*1.35),k=(cur[18]-cur[17])*cv.clientWidth*.42;glow.style.transform=`translate(${q[0]-k}px,${q[1]-k}px)`;glow.style.width=glow.style.height=k*2+'px';glow.style.opacity=t}else if(glow.style.opacity!=='0')glow.style.opacity=0;
   // a thin line ties the words to their layer
   const i=Math.round(p),L=chaps[i]&&chaps[i].dataset.layer,near=Math.abs(p-i);
-  if(L&&L!=='all'&&!portrait&&near<.32){const h=chaps[i].querySelector('h2'),l=+L,y=bed.base[l]+bed.offsets[l]+(l===4?.06:bed.heights[l]/2),q=[[-.9,1.02],[.9,1.02],[-.9,-1.02]].map(c=>bed.project(l===4?c[0]*.9:c[0],y,l===4&&c[1]>0?.5:c[1])).sort((a,b)=>a[0]-b[0])[0],range=document.createRange();range.selectNodeContents(h);const lines=[...range.getClientRects()],f=lines[0],X=f.right+22,Y=f.top+f.height*.55,o=clamp((.32-near)/.14,0,1);
+  if(L&&L!=='all'&&!portrait&&near<.32){const h=chaps[i].querySelector('h2'),l=+L,y=bed.base[l]+bed.offsets[l]+(l===4?.06:bed.heights[l]/2),q=[[-.9,1.02],[.9,1.02],[-.9,-1.02]].map(c=>bed.project(l===4?c[0]*.86:c[0],y,l===4?(c[1]>0?-.5:-.9):c[1])).sort((a,b)=>a[0]-b[0])[0],range=document.createRange();range.selectNodeContents(h);const lines=[...range.getClientRects()],f=lines[0],X=f.right+22,Y=f.top+f.height*.55,o=clamp((.32-near)/.14,0,1);
    if(q[0]-X>40){wire.setAttribute('d',`M${X} ${Y}H${mix(X,q[0],.5)}L${q[0]} ${q[1]}`);dot.setAttribute('cx',q[0]);dot.setAttribute('cy',q[1]);wire.style.opacity=dot.style.opacity=o}else wire.style.opacity=dot.style.opacity=0}
   else wire.style.opacity=dot.style.opacity=0;
   if(T>2&&bed.scale>.55){seen++;slow+=dt>.024?1:0;if(seen===50){if(slow>30)bed.scale*=.87;seen=slow=0}}
@@ -68,12 +72,12 @@ const LIST={Pebble:[1055,1285,1405,1505],Fern:[1345,1645,1785,1915],Willow:[1705
  var start=()=>{if(!on&&visible){on=true;cur=null;raw=yaw=vy=press=vp=0;last=performance.now();requestAnimationFrame(frame)}};
  const inview=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?inview.add(e.target):inview.delete(e.target));visible=inview.size>0;start()});chaps.forEach(c=>io.observe(c));
  const spot=e=>{const r=cv.getBoundingClientRect();return scene?bed.hit(e.clientX-r.left,e.clientY-r.top,scene):null};
- cv.addEventListener('pointermove',e=>{if(drag&&drag.pos!=null){pos=drag.pos-(e.clientX-drag.x)/150;to=pos;cv.style.cursor='grabbing';return}
+ cv.addEventListener('pointermove',e=>{if(drag&&drag.pos!=null){pos=drag.pos-(e.clientX-drag.x)/150;cv.style.cursor='grabbing';return}
   if(ring>.5){hold=0;cv.style.cursor='grab';return}
   if(drag){const dx=e.clientX-drag.x;drag.far=Math.max(drag.far,Math.abs(dx));raw=clamp(drag.y+dx*.0052,-2.2,2.2);const n=e.timeStamp;if(n>drag.t){vy=mix(vy,clamp((e.clientX-drag.lx)*.0052/((n-drag.t)/1000),-2.4,2.4),.4);drag.t=n;drag.lx=e.clientX}}
   const h=spot(e);if(h){aim=h;hold=drag?(drag.far<8?.085:0):.035}else hold=0;cv.style.cursor=drag?'grabbing':h?'pointer':'grab'});
- cv.addEventListener('pointerdown',e=>{if(e.button)return;if(ring>.5){drag={x:e.clientX,pos};cv.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')e.preventDefault();return}const h=spot(e);if(h){aim=h;hold=.085;fluff(e.clientX,e.clientY,2)}raw=TURN*Math.atanh(clamp(yaw/TURN,-.98,.98));drag={x:e.clientX,y:raw,far:0,t:e.timeStamp,lx:e.clientX};cv.setPointerCapture(e.pointerId);vy=0;if(e.pointerType==='mouse')e.preventDefault()});
- const up=e=>{if(drag&&drag.pos!=null){to=Math.round(pos+Math.sign(pos-drag.pos)*.2);turned=performance.now();drag=null;return}if(drag&&e.timeStamp-drag.t>80)vy=0;drag=null;hold=0};addEventListener('pointerup',up);addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{hold=0});
+ cv.addEventListener('pointerdown',e=>{if(e.button)return;if(ring>.5){drag={x:e.clientX,pos};to=null;cv.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')e.preventDefault();return}const h=spot(e);if(h){aim=h;hold=.085;fluff(e.clientX,e.clientY,2)}raw=TURN*Math.atanh(clamp(yaw/TURN,-.98,.98));drag={x:e.clientX,y:raw,far:0,t:e.timeStamp,lx:e.clientX};cv.setPointerCapture(e.pointerId);vy=0;if(e.pointerType==='mouse')e.preventDefault()});
+ const up=e=>{if(drag&&drag.pos!=null){const m=pos-drag.pos;to=Math.abs(m)<.04?Math.round(drag.pos)+1:Math.round(pos+Math.sign(m)*.2);drag=null;return}if(drag&&e.timeStamp-drag.t>80)vy=0;drag=null;hold=0};addEventListener('pointerup',up);addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{hold=0});
  window.__bed=()=>({ring,pos,front,off:bed.offsets.slice(),yaw,raw,p:prog,scene,scale:bed.scale,drawn,press,landed});
  start()}
 }
@@ -174,6 +178,7 @@ const BOM={Pebble:[1,3.6,14,4,8,6.5,1],Fern:[1,4,22,8,10,8.5,1],Willow:[2,4.6,28
  const tile=(k,a,b,c,cl)=>`<li><button type="button" data-t="${k}"><span>${a}</span><b>${b}</b><em class="${cl||''}">${c}</em></button></li>`,
  draw=()=>{const w=worth(),d=w-start,l=low(),y=IN.filter(v=>v[0]>='2026'),beds=OUT.filter(o=>o[0]>='2026').reduce((a,o)=>a+o[4],0);
   $('kp').innerHTML=tile(0,'In stock today',euro(w),Math.abs(d)<.5?'worked out, not typed':(d>0?'+':'−')+euro(Math.abs(d))+' since you came')+tile(0,'Running low',l.length+' of '+M.length,l.length?l.map(m=>m[0]).join(', '):'nothing to order',l.length?'up':'down')+tile(2,'Bought in 2026',euro(y.reduce((a,v)=>a+v[4]+v[3].reduce((s,x)=>s+x[1]*x[2],0),0)),y.length+' invoices')+tile(3,'Beds made in 2026',beds,OUT.filter(o=>o[0]>='2026').length+' workshop orders');
+  {const a=Date.parse('2026-01-01'),y=[...IN.map(v=>[v[0],1]),...OUT.map(o=>[o[0],0])].filter(x=>x[0]>='2026').sort((p,q)=>p[0]<q[0]?-1:1),n=new Set(y.map(x=>x[0])).size;$('knownDots').innerHTML=y.map(([d,i])=>`<i class="${i?'on':''}${d===NOW?' new':''}" style="left:${((Date.parse(d)-a)/3.1536e8).toFixed(1)}%"></i>`).join('');$('knownDots').setAttribute('aria-label',`With the tool: stock known on ${n} dates in 2026, every time something came in or went out.`);$('knownN').textContent=n;const mo=document.querySelector('#known .mo');if(!mo.firstChild)mo.innerHTML='JFMAMJJASOND'.split('').map(m=>`<span>${m}</span>`).join('')}
   tabs.innerHTML=T.map((t,i)=>`<button type="button" role="tab" id="rm${i}" aria-controls="room" aria-selected="${i===tab}" tabindex="${i===tab?0:-1}">${t}</button>`).join('');box.setAttribute('aria-labelledby','rm'+tab);box.innerHTML=V[tab]();at=-1;out.textContent=said||'Press a button and follow the numbers.';$('make').textContent=mine?'Deliver one more':`Deliver the ${order.bed}`;$('buy').disabled=!!desk;
   if(!tab&&was)requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('.lvl').forEach(x=>x.style.setProperty('--w',x.dataset.w))));was=null},
  keep=sel=>{const x=document.querySelector(sel);if(x)x.focus({preventScroll:true})},open=(t,sel)=>{tab=t;if(t!==2)desk=null;draw();if(sel)keep(sel)};
