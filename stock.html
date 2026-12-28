@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 </head>
 <body class="case" data-part="2">
 <header class="bar on" id="bar"><div class="in"><a class="me" href="index.html">Kutay Uysaler</a><p class="where"><b id="gStep">Stock</b><span id="gName">3 of 5</span></p><ol id="steps" aria-label="My work"><li><a href="website.html">Website</a></li><li><a href="quotes.html">Quotes and prices</a></li><li class=now><a href="stock.html" aria-current=page>Stock</a></li><li><a href="contacts.html">Contacts</a></li><li><a href="analysis.html">Analysis</a></li></ol><a class="say" href="https://www.linkedin.com/in/kutayuysaler">Write to me</a><a class="btn fill go" href="contacts.html">Next: contacts</a></div></header>
@@ -25,10 +25,16 @@
 <p class="small" style="margin-top:16px">Five of the screens of the tool I built, with invented suppliers, materials and prices.</p>
 </div></section>
 <section class="page"><div class="in"><h2>One date a year, or every date</h2><figure class="known" id="known"><div class="kr"><p><b>Before</b>Raw materials, counted once a year</p><div class="yr" role="img" aria-label="Before: one count, on 31 December. No record for the rest of the year."><i class="on" style="left:100%"></i><em>no record</em></div><p class="kn"><b>1</b> date a year</p></div><div class="kr now"><p><b>With the tool</b>Every invoice and every delivery</p><div class="yr" role="img" id="knownDots"></div><p class="kn"><b id="knownN"></b> dates in 2026</p></div><figcaption><span class="mo" aria-hidden="true"></span><span class="ke"><span><i class="on"></i>Materials in</span><span><i></i>Beds out</span></span></figcaption></figure></div></section>
+<section class="page stone" id="how"><div class="in"><h2>Under the hood</h2><ol class="flow"><li><b>Invoice</b>read from the PDF</li><li><b>A person</b>checks every line</li><li><b>Recipe</b>takes out what each bed used</li><li><b>Any day</b>stock, cost and value</li></ol><div class="hood"><div><h3>The hard part</h3><p>A stock number goes wrong quietly. Somebody corrects it by hand, and a month later nobody knows why it changed.</p><h3>What I did</h3><p>Nobody types the number on the shelf. It is added up from what came in and what went out. A late invoice goes in at its own date, and every day after it is right again.</p></div><figure class="code"><pre tabindex="0" aria-label="Code"><code>function stockOn(day, material) {
+  return moves
+    .filter(m =&gt; m.material === material &amp;&amp; m.date &lt;= day)
+    .reduce((left, m) =&gt; left + (m.in ? m.amount : -m.amount),
+            atStart[material])
+}</code></pre><div class="run" id="run"></div><figcaption>The rule behind the tool, on the invented stock above. Move the date.</figcaption></figure></div></div></section>
 <section class="full"><div class="in openrow"><a href="tools/magazzino.html" tabindex="-1" aria-hidden="true"><img src="img/stock.webp" width="1440" height="900" loading="lazy" alt=""></a><div><h2>Try the full stock tool</h2><p class="lead">Three years of invented invoices. Open “Raw materials” and press “Price history”.</p><p class="row"><a class="btn fill" href="tools/magazzino.html">Open the stock demo</a></p></div></div></section>
 <a class="nextup" href="contacts.html"><div class="in"><span>Next, 4 of 5</span><b>Contacts</b></div></a>
 </main>
 <footer><div class="in"><p class="small">The Midsummer website and its photographs belong to Midsummer Milano. This site is a portfolio, not a shop: nothing here is for sale, and every name, price and quantity in the tools is invented. The bed is plain WebGL, written for this site.</p><p class="links"><a href="https://www.linkedin.com/in/kutayuysaler">LinkedIn</a><a href="https://github.com/kutayuysaler">GitHub</a><a href="https://midsummer-milano.com">The Midsummer website</a></p></div></footer>
-<script src="site.js?v=7"></script>
+<script src="site.js?v=8"></script>
 </body>
 </html>

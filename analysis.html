@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 </head>
 <body class="case" data-part="4">
 <header class="bar on" id="bar"><div class="in"><a class="me" href="index.html">Kutay Uysaler</a><p class="where"><b id="gStep">Analysis</b><span id="gName">5 of 5</span></p><ol id="steps" aria-label="My work"><li><a href="website.html">Website</a></li><li><a href="quotes.html">Quotes and prices</a></li><li><a href="stock.html">Stock</a></li><li><a href="contacts.html">Contacts</a></li><li class=now><a href="analysis.html" aria-current=page>Analysis</a></li></ol><a class="say" href="https://www.linkedin.com/in/kutayuysaler">Write to me</a><a class="btn call go" href="index.html#ready">The end</a></div></header>
@@ -21,13 +21,25 @@
 <section class="head"><div class="in"><div><p class="what"><a href="index.html#w5">All work</a></p><h1>Measure first, then build</h1></div><dl class="ba"><div><dt>Why</dt><dd>A tool that answers the wrong question is only more work.</dd></div><div><dt>What I do</dt><dd>Web tracking, KPIs, A/B tests, prices and margins. Then I decide what is worth building.</dd></div><div><dt>Skills</dt><dd>Python, SQL, GA4, A/B testing, KPI design</dd></div></dl></div></section>
 <section class="page" id="desk"><div class="in"><div class="duo"><h2>Three questions from my desk</h2><p class="lead">Small ones, the kind that come up on a Tuesday. The amounts are examples.</p></div>
 <div class="three"><article><h3>What does a €1,000 mattress cost in America?</h3><p>In 2024 the United States set a duty of 257% on mattresses from Italy. Is yours covered? That one line decides the price.</p><div class="try" id="duty"><div class="picks"><button type="button">Covered</button><button type="button">Not covered</button></div><div class="stack"></div><p class="sum1" aria-live="polite"></p></div></article>
-<article><h3>Did they bill what we agreed?</h3><p>One of these lines is wrong. Press it.</p><div class="try"><table><thead><tr><th>Material</th><th>Bought</th><th>Agreed</th><th>Billed</th></tr></thead><tbody id="bill"></tbody></table><p id="billSay" aria-live="polite">Compare the last two columns.</p></div></article>
+<article><h3>Did they bill what we agreed?</h3><p>One of these lines is wrong. Press it.</p><div class="try"><table><thead><tr><th>Material</th><th>Bought</th><th>Agreed</th><th>Billed</th></tr></thead><tbody id="bill"></tbody></table><p id="billSay" aria-live="polite">Compare the last two columns.</p></div><details class="sql"><summary>The same question in SQL</summary><pre tabindex="0"><code>SELECT i.number, l.material,
+  (l.price - a.price) * l.amount AS too_much
+FROM invoice_lines l
+JOIN invoices i ON i.id = l.invoice_id
+JOIN agreed a ON a.supplier = i.supplier
+             AND a.material = l.material
+WHERE l.price &gt; a.price
+ORDER BY too_much DESC;</code></pre></details></article>
 <article><h3>What does a discount really take?</h3><p>Something that sells for €100 and costs €45 to make. Move the discount.</p><div class="try"><label class="lab" for="off">Discount: <span id="offVal"></span></label><input type="range" id="off" min="0" max="50" step="5" value="30"><div class="stack" id="offBar"></div><p id="offSay" aria-live="polite"></p></div></article></div>
 <p class="small" style="margin-top:24px">The duty: <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-15/pdf/2024-10565.pdf">US Department of Commerce, May 2024</a>.</p></div></section>
+<section class="page " id="how"><div class="in"><h2>Under the hood</h2><ol class="flow"><li><b>Question</b>what would change the decision?</li><li><b>Data</b>Python, SQL, GA4</li><li><b>Test</b>against the simplest guess</li><li><b>Decision</b>or “we do not know”</li></ol><div class="hood"><div><h3>The hard part</h3><p>Any model looks good on the numbers it has already seen.</p><h3>What I did</h3><p>I go back in time, hide what came next, forecast it, then look. Twenty-one times. A model is only used if it beats “nothing changes”. Here the classic one also beat the machine learning one.</p></div><figure class="code"><pre tabindex="0" aria-label="Code"><code>for start in range(min_train, len(y) - horizon + 1, step):
+    past, truth = y[:start], y[start:start + horizon]
+    guess = model().fit(past).predict(horizon)
+    errors.append(truth - guess)
+    simple.append(truth - past.iloc[-1])   <i># “nothing changes”</i></code></pre><div class="run" id="run"><ol class="board" aria-label="Average miss of each method"><li><span>SARIMAX</span><i style="width:25%"></i><b>1.24%</b></li><li><span>Drift</span><i style="width:29%"></i><b>1.42%</b></li><li><span>Gradient boosting</span><i style="width:32%"></i><b>1.55%</b></li><li class=no><span>Nothing changes</span><i style="width:56%"></i><b>2.73%</b></li><li><span>Same as last year</span><i style="width:100%"></i><b>4.87%</b></li></ol></div><figcaption>Shortened from Delphi. New York home prices, 12 months ahead, 21 tests.</figcaption></figure></div></div></section>
 <section class="page stone" id="results"><div class="in"><h2>What changed</h2><div class="res"><div><b>4 tools</b><h3>In place of the spreadsheets</h3><p>Midsummer Milano. Contacts, stock, quotes and price calculation, next to a new website with its own tracking.</p></div><div><b>1 audit</b><h3>From search results to site structure</h3><p>Perculus, an education platform. New metadata, a new structure and a live dashboard in Python.</p></div><div><b>1 comeback</b><h3>For a website that was nearly dead</h3><p>Bocconi SEDS. Rebuilt the site and set up event tracking, and the analytics came back to life.</p></div></div></div></section>
 <a class="nextup" href="index.html#ready"><div class="in"><span>Last stop</span><b>And what do you need?</b></div></a>
 </main>
 <footer><div class="in"><p class="small">The Midsummer website and its photographs belong to Midsummer Milano. This site is a portfolio, not a shop: nothing here is for sale, and every name, price and quantity in the tools is invented. The bed is plain WebGL, written for this site.</p><p class="links"><a href="https://www.linkedin.com/in/kutayuysaler">LinkedIn</a><a href="https://github.com/kutayuysaler">GitHub</a><a href="https://midsummer-milano.com">The Midsummer website</a></p></div></footer>
-<script src="site.js?v=7"></script>
+<script src="site.js?v=8"></script>
 </body>
 </html>

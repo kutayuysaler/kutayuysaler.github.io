@@ -170,12 +170,37 @@ visit();
  tabs.innerHTML=NS.map(n=>`<button type="button">${n}</button>`).join('');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});show(at);let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;show(at)}});
 }
 
-// ---------- Plotline: what happened, and what was added
+// ---------- Plotline: the app's own map. You in the middle, one line to each person, one bead for each thing that happened
 {
- const L=[['Maya cancelled an hour before dinner.',1,'You could have filmed it, so it stays.'],['She wrote “sorry, long day”.',1,'Those are her words, so they stay.'],['She does not want to see me.',0,'It could also be that the day really was long.'],['She always does this.',0,'Always? The app would ask when it happened before.']],note=$('note'),say=$('noteSay'),got=new Set(),done=new Set();
+ const sky=$('sky'),box=$('plot'),note=$('note'),say=$('noteSay'),
+ // sentence, did it happen, the answer, short name on the line
+ L=[['Maya cancelled an hour before dinner.',1,'You could have filmed it, so it goes on the line between you.','cancelled dinner'],['She wrote “sorry, long day”.',1,'Her own words, so they go on the line too.','“sorry, long day”'],['She does not want to see me.',0,'It may be true. Until she says so, it stays with you.'],['She always does this.',0,'Always? You wrote about it once. It stays with you.']],
+ // name, colour, ring, angle, scenes, what happened, what is still open
+ P=[['Maya',24,0,-90,0],['Ines',178,0,14,2,'She left the birthday before the cake.','Did something happen at home?','14 October'],['Daniel',204,0,166,1,'He showed my pricing work as the team’s.','Was that credit, or a way to keep me quiet?','9 October'],['Nora',262,1,-38,1,'She gave the book back with a note inside.','Did she want an answer?','2 August',-55],['Leo',232,1,-146,3,'We said “soon” in June. Nothing since.','Is it my turn to call?','21 June'],['Theo',152,1,72,2,'He asked for the photos from the lake.','','5 July']];
+ let got=[],sel=0,done=false,next=false,touched=false,W=0,H=0;
+ sky.innerHTML='<svg aria-hidden="true"><ellipse class="ring"/><ellipse class="ring"/><g id="threads"></g></svg><p class="when" aria-hidden="true">Distance is time, not closeness.</p>'+P.map((p,i)=>`<button type="button" class="orb" data-p="${i}" style="--hue:${p[1]};--d:${-i*1.7}s"><span class="pearl">${p[0][0]}</span><span class="nm">${p[0]}</span></button>`).join('')+'<div class="orb me"><span class="pearl"></span><span class="nm">You</span></div><div class="mine2" id="added" aria-label="What I added"></div><div id="did" aria-label="What happened"></div>';
  note.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}">${l[0]}</button>`).join(' ');
- const ask='Two of these four sentences did not happen. Tap them.';say.textContent=ask;
- note.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=L[b.dataset.i];b.className=l[1]?'fact':'guess';if(!done.has(l)){done.add(l);$(l[1]?'did':'added').insertAdjacentHTML('beforeend',`<li>${l[0]}</li>`)}if(!l[1])got.add(b.dataset.i);
-  say.innerHTML=`<b>${l[1]?'That happened.':'That is a guess.'}</b> ${l[2]}`+(got.size===2?` You found both. <br><button type="button" id="seeApp">See how the app draws it</button>`:'')});
- say.addEventListener('click',e=>{if(e.target.id!=='seeApp')return;const c=$('plot');c.classList.add('shown');c.innerHTML='<img src="img/plotline.webp" width="1280" height="800" alt="Plotline: you in the middle, the people in your stories around you."><p>You are in the middle. The people you wrote about most recently sit closest.</p><p class="ask0">An example with invented people. The app is not public yet.</p>'});
+ const orbs=[...sky.querySelectorAll('button.orb')],me=sky.querySelector('.me'),rings=[...sky.querySelectorAll('.ring')],T=$('threads'),
+ spot=i=>{const p=P[i],tall=H>W*.95,a=(tall&&p[8]||p[3])*Math.PI/180,k=p[2]?[tall?.4:.42,.4]:[tall?.33:.27,tall?.32:.285];return[W/2+Math.cos(a)*k[0]*W,H*.5+Math.sin(a)*k[1]*H]},
+ bend=i=>{const[x,y]=spot(i),cx=W/2,cy=H*.5;return[(x+cx)/2+(y-cy)*.1,(y+cy)/2-(x-cx)*.1]},on=(i,t)=>{const[x,y]=spot(i),[bx,by]=bend(i),u=1-t;return[u*u*W/2+2*u*t*bx+t*t*x,u*u*H*.5+2*u*t*by+t*t*y]},
+ facts=()=>got.filter(i=>L[i][1]).map(i=>L[i][3]).concat(next?['called, new date']:[]),at=k=>on(0,.29+k*.155);
+ const draw=()=>{W=sky.clientWidth;H=sky.clientHeight;rings.forEach((r,k)=>{const q=k?[H>W*.95?.4:.42,.4]:[H>W*.95?.33:.27,H>W*.95?.32:.285];r.setAttribute('cx',W/2);r.setAttribute('cy',H*.5);r.setAttribute('rx',q[0]*W);r.setAttribute('ry',q[1]*H)});
+  T.innerHTML=P.map((p,i)=>{const[x,y]=spot(i),[bx,by]=bend(i),n=i?p[4]:0;return`<g class="${i===sel?'lit':'dim'}"><path pathLength="1" d="M${W/2} ${H*.5}Q${bx.toFixed(1)} ${by.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>${Array.from({length:n},(_,k)=>{const q=on(i,.42+k*.13);return`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3"/>`}).join('')}</g>`}).join('');
+  orbs.forEach((o,i)=>{const[x,y]=spot(i);o.style.left=x+'px';o.style.top=y+'px';o.setAttribute('aria-pressed',i===sel);o.classList.toggle('open1',i?!!P[i][6]:!next);o.setAttribute('aria-label',`${P[i][0]}, ${i?P[i][4]:facts().length} on the line${i===sel?', chosen':''}`)});me.style.left=W/2+'px';me.style.top=H*.5+'px';
+  $('did').innerHTML=facts().map((t,k)=>{const q=at(k);return`<p class="bead" style="left:${q[0]}px;top:${q[1]}px">${t}</p>`}).join('');$('did').className=sel?'far':'';
+  $('added').innerHTML=got.filter(i=>!L[i][1]).map(i=>`<p>${L[i][0]}</p>`).join('');$('added').style.top=H*.5+(H>W*.95?76:62)+'px';$('added').classList.toggle('far',!!sel)};
+ const card=(n,when,did,open,btn)=>`<div class="kart"><p class="hd"><b>${n}</b><span>${when}</span></p>${did?`<p>${did}</p>`:''}${open?`<p class="q1"><small>Still open</small><em>${open}</em></p>`:''}${btn||''}</div>`,
+ tell=t=>{if(sel){const p=P[sel];say.innerHTML=card(p[0],'Last written '+p[7],p[5],p[6],'<button type="button" id="toMaya">Back to Maya</button>');return}
+  say.innerHTML=next?card('Maya','28 October','She called the next morning and picked a new date.','','<p class="ok1">Closed by what happened, not by a guess.</p><button type="button" id="again">Start again</button>'):done?card('Maya','Last written 27 October','Two things happened. Two you added.','Was it the day, or was it me?','<button type="button" class="hot1" id="seeApp">What happened next?</button>'):t||'Two of these four sentences did not happen. <b>Tap them.</b>'};
+ // a sentence flies to its place on the map
+ const fly=(from,to,txt)=>{if(calm)return;const o=box.getBoundingClientRect(),f=document.createElement('p');f.className='flying';f.textContent=txt;f.style.left=from.left-o.left+'px';f.style.top=from.top-o.top+'px';box.append(f);const x=to[0]-(from.left-o.left)-f.offsetWidth/2,y=to[1]-(from.top-o.top)-f.offsetHeight/2;f.animate([{transform:'none',opacity:1},{transform:`translate(${x*.5}px,${y*.5-46}px) scale(.8)`,opacity:1,offset:.5},{transform:`translate(${x}px,${y}px) scale(.45)`,opacity:0}],{duration:760,easing:'cubic-bezier(.5,.1,.3,1)'}).onfinish=()=>f.remove()};
+ const put=i=>{const l=L[i],b=note.children[i];sel=0;if(!got.includes(i)){got.push(i);b.className=l[1]?'fact':'guess';b.setAttribute('aria-pressed','true');const s=sky.getBoundingClientRect(),o=box.getBoundingClientRect(),q=l[1]?at(facts().length-1):[W/2,H*.5+78+34*(got.filter(k=>!L[k][1]).length-1)];fly(b.getClientRects()[0],[s.left-o.left+q[0],s.top-o.top+q[1]],l[0])}
+  tell(`<b class="${l[1]?'':'g'}">${l[1]?'That happened.':'That is a guess.'}</b> ${l[2]}`);draw();
+  if(!done&&got.filter(k=>!L[k][1]).length===2)setTimeout(()=>{L.forEach((x,k)=>{if(!got.includes(k)){got.push(k);note.children[k].className='fact'}});done=true;tell();draw()},calm?0:2600)};
+ note.addEventListener('click',e=>{const b=e.target.closest('button');if(b){touched=true;put(+b.dataset.i)}});
+ sky.addEventListener('click',e=>{const b=e.target.closest('button.orb');if(!b)return;touched=true;sel=+b.dataset.p;tell();draw()});
+ say.addEventListener('click',e=>{const k=e.target.id;if(k==='toMaya')sel=0;else if(k==='seeApp')next=true;else if(k==='again'){got=[];done=next=false;[...note.children].forEach(b=>{b.className='';b.removeAttribute('aria-pressed')})}else return;tell();draw();const f=say.querySelector('button')||note.children[2];f.focus({preventScroll:true})});
+ tell();draw();new ResizeObserver(draw).observe(sky);
+ // the map draws itself when it comes into view, and the first sentence shows the way
+ new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();box.classList.add('seen');if(!calm)setTimeout(()=>{if(!touched&&!got.length)put(0)},1900)},{threshold:.35}).observe(sky);
 }
