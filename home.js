@@ -40,10 +40,10 @@ visit();
  const near=(p,n)=>{const i=Math.min(Math.floor(p),N-2),t=smooth(clamp((p-i-.2)/.6,0,1));return i===n?1-t:i+1===n?t:0};
 
  // ---------- names with a thin line to the thing they belong to
- const pool=[];let rows=[];
+ const pool=[];let rows=[],lid=1e9;
  const tags=(list,o=1)=>{rows=list;while(pool.length<list.length){const e=document.createElement('p');tagBox.append(e);pool.push({e,h:''})}
-  let d='',c='';pool.forEach((q,i)=>{const t=list[i];if(!t){if(q.o!==0)q.e.style.opacity=q.o=0;return}if(q.h!==t.h||q.c!==t.c){q.e.innerHTML=q.h=t.h;q.e.className=q.c=t.c||'';q.H=q.e.offsetHeight;q.W=q.e.offsetWidth}t.q=q;t.o=(t.o??1)*o;const v=t.o.toFixed(2);if(q.o!==v)q.e.style.opacity=q.o=v});
-  const put=(t,x,y)=>{t.q.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`},ring=(x,y)=>`M${x-3} ${y}a3 3 0 1 0 6 0a3 3 0 1 0 -6 0`;
+  let d='',c='';pool.forEach((q,i)=>{const t=list[i];if(!t){if(q.o!==0)q.e.style.opacity=q.o=0;return}if(q.h!==t.h||q.c!==t.c){q.e.innerHTML=q.h=t.h;q.e.className=q.c=t.c||'';q.H=q.e.offsetHeight;q.W=q.e.offsetWidth}t.q=q;t.o=(t.o??1)*o});
+  const put=(t,x,y)=>{const q=t.q;t.o*=clamp((lid-y-q.H)/12,0,1);const v=t.o.toFixed(2);if(q.o!==v)q.e.style.opacity=q.o=v;q.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`},ring=(x,y)=>`M${x-3} ${y}a3 3 0 1 0 6 0a3 3 0 1 0 -6 0`;
   // beside: one column, never on top of each other
   for(const s of[1,-1]){const col=list.filter(t=>t.side===s).sort((a,b)=>(a.want??a.y)-(b.want??b.y));let y=-1e9,sum=0;for(const t of col){t.t=Math.max(t.want??t.y,y);y=t.t+t.q.H+(t.c?10:tall()?7:18);sum+=t.t-(t.want??t.y)}const m=col.length?sum/col.length:0;
    for(const t of col){const ty=t.t-m,x=t.to;put(t,s>0?Math.min(x+10,innerWidth-8-t.q.W):Math.max(x-10-t.q.W,8),ty-t.q.H/2);if(t.o>.35){const k=x-s*Math.min(26,Math.abs(x-t.x)*.5);d+=`M${t.x.toFixed(1)} ${t.y.toFixed(1)}L${k.toFixed(1)} ${ty.toFixed(1)}H${x.toFixed(1)}`;c+=ring(t.x,t.y)}}}
@@ -63,7 +63,7 @@ visit();
   return[]};
  // stop two: how wide and how long
  const rule=(o,t)=>{if(o<.02){if(dim.getAttribute('d'))dim.setAttribute('d','');return[]}const g=bed.girth,a=bed.project(-.95*g,0,1.36),b=bed.project(.95*g,0,1.36),e=bed.project(.95*g+.34,0,1.02),f=bed.project(.95*g+.34,0,-1.02),tick=(p,q)=>{const x=q[0]-p[0],y=q[1]-p[1],l=Math.hypot(x,y)||1,u=-y/l*5,v=x/l*5;return`M${p[0]} ${p[1]}L${q[0]} ${q[1]}M${p[0]-u} ${p[1]-v}l${u*2} ${v*2}M${q[0]-u} ${q[1]-v}l${u*2} ${v*2}`};
-  dim.setAttribute('d',tick(a,b)+(tall()?'':tick(e,f)));dim.style.opacity=o;const m=(p,q,h,dx)=>({h,x:(p[0]+q[0])/2+dx,y:(p[1]+q[1])/2+46,side:0,post:0,c:'m'});return[m(a,b,order.size.split(' ')[0]+' cm',-26),...(tall()?[]:[m(e,f,'200 cm',34)])]};
+  dim.setAttribute('d',tick(a,b)+(tall()?'':tick(e,f)));dim.style.opacity=o*clamp((lid-Math.max(a[1],b[1]))/6,0,1);const m=(p,q,h,dx)=>({h,x:(p[0]+q[0])/2+dx,y:(p[1]+q[1])/2+46,side:0,post:0,c:'m'});const cm=order.size.split(' ')[0]+' cm';return tall()?[{h:cm,x:b[0]+34,y:b[1]+4,side:0,post:0,c:'m'}]:[m(a,b,cm,-26),m(e,f,'200 cm',34)]};
  const land=l=>.75+l*.72;
 
  // ---------- the carousel: one thing in front, large and awake, the others behind it
@@ -124,7 +124,9 @@ visit();
   if(!calm&&drops>0&&(wait||D<2.2)){falling=true;for(let i=1;i<5;i++){const s=wait?-1:D-.1-i*.17;let h=s<0?1:Math.max(0,1-s/.42);h=h*h;bed.offsets[i]+=h*(portrait?.22+i*.13:2.6+i*.5)*drops;const b=s-.42;if(b>0)bed.squash[i]=1-.045*Math.exp(-b*7)*Math.cos(b*22)*drops*(i===1?0:1)}}
   const bg='#'+cur.slice(14,17).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');view.style.backgroundColor=bg;words(portrait);
   scene={yaw:cur[0]+yaw+(calm?0:.05*Math.sin(T*.45)*first+.16*Math.sin((now-drop)/1000*.5)*(landed?final:0)*(1-e)),pitch:cur[1],dist,ty:cur[3],sx,sy,bg,press:[at[0],at[1],press,.21]};
-  const rest=T>3&&!busy&&!falling&&!drag&&!bed.painting&&Math.abs(vp)+Math.abs(press)<.0004&&Math.abs(yaw)+Math.abs(raw)<.002&&!first&&!final&&cur.every((v,i)=>Math.abs(v-goal[i])<(i<14||i>16?.0006:.4)),size=cv.clientWidth+'x'+cv.clientHeight;
+  // on a phone the words scroll up to the bed: a label steps back before they meet
+  lid=sc&&tall()?chaps[sc].firstElementChild.getBoundingClientRect().top-tagBox.getBoundingClientRect().top:1e9;
+  const rest=T>3&&!busy&&!falling&&!drag&&!bed.painting&&Math.abs(vp)+Math.abs(press)<.0004&&Math.abs(yaw)+Math.abs(raw)<.002&&!first&&!final&&cur.every((v,i)=>Math.abs(v-goal[i])<(i<14||i>16?.0006:.4)),size=cv.clientWidth+'x'+cv.clientHeight+'x'+Math.round(lid);
   if(!(rest&&was===size)){bed.render(scene);drawn++;
    if(sc){const o=smooth(clamp((near(p,sc)-.72)/.24,0,1)),m=sc===2?rule(o,t):rule(0,t);tags(o>0?[...says(t),...m]:[],o)}
    else{rule(0,0);tags(show.map(t=>{const{me,sh,side,i}=t,half=t.half*t.f,c=Math.cos(cur[0]+yaw),n=Math.sin(cur[0]+yaw),y=t.fy??[.74,.3,.52][i]*(side<0?.8:1),q=bed.project(me[0]+c*half*side,me[1]+sh*me[3]*y,me[2]-n*half*side),lim=side>0?box.right-(portrait?96:150):box.left+(portrait?96:150);return{...t,x:q[0],y:q[1],want:q[1],to:side>0?Math.min(q[0]+(portrait?14:54),lim):Math.max(q[0]-(portrait?14:54),lim)}}))}
