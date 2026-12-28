@@ -625,7 +625,7 @@ button,input,select,textarea{font:inherit}
 <div class="logo">Lumina Atelier</div>
 <div class="logo-sep"></div>
 <div class="logo-tag">Contacts</div>
-<div class="topbar-right"><div class="demo-note"><span>Demo, made-up people</span><a href="../index.html#contacts">Back to the tour</a></div><button class="tbtn tbtn-out" onclick="toggleTheme()"><span id="theme-lbl">Light</span></button><button class="tbtn tbtn-out" onclick="openKbd()">Shortcuts</button><button class="tbtn tbtn-out" onclick="hubOpen()">Sync with HubSpot</button><button class="tbtn tbtn-out" onclick="off()">Export</button><button class="tbtn tbtn-accent" onclick="openNew()">New contact</button></div></div>
+<div class="topbar-right"><div class="demo-note"><span>Demo, made-up people</span><a href="../contacts.html">Back to the site</a></div><button class="tbtn tbtn-out" onclick="toggleTheme()"><span id="theme-lbl">Light</span></button><button class="tbtn tbtn-out" onclick="openKbd()">Shortcuts</button><button class="tbtn tbtn-out" onclick="hubOpen()">Sync with HubSpot</button><button class="tbtn tbtn-out" onclick="off()">Export</button><button class="tbtn tbtn-accent" onclick="openNew()">New contact</button></div></div>
 <div class="hint gone" id="hint"></div>
 <div class="app">
 <div class="sidebar">
@@ -1236,7 +1236,7 @@ var b = document.createElement('div');
 b.hidden = true; b.id = 'demoBar';
 b.setAttribute('style', 'display:none;gap:14px;align-items:center;background:#111514;color:#fff;font:500 13px/1.2 Figtree,system-ui,sans-serif;padding:11px 16px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.28);letter-spacing:0;text-transform:none');
 var it = lang === 'it', L = 'color:#fff;text-decoration:underline;text-underline-offset:3px';
-b.innerHTML = '<span>' + (it ? 'Demo, dati inventati' : 'Demo, made-up data') + '</span>' + (K === 'crm' ? '' : '<a style="' + L + '" href="?lang=' + (it ? 'en' : 'it') + '">' + (it ? 'English' : 'Italiano') + '</a>') + '<a style="' + L + '" href="../index.html#contacts">' + (it ? 'Il progetto' : 'About this tool') + '</a>';
+b.innerHTML = '<span>' + (it ? 'Demo, dati inventati' : 'Demo, made-up data') + '</span>' + (K === 'crm' ? '' : '<a style="' + L + '" href="?lang=' + (it ? 'en' : 'it') + '">' + (it ? 'English' : 'Italiano') + '</a>') + '<a style="' + L + '" href="../contacts.html">' + (it ? 'Il progetto' : 'About this tool') + '</a>';
 document.body.appendChild(b);
 });
 addEventListener('load', function() {

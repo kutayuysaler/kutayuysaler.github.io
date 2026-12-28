@@ -628,7 +628,7 @@ var b = document.createElement('div');
 b.id = 'demoBar';
 b.setAttribute('style', 'position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;gap:14px;align-items:center;background:#111514;color:#fff;font:500 13px/1.2 Figtree,system-ui,sans-serif;padding:11px 16px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.28);letter-spacing:0;text-transform:none');
 var it = lang === 'it', L = 'color:#fff;text-decoration:underline;text-underline-offset:3px';
-b.innerHTML = '<span>' + (it ? 'Demo, dati inventati' : 'Demo, made-up data') + '</span>' + (K === 'crm' ? '' : '<a style="' + L + '" href="?lang=' + (it ? 'en' : 'it') + '">' + (it ? 'English' : 'Italiano') + '</a>') + '<a style="' + L + '" href="../index.html#quotes">' + (it ? 'Il progetto' : 'About this tool') + '</a>';
+b.innerHTML = '<span>' + (it ? 'Demo, dati inventati' : 'Demo, made-up data') + '</span>' + (K === 'crm' ? '' : '<a style="' + L + '" href="?lang=' + (it ? 'en' : 'it') + '">' + (it ? 'English' : 'Italiano') + '</a>') + '<a style="' + L + '" href="../quotes.html">' + (it ? 'Il progetto' : 'About this tool') + '</a>';
 document.body.appendChild(b);
 });
 addEventListener('load', function() {
