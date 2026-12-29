@@ -57,7 +57,8 @@ if($('cmp')){
  show(0,true);addEventListener('load',()=>Q.slice(1).forEach(q=>['old','now'].forEach(k=>{new Image().src=`img/${k}-${q[1]}.webp`})));
  const a=$('p1'),b=$('p2');let lead=null,t=0;
  const follow=(x,y)=>x.addEventListener('scroll',()=>{if(lead&&lead!==x)return;lead=x;clearTimeout(t);t=setTimeout(()=>lead=null,140);y.scrollTop=x.scrollTop/Math.max(1,x.scrollHeight-x.clientHeight)*(y.scrollHeight-y.clientHeight)},{passive:true});follow(a,b);follow(b,a);
- const g=$('grade');g.addEventListener('click',()=>{const on=$('film').classList.toggle('on');g.setAttribute('aria-pressed',on);g.textContent=on?'Show the original':'Show the house grade'});
+ const g=$('grade');g.addEventListener('click',()=>{const on=$('film').classList.toggle('on');g.setAttribute('aria-pressed',on);g.textContent=on?'Show it without the rule':'Show it with the rule'});
+ document.querySelectorAll('.fix').forEach(f=>{const b=[...f.querySelectorAll('button')];b.forEach((x,i)=>x.addEventListener('click',()=>{f.classList.toggle('on',i===1);b.forEach((y,k)=>y.setAttribute('aria-pressed',k===i))}))});
 }
 
 // ---------- stock: only invoices and deliveries are written down. Shelves, prices over time and year end are worked out from them. All invented

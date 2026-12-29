@@ -178,7 +178,7 @@ const LD=norm([-.62,1.15,.5]);
 let VP=null,eye=[0,0,0];
 const api={painting:0,
  // new fabric colours, blended in over a few frames
- paint(p,now){for(const g of parts)if(g.fab){if(g.fab[0])g.c1=col(p[g.fab[0]]);if(g.fab[1])g.d1=col(p[g.fab[1]])}api.painting=now?1:40},H,base,closed,heights,tris,offsets:closed.slice(),squash:[1,1,1,1,1],dim:[0,0,0,0,0],things:things.length,size,orbit:null,self:null,wide:0,girth:1,crowd:0,crowdAt:crowd,crowdDim:.5,area:null,pile:0,
+ paint(p,now){for(const g of parts)if(g.fab){if(g.fab[0])g.c1=col(p[g.fab[0]]);if(g.fab[1])g.d1=col(p[g.fab[1]])}api.painting=now?1:40},H,base,closed,heights,tris,offsets:closed.slice(),squash:[1,1,1,1,1],dim:[0,0,0,0,0],things:things.length,size,orbit:null,self:null,wide:0,girth:1,crowd:0,crowdAt:crowd,crowdDim:.5,area:null,pile:0,grow:1,
  // the mattresses of the chart: a list of x, z, height
  tower(list){api.pile=list.length;if(!list.length)return;const d=new Float32Array(list.flat());for(const g of parts)if(g.tower){gl.bindBuffer(gl.ARRAY_BUFFER,g.at);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW);g.k=list.length}},
  // s: yaw, pitch, dist, ty, sx, sy, bg, press [x,z,depth,radius]
@@ -192,7 +192,7 @@ const api={painting:0,
   const open=clamp((api.offsets[4]-closed[4])/1.2,0,1),bg=col(s.bg),pr=s.press||[0,0,0,.2];
   const draw=(q,shd)=>{gl.useProgram(q.o);const u=q.u;gl.uniformMatrix4fv(u.V,false,shd?LP:VP);if(u.L)gl.uniformMatrix4fv(u.L,false,LP);gl.uniform4f(u.P,...pr);
    if(!shd){gl.uniform3f(u.E,...eye);gl.uniform3f(u.B,...bg);gl.uniform3f(u.LD,...LD);gl.uniform1i(u.sh,0)}
-   for(const g of parts){if(g.crowd||g.tower){if(g.crowd?api.crowd<=0:!api.pile)continue;gl.uniform4f(u.J,0,0,0,1);gl.uniform4f(u.T,0,1,-1,g.y);gl.uniform1f(u.Q,0);gl.uniform3f(u.U,g.crowd?api.crowd:1,g.k,1);if(!shd){gl.uniform1f(u.G,0);gl.uniform3f(u.K,...g.c);gl.uniform3f(u.K2,...g.d);gl.uniform1i(u.p,g.p);gl.uniform1f(u.D,g.crowd?api.crowdDim:0);gl.uniform1f(u.F,0);gl.uniform1f(u.X,0)}gl.bindVertexArray(g.vao);gl.drawElementsInstanced(gl.TRIANGLES,g.n,gl.UNSIGNED_INT,0,g.k);continue}
+   for(const g of parts){if(g.crowd||g.tower){if(g.crowd?api.crowd<=0:!api.pile)continue;gl.uniform4f(u.J,0,0,0,1);gl.uniform4f(u.T,0,1,-1,g.y);gl.uniform1f(u.Q,0);gl.uniform3f(u.U,g.crowd?api.crowd:api.grow,g.k,1);if(!shd){gl.uniform1f(u.G,0);gl.uniform3f(u.K,...g.c);gl.uniform3f(u.K2,...g.d);gl.uniform1i(u.p,g.p);gl.uniform1f(u.D,g.crowd?api.crowdDim:0);gl.uniform1f(u.F,0);gl.uniform1f(u.X,0)}gl.bindVertexArray(g.vao);gl.drawElementsInstanced(gl.TRIANGLES,g.n,gl.UNSIGNED_INT,0,g.k);continue}
     const l=g.l,far=g.o!=null,j=far?api.orbit&&api.orbit[g.o]:null;if(far&&(!j||j[3]<.01))continue;const me=api.self;if(!far&&me&&me[3]<.01)continue;gl.uniform3f(u.U,1,1,far?1:api.girth);if(j)gl.uniform4f(u.J,j[0],j[2],j[4],j[3]);else if(me)gl.uniform4f(u.J,me[0],me[2],me[4],me[3]);else gl.uniform4f(u.J,0,0,0,1);const y=j?j[1]:me?me[1]+(base[l]+api.offsets[l])*me[3]:base[l]+api.offsets[l];gl.uniform4f(u.T,y,j?1:api.squash[l],l>2?-1:heights[l],g.y);gl.uniform1f(u.Q,me?0:g.s||0);
     if(!shd){const gap=l<4?api.offsets[l+1]-api.offsets[l]:9;gl.uniform1f(u.G,l<4?Math.exp(-gap/.34):0);gl.uniform3f(u.K,...g.c);gl.uniform3f(u.K2,...g.d);gl.uniform1i(u.p,g.p);gl.uniform1f(u.D,j?j[5]:me?me[5]:api.dim[l]);gl.uniform1f(u.F,g.two||0);gl.uniform1f(u.X,open)}
     gl.bindVertexArray(g.vao);gl.drawElementsInstanced(gl.TRIANGLES,g.n,gl.UNSIGNED_INT,0,g.k)}};
