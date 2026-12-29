@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
-<link rel="stylesheet" href="site.css?v=9.1">
+<link rel="stylesheet" href="site.css?v=9.2">
 <script>{const m={website:'website.html',questions:'website.html#questions',quotes:'quotes.html',prices:'quotes.html#prices',tools:'stock.html',contacts:'contacts.html',results:'analysis.html',how:'website.html',desk:'analysis.html#desk',side:'#more',s1:'#w1',s2:'#w2',s3:'#w3',s4:'#w4',s5:'#w5',choose:'#top'}[location.hash.slice(1)];if(m)location.replace(m)}</script>
 <noscript><style>.view{background:url(img/still.jpg) 72% 50%/cover}.view canvas{display:none}.open .swatches,#ready .kind{display:none}</style></noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap">
@@ -39,9 +39,20 @@
 <div class="sheet"><section class="page stone" id="more"><div class="in"><div class="duo"><h2>My own projects</h2><p class="lead">Two things I build in my free time. You can try both here.</p></div>
 <article class="solo card"><div><h3>Delphi, a forecast that checks itself</h3><p class="lead">It forecasts home prices. Five methods are tested on past years and the best one is used. If it cannot beat “nothing changes”, Delphi says so.</p><div class="picks" id="city" role="group" aria-label="City"></div><p class="verdict" id="delphiSay" aria-live="polite"></p><p class="small">Python. Real home prices from Zillow, up to April 2026.</p></div><div class="plot" id="delphi"></div></article>
 </div></section>
-<section class="night" id="plot"><div class="in"><div class="tale"><h3><span class="mark">Plotline<i>.</i></span> A map of the people in your stories</h3><p>You write what happened. What you saw or heard goes on the line between you and that person. What you only guess stays with you.</p><p class="note1" id="note">Maya came out of the kitchen with cocoa on her nose. She told me my tiramisu was gone. She ate it, of course. She will blame the cat.</p></div>
-<div class="sky" id="sky"><noscript><img src="img/plotline.webp" width="1280" height="800" alt="Plotline: you in the middle, the people in your stories around you."></noscript></div>
-<div class="tell"><div class="said" id="noteSay" aria-live="polite"></div><p class="small">TypeScript, Next.js. Drawn after the app’s own screen, with invented people. Not public yet.</p></div></div></section>
+<section class="pl" id="plot"><div class="in"><div class="pl-tale"><h3><span class="pl-mark">Plotline<i>.</i></span> A private journal with an AI that needs evidence</h3><p>You write down what happened with the people around you, at work or at home. The AI looks for patterns in your notes, and a fixed rule decides how sure it may sound.</p></div>
+<div class="pl-card"><p class="pl-hd"><b>Daniel</b><span>supplier</span></p><ol class="pl-track" id="pl-track" aria-hidden="true"><li><i></i><time>4 Sep</time></li><li><i></i><time>18 Sep</time></li><li><i></i><time>2 Oct</time></li><li><i></i><time>16 Oct</time></li><li class="ok"><i></i><time>30 Oct</time></li></ol>
+<div id="pl-found" aria-live="polite"><p class="pl-ask">Is Daniel always late?</p><p class="pl-ans">Often, but not always.</p><p class="pl-why">He was late four times and on time once.</p></div>
+<ol class="pl-sure" id="pl-sure" aria-label="How sure the AI may sound"><li>Not enough</li><li>Tentative</li><li class="at">Emerging</li><li>Recurring</li></ol>
+<p class="pl-gap"><b>Still unknown</b><span id="pl-gap">Why he was late.</span></p></div>
+<div class="pl-tell"><p class="pl-lab">Your notes about Daniel<small id="hint"></small></p><ul class="pl-notes" id="pl-notes"><li><time>4 Sep</time><span>The samples came two days late.</span></li><li><time>18 Sep</time><span>The order came on Monday, not Friday.</span></li><li><time>2 Oct</time><span>He asked for two more days.</span></li><li><time>16 Oct</time><span>Late again, by one day.</span></li><li class="ok"><time>30 Oct</time><span>Everything arrived on time.</span></li></ul>
+<details class="sql"><summary>The rule in code</summary><pre>function patternStrength(events, counter) {
+  if (events &lt;= 1) return "insufficient";
+  if (events === 2)
+    return counter ? "insufficient" : "tentative";
+  if (events === 3)
+    return counter ? "tentative" : "emerging";
+  return counter ? "emerging" : "recurring";
+}</pre></details><p class="small">TypeScript, Next.js, Gemini API. Names are replaced before a question goes to the AI model. The notes and answers here are an example. Not public yet.</p></div></div></section>
 <section class="page" id="about"><div class="in"><h2>My background</h2>
 <div class="cv"><ul><li><time>2024 to today</time><div><b>Midsummer Milano</b><p>Data and growth analyst. The website and its tracking, contacts, stock, quotes, and the analysis of prices and margins.</p></div></li><li><time>2023 to 2024</time><div><b>SecureGPT</b><p>Product analyst and developer. An AI tool for small businesses, from idea to launch.</p></div></li><li><time>Projects</time><div><b>Perculus</b><p>Search and analytics audit for an education platform, with a live dashboard in Python.</p></div></li><li><time></time><div><b>Bocconi SEDS</b><p>Rebuilt a nearly inactive website and set up its event tracking.</p></div></li></ul>
 <dl><div><dt>Bocconi University, Milan</dt><dd>BSc Economics, Management and Computer Science, 2021 to 2024, on a full-tuition merit scholarship.</dd></div><div><dt>Tools</dt><dd>Python, SQL, GA4, Pandas, scikit-learn, HubSpot, JavaScript</dd></div><div><dt>Methods</dt><dd>KPI design, dashboards, A/B testing, pricing analysis, forecasting</dd></div><div><dt>Languages</dt><dd>Turkish (native), English (C2), Italian (B2), Spanish (intermediate)</dd></div></dl></div></div></section></div>
@@ -52,8 +63,8 @@
 
 <footer><div class="in"><p class="small">The Midsummer website and its photographs belong to Midsummer Milano. This site is a portfolio, not a shop: nothing here is for sale, and every name, price and quantity in the tools is invented. The bed is plain WebGL, written for this site.</p><p class="links"><a href="https://www.linkedin.com/in/kutayuysaler">LinkedIn</a><a href="https://github.com/kutayuysaler">GitHub</a><a href="https://midsummer-milano.com">The Midsummer website</a></p></div></footer>
 
-<script src="bed.js?v=9.1"></script>
-<script src="site.js?v=9.1"></script>
-<script src="home.js?v=9.1"></script>
+<script src="bed.js?v=9.2"></script>
+<script src="site.js?v=9.2"></script>
+<script src="home.js?v=9.2"></script>
 </body>
 </html>

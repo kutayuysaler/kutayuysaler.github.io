@@ -201,38 +201,19 @@ visit();
  tabs.innerHTML=NS.map(n=>`<button type="button">${n}</button>`).join('');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});show(at);let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;show(at)}});
 }
 
-// ---------- Plotline: the app's own map. You in the middle, one line to each person, one bead for each thing that happened
+// ---------- Plotline: the app's own rule. The more notes say the same, the surer the answer may sound
 {
- const sky=$('sky'),box=$('plot'),note=$('note'),say=$('noteSay'),
- // sentence, did it happen, the answer, short name on the line
- L=[['Maya came out of the kitchen with cocoa on her nose.',1,'You saw it, so it goes on the line between you and Maya.','cocoa on her nose'],['She told me my tiramisu was gone.',1,'She said it, so it goes on the line too.','told me it was gone'],['She ate it, of course.',0,'You did not see that. Until you know, it stays with you.'],['She will blame the cat.',0,'Not yet, at least. It stays with you until it happens.']],
- // name, colour, ring, angle, scenes, what happened, what is still open
- P=[['Maya',18,0,-90,0],['Ines',172,0,14,2,'She taught me her grandmother’s lemon cake.','When do I bake it for her?','14 October'],['Daniel',206,0,166,1,'We ran ten kilometres. He won.','A rematch in spring?','9 October'],['Nora',268,1,-38,1,'She sent a postcard from Lisbon.','When do I visit?','2 August',-55],['Leo',44,1,-146,3,'He lent me his tent for the lake.','Did I ever give it back?','21 June'],['Theo',140,1,72,2,'He asked for the photos from the lake.','','5 July']];
- const LEO=4;let got=[],sel=0,done=false,next=false,touched=false,W=0,H=0;
- sky.innerHTML='<svg aria-hidden="true"><ellipse class="ring"/><ellipse class="ring"/><g id="threads"></g></svg><p class="when" aria-hidden="true">The closer to you, the newer the story.</p>'+P.map((p,i)=>`<button type="button" class="orb" data-p="${i}" style="--hue:${p[1]};--d:${-i*1.7}s"><span class="pearl">${p[0][0]}</span><span class="nm">${p[0]}</span></button>`).join('')+'<div class="orb me"><span class="pearl"></span><span class="nm">You</span></div><div class="mine2" id="added" aria-label="My guesses"></div><div id="did" aria-label="What happened"></div>';
- note.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}">${l[0]}</button>`).join(' ');
- const orbs=[...sky.querySelectorAll('button.orb')],me=sky.querySelector('.me'),rings=[...sky.querySelectorAll('.ring')],T=$('threads'),
- spot=i=>{const p=P[i],tall=H>W*.95,a=(tall&&p[8]||p[3])*Math.PI/180,k=p[2]?[tall?.4:.42,.4]:[tall?.33:.27,tall?.32:.285];return[W/2+Math.cos(a)*k[0]*W,H*.5+Math.sin(a)*k[1]*H]},
- bend=i=>{const[x,y]=spot(i),cx=W/2,cy=H*.5;return[(x+cx)/2+(y-cy)*.1,(y+cy)/2-(x-cx)*.1]},on=(i,t)=>{const[x,y]=spot(i),[bx,by]=bend(i),u=1-t;return[u*u*W/2+2*u*t*bx+t*t*x,u*u*H*.5+2*u*t*by+t*t*y]},
- facts=()=>got.filter(i=>L[i][1]).map(i=>L[i][3]),at=k=>on(0,.29+k*.155);
- const draw=()=>{W=sky.clientWidth;H=sky.clientHeight;rings.forEach((r,k)=>{const q=k?[H>W*.95?.4:.42,.4]:[H>W*.95?.33:.27,H>W*.95?.32:.285];r.setAttribute('cx',W/2);r.setAttribute('cy',H*.5);r.setAttribute('rx',q[0]*W);r.setAttribute('ry',q[1]*H)});
-  T.innerHTML=P.map((p,i)=>{const[x,y]=spot(i),[bx,by]=bend(i),n=i?p[4]:0;return`<g class="${i===sel?'lit':'dim'}"><path pathLength="1" d="M${W/2} ${H*.5}Q${bx.toFixed(1)} ${by.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>${Array.from({length:n},(_,k)=>{const q=on(i,.42+k*.13);return`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3"/>`}).join('')}</g>`}).join('');
-  orbs.forEach((o,i)=>{const[x,y]=spot(i);o.style.left=x+'px';o.style.top=y+'px';o.setAttribute('aria-pressed',i===sel);o.classList.toggle('open1',i?!!P[i][6]:!next);o.setAttribute('aria-label',`${P[i][0]}, ${i?P[i][4]:facts().length} on the line${i===sel?', chosen':''}`)});me.style.left=W/2+'px';me.style.top=H*.5+'px';
-  $('did').innerHTML=facts().map((t,k)=>{const q=at(k);return`<p class="bead${sel?' mute':''}" style="left:${q[0]}px;top:${q[1]}px">${t}</p>`}).join('')+(next?`<p class="bead${sel===LEO?'':' mute'}" style="left:${on(4,.5)[0]}px;top:${on(4,.5)[1]}px">ate my tiramisu</p>`:'');
-  $('added').innerHTML=got.filter(i=>!L[i][1]).map(i=>next&&i===2?`<p><s>${L[i][0]}</s></p>`:`<p>${L[i][0]}</p>`).join('');$('added').style.top=H*.5+(H>W*.95?76:62)+'px';$('added').classList.toggle('far',!!sel&&!(next&&sel===LEO))};
- const card=(n,when,did,open,btn)=>`<div class="kart"><p class="hd"><b>${n}</b><span>${when}</span></p>${did?`<p>${did}</p>`:''}${open?`<p class="q1"><small>Still open</small><em>${open}</em></p>`:''}${btn||''}</div>`,
- tell=t=>{if(next&&sel===LEO){say.innerHTML=card('Leo','3 November','It was Leo. Maya was only making hot chocolate.','','<p class="ok1">Your guess was wrong, and it never went on Maya’s line.</p><button type="button" id="again">Start again</button>');return}
-  if(sel){const p=P[sel];say.innerHTML=card(p[0],'Last written '+p[7],p[5],p[6],'<button type="button" id="toMaya">Back to Maya</button>');return}
-  say.innerHTML=next?card('Maya','3 November','She was only making hot chocolate.','','<button type="button" id="again">Start again</button>'):done?card('Maya','Last written 27 October','Two things happened. Two are your guesses.','Who ate the tiramisu?','<button type="button" class="hot1" id="seeApp">Find out</button>'):t||'Two of these four are only guesses. <b>Can you find them?</b>'};
- // a small dot travels from the sentence to its place on the map
- const fly=(from,to)=>{if(calm)return;const o=box.getBoundingClientRect(),f=document.createElement('i'),x0=from.right-o.left+4,y0=from.top-o.top+from.height/2,x=to[0]-x0,y=to[1]-y0;f.className='flying';f.style.left=x0+'px';f.style.top=y0+'px';box.append(f);const N=14;f.animate(Array.from({length:N+1},(_,k)=>{const u=k/N,v=smooth(u);return{transform:`translate(${(x*v).toFixed(1)}px,${(y*v-54*Math.sin(Math.PI*v)).toFixed(1)}px)`,opacity:k===N?0:1}}),{duration:1000,easing:'linear'}).onfinish=()=>f.remove()};
- const put=i=>{const l=L[i],b=note.children[i];sel=0;if(!got.includes(i)){got.push(i);b.className=l[1]?'fact':'guess';b.setAttribute('aria-pressed','true');const s=sky.getBoundingClientRect(),o=box.getBoundingClientRect(),q=l[1]?at(facts().length-1):[W/2,H*.5+78+34*(got.filter(k=>!L[k][1]).length-1)];fly(b.getClientRects()[0],[s.left-o.left+q[0],s.top-o.top+q[1]])}
-  tell(`<b class="${l[1]?'':'g'}">${l[1]?'That happened.':'That is a guess.'}</b> ${l[2]}`);draw();
-  if(!done&&got.filter(k=>!L[k][1]).length===2)setTimeout(()=>{L.forEach((x,k)=>{if(!got.includes(k)){got.push(k);note.children[k].className='fact'}});done=true;tell();draw()},calm?0:2600)};
- note.addEventListener('click',e=>{const b=e.target.closest('button');if(b){touched=true;put(+b.dataset.i)}});
- sky.addEventListener('click',e=>{const b=e.target.closest('button.orb');if(!b)return;touched=true;sel=+b.dataset.p;tell();draw()});
- say.addEventListener('click',e=>{const k=e.target.id;if(k==='toMaya')sel=0;else if(k==='seeApp'){next=true;sel=LEO}else if(k==='again'){got=[];sel=0;done=next=false;[...note.children].forEach(b=>{b.className='';b.removeAttribute('aria-pressed')})}else return;tell();draw();const f=say.querySelector('button')||note.children[2];f.focus({preventScroll:true})});
- tell();draw();new ResizeObserver(draw).observe(sky);
- // the map draws itself when it comes into view, and the first sentence shows the way
- new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();box.classList.add('seen');if(!calm)setTimeout(()=>{if(!touched&&!got.length)put(0)},1900)},{threshold:.35}).observe(sky);
+ const box=$('plot'),rows=[...$('pl-notes').children],dots=[...$('pl-track').children],steps=[...$('pl-sure').children],F=$('pl-found'),L=rows.map(r=>!r.classList.contains('ok')),on=L.map(()=>true);
+ const patternStrength=(events,counterEvidence)=>events<=1?'insufficient':events===2?(counterEvidence?'insufficient':'tentative'):events===3?(counterEvidence?'tentative':'emerging'):counterEvidence?'emerging':'recurring';
+ // late 0 to 4 times: without and with the note that says he was on time
+ const A=[[['No notes, no answer.','There is nothing about Daniel yet.'],['Nothing says so.','The only note says he was on time.']],[['Once is not a pattern.','He was late one time.'],['No reason to say so.','He was late once and on time once.']],[['Maybe.','He was late twice. That can still be coincidence.'],['Too early to say.','He was late twice and on time once.']],[['It looks that way.','He was late three times. A pattern is forming.'],['Possibly.','He was late three times and on time once.']],[['So far, yes.','He was late in all four notes.'],['Often, but not always.','He was late four times and on time once.']]];
+ let hand=false,timer=0;
+ const draw=()=>{const n=on.filter((o,i)=>o&&L[i]).length,c=+on.some((o,i)=>o&&!L[i]),a=A[n][c],k=['insufficient','tentative','emerging','recurring'].indexOf(patternStrength(n,!!c));
+  rows.forEach((r,i)=>r.firstChild.setAttribute('aria-pressed',on[i]));dots.forEach((d,i)=>d.classList.toggle('off',!on[i]));steps.forEach((s,i)=>{s.classList.toggle('at',i===k);s.classList.toggle('past',i<k)});
+  if(F.children[1].textContent!==a[0]){F.innerHTML=`<p class="pl-ask">Is Daniel always late?</p><p class="pl-ans">${a[0]}</p><p class="pl-why">${a[1]}</p>`}
+  $('pl-gap').textContent=n?'Why he was late.':c?'What happens next time.':'Everything.'};
+ rows.forEach((r,i)=>{r.innerHTML=`<button type="button" aria-pressed="true">${r.innerHTML}</button>`;r.firstChild.addEventListener('click',()=>{hand=true;clearInterval(timer);on[i]=!on[i];draw()})});
+ $('hint').textContent='Take one away and see what changes.';
+ // the notes arrive one after another when the section comes into view
+ if(!calm&&box.getBoundingClientRect().top>innerHeight*.6){on.fill(false);on[0]=true;box.classList.add('wait');draw();new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();box.classList.remove('wait');let i=1;timer=setInterval(()=>{if(hand||i>4)return clearInterval(timer);on[i++]=true;draw()},1500)},{threshold:.5}).observe($('pl-track').parentNode)}
 }
