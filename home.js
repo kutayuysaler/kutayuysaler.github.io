@@ -201,19 +201,74 @@ visit();
  tabs.innerHTML=NS.map(n=>`<button type="button">${n}</button>`).join('');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});show(at);let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;show(at)}});
 }
 
-// ---------- Plotline: the app's own rule. The more notes say the same, the surer the answer may sound
+// ---------- Plotline: the app's own rule, as a night sky. The more notes agree, the fuller the moon
 {
- const box=$('plot'),rows=[...$('pl-notes').children],dots=[...$('pl-track').children],steps=[...$('pl-sure').children],F=$('pl-found'),L=rows.map(r=>!r.classList.contains('ok')),on=L.map(()=>true);
+ const box=$('plot'),sky=$('pl-sky'),rows=[...$('pl-notes').children],steps=[...$('pl-sure').children],F=$('pl-found'),cv=$('pl-gl'),name=sky.firstElementChild,L=rows.map(r=>!r.classList.contains('ok')),on=L.map(()=>true),lit=[1,1,1,1,1];
  const patternStrength=(events,counterEvidence)=>events<=1?'insufficient':events===2?(counterEvidence?'insufficient':'tentative'):events===3?(counterEvidence?'tentative':'emerging'):counterEvidence?'emerging':'recurring';
  // late 0 to 4 times: without and with the note that says he was on time
  const A=[[['No notes, no answer.','There is nothing about Daniel yet.'],['Nothing says so.','The only note says he was on time.']],[['Once is not a pattern.','He was late one time.'],['No reason to say so.','He was late once and on time once.']],[['Maybe.','He was late twice. That can still be coincidence.'],['Too early to say.','He was late twice and on time once.']],[['It looks that way.','He was late three times. A pattern is forming.'],['Possibly.','He was late three times and on time once.']],[['So far, yes.','He was late in all four notes.'],['Often, but not always.','He was late four times and on time once.']]];
- let hand=false,timer=0;
- const draw=()=>{const n=on.filter((o,i)=>o&&L[i]).length,c=+on.some((o,i)=>o&&!L[i]),a=A[n][c],k=['insufficient','tentative','emerging','recurring'].indexOf(patternStrength(n,!!c));
-  rows.forEach((r,i)=>r.firstChild.setAttribute('aria-pressed',on[i]));dots.forEach((d,i)=>d.classList.toggle('off',!on[i]));steps.forEach((s,i)=>{s.classList.toggle('at',i===k);s.classList.toggle('past',i<k)});
-  if(F.children[1].textContent!==a[0]){F.innerHTML=`<p class="pl-ask">Is Daniel always late?</p><p class="pl-ans">${a[0]}</p><p class="pl-why">${a[1]}</p>`}
-  $('pl-gap').textContent=n?'Why he was late.':c?'What happens next time.':'Everything.'};
- rows.forEach((r,i)=>{r.innerHTML=`<button type="button" aria-pressed="true">${r.innerHTML}</button>`;r.firstChild.addEventListener('click',()=>{hand=true;clearInterval(timer);on[i]=!on[i];draw()})});
- $('hint').textContent='Take one away and see what changes.';
- // the notes arrive one after another when the section comes into view
- if(!calm&&box.getBoundingClientRect().top>innerHeight*.6){on.fill(false);on[0]=true;box.classList.add('wait');draw();new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();box.classList.remove('wait');let i=1;timer=setInterval(()=>{if(hand||i>4)return clearInterval(timer);on[i++]=true;draw()},1500)},{threshold:.5}).observe($('pl-track').parentNode)}
+ const wide=matchMedia('(min-width:821px)'),TH=[202,142,90,38,-22].map(d=>d*Math.PI/180),TILT=.5,ROLL=-.1;
+ let hand=false,timer=0,full=.72,ph=.72,M=[0,0,1],H=0,W=0,Hh=0,pts=[],rip=[0,0,99],paint=()=>{};
+ const draw=()=>{const n=on.filter((o,i)=>o&&L[i]).length,c=+on.some((o,i)=>o&&!L[i]),a=A[n][c],k=['insufficient','tentative','emerging','recurring'].indexOf(patternStrength(n,!!c));full=n+c?[.13,.42,.72,1][k]:0;
+  rows.forEach((r,i)=>r.firstChild.setAttribute('aria-pressed',on[i]));steps.forEach((s,i)=>s.classList.toggle('at',i===k));
+  if(F.children[1].textContent!==a[0])F.innerHTML=`<p class="pl-ask">Is Daniel always late?</p><p class="pl-ans">${a[0]}</p><p class="pl-why">${a[1]}</p>`;
+  $('pl-gap').textContent=n?'why he was late.':c?'what happens next time.':'everything.';if(calm){ph=full;on.forEach((o,i)=>lit[i]=+o);paint()}};
+ const drop=i=>{if(!calm)rip=[pts[i]?pts[i][0]:M[0],H+(Hh-H)*(wide.matches?.34:.12),0]};
+ rows.forEach((r,i)=>{r.innerHTML=`<button type="button" aria-pressed="true">${r.innerHTML}</button>`;r.firstChild.addEventListener('click',()=>{hand=true;clearInterval(timer);on[i]=!on[i];drop(i);draw()})});
+ $('hint').textContent='Each light is a note. Touch one to take it away.';
+ // where the moon hangs, where its lights are, and where the water starts
+ const place=()=>{const b=box.getBoundingClientRect(),s=sky.getBoundingClientRect(),d=wide.matches;W=b.width;Hh=b.height;const R=d?Math.min(s.width*.152,s.height*.182,132):Math.min(s.width*.22,82),q=R*(d?2.42:1.98),x=s.left-b.left+s.width*(d?.52:.5),y=s.top-b.top+(d?s.height*.415:172);M=[x,y,R];H=d?s.top-b.top+s.height*.815:y+R*1.98;
+  pts=TH.map(a=>{const u=Math.cos(a)*q,v=Math.sin(a)*q*TILT;return[x+u*Math.cos(ROLL)-v*Math.sin(ROLL),y+u*Math.sin(ROLL)+v*Math.cos(ROLL)]});
+  rows.forEach((r,i)=>{const up=i===0||i===4;r.classList.toggle('up',up);r.style.transform=d?`translate(${pts[i][0]-(s.left-b.left)+(i===0?-26:i===4?30:0)}px,${pts[i][1]-(s.top-b.top)}px)${up?' translateY(-100%) translateY(44px)':''}`:''});name.style.left=x-(s.left-b.left)+'px';name.style.top=y-(s.top-b.top)-R*(d?1.21:1)-(d?14:18)+'px'};
+ box.classList.add('live');place();
+ const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
+ if(gl){
+  const FS=`precision highp float;uniform vec2 S,mo;uniform float k,T,ph,H,q;uniform vec3 M,rp;uniform vec3 N[5];
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+float star(vec2 p,float c,float d){vec2 g=floor(p/c),f=fract(p/c)-.5;float r=h1(g);if(r<d)return 0.;vec2 o=(vec2(h1(g+3.1),h1(g+7.7))-.5)*.7;float tw=.55+.45*sin(T*(.5+r*1.7)+r*60.);return smoothstep(1.5/c*(.5+h1(g+1.7)),0.,length(f-o))*tw*(.35+.65*h1(g+5.));}
+vec3 heaven(vec2 p,float soft){float y=p.y/H;vec3 c=mix(vec3(.016,.027,.062),vec3(.036,.098,.142),smoothstep(-.1,1.,y));
+ vec2 u=(p+mo*14.)/S.y*1.7;float a=fb(u*1.1+vec2(T*.008,0.)),b=fb(u*1.7+a*1.9+vec2(-T*.012,T*.005)),w=fb(u*2.9+b*2.2);
+ c+=vec3(.05,.27,.32)*pow(b,2.4)*1.45*smoothstep(.0,.55,y);c+=vec3(.24,.13,.36)*pow(a*w,1.35)*1.55;c+=vec3(.62,.38,.5)*pow(max(w-.42,0.),2.)*1.5*b;
+ float g=length((p-M.xy)*vec2(1.,1.1))/M.z;c+=mix(vec3(.18,.44,.5),vec3(.86,.68,.6),.35+.4*ph)*exp(-g*.72)*(.1+.42*ph);
+ float hz=exp(-pow((p.y-H)/(S.y*.085),2.)),ex=exp(-pow((p.x-M.x-M.z*1.2)/(M.z*4.6),2.));c+=vec3(1.,.4,.2)*hz*ex*.34+vec3(.1,.32,.38)*hz*.32;
+ return c;}
+vec4 ring(vec2 p,float sz){float cr=cos(${ROLL}),sr=sin(${ROLL});vec2 v=mat2(cr,-sr,sr,cr)*(p-M.xy)/(M.z*q);vec2 e=vec2(v.x,v.y/${TILT});float r=length(e),th=atan(e.y,e.x),z=e.y*q*sqrt(1.-${TILT*TILT});if(sz>z)return vec4(0.);
+ float px=1./(M.z*q*mix(${TILT},1.,abs(e.x)/max(r,.001))),l=smoothstep(1.4*px,0.,abs(r-1.))*.55,du=exp(-pow((r-1.)/.05,2.)),dg=h1(floor(vec2((th+T*.018)*150.,(r-1.)*90.)));l+=du*smoothstep(.86,1.,dg)*(.5+.5*sin(T*2.+dg*400.))*.7+du*.075;l+=exp(-pow((r-1.24)/.006,2.))*.09+exp(-pow((r-.8)/.05,2.))*.02;
+ float fr=.42+.58*smoothstep(-1.,1.,e.y);return vec4(mix(vec3(.55,.82,.86),vec3(1.,.84,.76),.5+.5*sin(th+.6)),l*fr);}
+void main(){vec2 p=vec2(gl_FragCoord.x/k,S.y-gl_FragCoord.y/k);vec3 c;vec3 moonc=vec3(1.,.93,.85);
+ if(p.y<H){c=heaven(p,0.);vec2 s=p+mo*22.;float st=star(s,34.,.72)*.55+star(s+91.,67.,.6)*.9+star(p+mo*40.+17.,150.,.5)*1.25;c+=vec3(.86,.93,1.)*st*(1.-.5*smoothstep(.7,1.,p.y/H));
+  vec2 m=(p-M.xy)/M.z;float d=length(m);float sz=-9.;float psi=acos(clamp(2.*ph-1.,-1.,1.));vec3 Li=normalize(vec3(sin(psi),-.16*sin(psi),cos(psi)));
+  float side=.5+.5*dot(normalize(m+1e-4),normalize(vec2(sin(psi)+1e-3,-.16)));side=mix(side,1.,smoothstep(.6,1.,ph));
+  c+=moonc*exp(-max(d-1.,0.)*4.2)*.62*ph*side*step(1.,d)+vec3(.5,.62,.86)*exp(-max(d-1.,0.)*1.5)*.13*(.3+ph)*step(1.,d);
+  float aa=1.5/(M.z*k);float in1=smoothstep(1.+aa,1.-aa,d);
+  if(in1>0.){float zz=sqrt(max(1.-d*d,0.));sz=in1>.5?zz:-9.;vec3 n=vec3(m,zz);float ro=T*.02;vec3 b=vec3(n.x*cos(ro)+n.z*sin(ro),n.y,n.z*cos(ro)-n.x*sin(ro));
+   float a=fb(b.xy*2.1+b.z*1.3+5.),e=fb(b.xy*5.+b.z*4.+a*2.4),v=fb(b.yx*9.+e*3.);float l=dot(n,Li),day=smoothstep(-.06,mix(.5,.16,smoothstep(.8,1.,ph)),l);
+   vec3 ir=.5+.5*cos(6.283*(vec3(0.,.22,.46)+a*.55+zz*.62+b.y*.18+.1));vec3 al=mix(vec3(.95,.89,.86),vec3(.74,.67,.77),smoothstep(.36,.66,a))*(.84+.32*e);vec3 na=mix(mix(vec3(1.05,.99,.93),vec3(1.16,.84,.94),smoothstep(.32,.58,a)),vec3(.86,.88,1.12),smoothstep(.42,.72,fb(b.yx*1.7+e+2.)+.22*(1.-zz)));na=mix(na,vec3(.84,1.02,1.04),.45*smoothstep(.5,.75,fb(b.xy*1.4+9.)));al=mix(vec3(dot(al,vec3(.333))),al,.35)*na*(.94+.12*ir);al+=(v-.45)*.1;
+   vec3 nt=vec3(.022,.05,.082)+ir*vec3(.03,.05,.065)*(.3+e);float fr=pow(1.-zz,2.6);nt+=vec3(.22,.52,.6)*fr*.55;
+   vec3 mc=mix(nt,al*vec3(1.1,1.,1.)*(.4+1.12*day),day);mc+=vec3(1.,.42,.24)*exp(-pow((l-.04)/.13,2.))*.2*smoothstep(0.,.3,ph)*(1.-smoothstep(.93,1.,ph));mc+=vec3(1.,.9,.86)*pow(max(dot(n,normalize(Li+vec3(0.,0.,1.))),0.),42.)*.2*day+vec3(1.,.9,.84)*fr*day*.32;c=mix(c,mc,in1);}
+  vec4 r=ring(p,sz);c+=r.rgb*r.a;
+  for(int i=0;i<5;i++){float dd=length(p-N[i].xy),o=N[i].z,br=.86+.14*sin(T*1.3+float(i)*2.1);vec3 bc=i==4?vec3(.36,.86,.9):vec3(1.,.44,.24);c+=bc*(exp(-dd*dd/220.)*.75+26./(26.+dd*dd)*.55+exp(-dd/30.)*.2)*o*br;c+=mix(vec3(1.),bc,.12)*smoothstep(5.4,3.6,dd)*o;float fl=exp(-abs(p.y-N[i].y)*1.1)*exp(-abs(p.x-N[i].x)/17.);c+=bc*fl*o*.55;c=mix(c,vec3(.4,.53,.6),smoothstep(1.2,.2,abs(dd-4.6))*(1.-o)*.8);}
+ }else{float y=(p.y-H)/max(S.y-H,1.),D=p.y-H,z=1./(D/150.+.07);float e=0.;if(rp.z<6.){vec2 v=(p-rp.xy)*vec2(1.,4.4);float l=length(v);e=sin(l*.105-rp.z*8.)*exp(-pow((l-rp.z*122.)/62.,2.))*exp(-rp.z*.62);}
+  float w1=ns(vec2(p.x*.011+T*.11,z*3.4+T*.32)),w2=ns(vec2(p.x*.034-T*.16,z*9.+T*.62));float dx=((w1-.5)*34.+(w2-.5)*13.)*(.3+D/120.)+e*26.;
+  vec2 mp=vec2(p.x+dx,H-D*1.05-abs(e)*6.);c=heaven(mp,1.)*mix(.72,.2,smoothstep(0.,.8,y))*vec3(.8,.95,1.05);
+  float wi=M.z*(.3+D/M.z*.62),gx=exp(-pow((p.x+dx*.8-M.x)/wi,2.)),lg=log(1.+D/24.),fx=p.x/(17.+D*.2),sk=smoothstep(.5,.92,ns(vec2(fx+T*.11,lg*30.-T*1.5))*.62+ns(vec2(fx*2.1-T*.17,lg*47.-T*2.1+9.))*.5+e*.35)*1.5+.07;float fade=exp(-D/(S.x>820.?S.y*.17:52.));c+=moonc*gx*sk*(.04+.86*ph*ph)*fade;
+  for(int i=0;i<5;i++){vec3 bc=i==4?vec3(.36,.86,.9):vec3(1.,.44,.24);c+=bc*exp(-pow((p.x+dx-N[i].x)/(5.+D*.11),2.))*(.25+sk)*N[i].z*.3*exp(-D/(S.y*.09));}
+  c+=mix(vec3(.5,.82,.88),moonc,.4)*max(e,0.)*.3;c+=vec3(1.,.62,.44)*exp(-D/2.2)*.22*exp(-pow((p.x-M.x-M.z*1.2)/(M.z*4.4),2.))+vec3(.4,.7,.76)*exp(-D/1.6)*.12;}
+ float rd=S.x>820.?mix(.5,1.,smoothstep(.2,.46,p.x/S.x)):mix(1.,.62,smoothstep(H,H+130.,p.y));c*=rd;c=1.-exp(-c*1.28);c=pow(c,vec3(.95));c+=(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.016;gl_FragColor=vec4(c,1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
+  gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);
+  if(gl.getProgramParameter(P,gl.LINK_STATUS)){gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(P,'a'),2,gl.FLOAT,false,0,0);
+   const U=n=>gl.getUniformLocation(P,n),u={};['S','mo','k','T','ph','H','q','M','rp','N'].forEach(n=>u[n]=U(n));let sc=1,seen=false,last=0,T=40,slow=0,mx=0,my=0,tx=0,ty=0,raf=0;
+   const size=()=>{place();const d=Math.min(devicePixelRatio||1,wide.matches?1.5:2),m=wide.matches?1.9e6:9e5;sc=Math.min(d,Math.sqrt(m/(W*Hh)))*(size.k||1);cv.width=Math.round(W*sc);cv.height=Math.round(Hh*sc);gl.viewport(0,0,cv.width,cv.height)};
+   paint=()=>{gl.uniform2f(u.S,W,Hh);gl.uniform2f(u.mo,mx,my);gl.uniform1f(u.k,sc);gl.uniform1f(u.T,T);gl.uniform1f(u.ph,ph);gl.uniform1f(u.H,H);gl.uniform1f(u.q,wide.matches?2.42:1.98);gl.uniform3fv(u.M,M);gl.uniform3fv(u.rp,rip);gl.uniform3fv(u.N,pts.flatMap((p,i)=>[p[0],p[1],lit[i]]));gl.drawArrays(gl.TRIANGLES,0,3)};
+   const tick=now=>{raf=0;if(!seen)return;const dt=Math.min((now-last)/1000,.05);if(last&&now-last>30&&now-last<200){if(++slow>40&&(size.k||1)>.5){size.k=(size.k||1)*.8;slow=0;size()}}else slow=Math.max(0,slow-1);last=now;T+=dt;rip[2]+=dt;ph+=(full-ph)*(1-Math.exp(-dt*2.1));on.forEach((o,i)=>lit[i]+=(+o-lit[i])*(1-Math.exp(-dt*3.4)));mx+=(tx-mx)*dt*2;my+=(ty-my)*dt*2;paint();raf=requestAnimationFrame(tick)};
+   size();paint();box.classList.add('gl');new ResizeObserver(()=>{size();paint()}).observe(box);
+   if(!calm){new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;last=0;if(seen&&!raf)raf=requestAnimationFrame(tick)},{rootMargin:'60px'}).observe(box);box.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5}})}
+   cv.addEventListener('webglcontextlost',()=>{seen=false;box.classList.remove('gl')})}
+ }
+ addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
+ // the notes light up one after another when the section comes into view; the last one, on time, pulls the moon back
+ if(!calm&&box.getBoundingClientRect().top>innerHeight*.6){on.fill(false);on[0]=true;lit.fill(0);ph=0;draw();new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();let i=1;timer=setInterval(()=>{if(hand||i>4)return clearInterval(timer);on[i]=true;drop(i++);draw()},1700)},{threshold:.4}).observe(box)}
 }
