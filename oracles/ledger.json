@@ -1,0 +1,278 @@
+[
+ {
+  "id": "milan-at-monza",
+  "question": "Will Milan win at Monza?",
+  "topic": "play",
+  "settles": "2027-01-02T22:45:00+01:00",
+  "yes_if": "Milan win the Serie A match at Monza on Saturday 2 January 2027. A draw counts as no.",
+  "source": "https://www.legaseriea.it",
+  "asked_at": "2026-12-30T23:02:27Z",
+  "place": "Delphi, Greece",
+  "answers": {
+   "stars": {
+    "chance": 30,
+    "why": "Nothing connects Venus with Saturn: no application that perfects, directly or through the Moon, no translation or collection of light, and no mutual reception by sign or exaltation."
+   },
+   "numbers": {
+    "chance": 59,
+    "why": "Milan have won 10 of their 16 league matches. Monza have lost 9 of theirs. The middle of 63% and 56% is 59%."
+   },
+   "machine": {
+    "chance": 55,
+    "why": "Milan are third and unbeaten in eight. But Monza have just won three in a row, one of them against Juventus.",
+    "links": [
+     "https://monzaindiretta.it/sport/il-2-gennaio-monza-milan-le-probabili-formazioni/",
+     "https://www.agimeg.it/monza-milan-serie-a-2027-pronostico/"
+    ]
+   }
+  },
+  "chart": {
+   "verdict": "No route found",
+   "engine": "after-lilly-experimental-2.0",
+   "asker": "venus",
+   "matter": "saturn",
+   "house": 5,
+   "asc": 194.18,
+   "mc": 106.15,
+   "cusps": [
+    194.18,
+    219.53,
+    249.94,
+    286.15,
+    321.02,
+    349.53,
+    14.18,
+    39.53,
+    69.94,
+    106.15,
+    141.02,
+    169.53
+   ],
+   "planets": [
+    {
+     "name": "sun",
+     "lon": 279.26,
+     "retrograde": false
+    },
+    {
+     "name": "moon",
+     "lon": 191.28,
+     "retrograde": false
+    },
+    {
+     "name": "mercury",
+     "lon": 278.24,
+     "retrograde": false
+    },
+    {
+     "name": "venus",
+     "lon": 232.45,
+     "retrograde": false
+    },
+    {
+     "name": "mars",
+     "lon": 159.75,
+     "retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "lon": 146.5,
+     "retrograde": true
+    },
+    {
+     "name": "saturn",
+     "lon": 8.29,
+     "retrograde": false
+    }
+   ],
+   "cautions": []
+  },
+  "sha256": "91872244749918df3108f667d691a0152017065ce6727eda4fcbc0a88a033c1c"
+ },
+ {
+  "id": "inflation-december",
+  "question": "Will prices in the euro area rise more slowly in December?",
+  "topic": "money",
+  "settles": "2027-01-06T11:00:00+01:00",
+  "yes_if": "Eurostat's first estimate for December 2026 is below November's 3.7%.",
+  "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap",
+  "asked_at": "2026-12-30T23:03:47Z",
+  "place": "Delphi, Greece",
+  "answers": {
+   "stars": {
+    "chance": 30,
+    "why": "Nothing connects Venus with Mars: no application that perfects, directly or through the Moon, no translation or collection of light, and no mutual reception by sign or exaltation."
+   },
+   "numbers": {
+    "chance": 59,
+    "why": "In the last seven years inflation went down in 32 months that had a next month to look at. In 19 of them it went down again."
+   },
+   "machine": {
+    "chance": 80,
+    "why": "Spain has already reported a drop from 4.1% to 3.4%, and fuel got cheaper almost everywhere in December. Belgium went slightly up.",
+    "links": [
+     "https://www.baremus.com/noticias/ipc-adelantado-diciembre-2026-30-diciembre-cierre-del-ano-que-esperar/",
+     "https://prix-carburant.eu/article/prix-carburants-europe-variations-semaine-14-decembre-2026",
+     "https://statbel.fgov.be/en/themes/consumer-prices/consumer-price-index"
+    ]
+   }
+  },
+  "chart": {
+   "verdict": "No route found",
+   "engine": "after-lilly-experimental-2.0",
+   "asker": "venus",
+   "matter": "mars",
+   "house": 2,
+   "asc": 194.45,
+   "mc": 106.46,
+   "cusps": [
+    194.45,
+    219.81,
+    250.24,
+    286.46,
+    321.32,
+    349.81,
+    14.45,
+    39.81,
+    70.24,
+    106.46,
+    141.32,
+    169.81
+   ],
+   "planets": [
+    {
+     "name": "sun",
+     "lon": 279.26,
+     "retrograde": false
+    },
+    {
+     "name": "moon",
+     "lon": 191.3,
+     "retrograde": false
+    },
+    {
+     "name": "mercury",
+     "lon": 278.24,
+     "retrograde": false
+    },
+    {
+     "name": "venus",
+     "lon": 232.46,
+     "retrograde": false
+    },
+    {
+     "name": "mars",
+     "lon": 159.75,
+     "retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "lon": 146.5,
+     "retrograde": true
+    },
+    {
+     "name": "saturn",
+     "lon": 8.29,
+     "retrograde": false
+    }
+   ],
+   "cautions": []
+  },
+  "sha256": "42e4d1cd2ec0176c12804653e6ad190a1b02b7e21bda3d22269b59f4817b7acb"
+ },
+ {
+  "id": "odyssey-globe",
+  "question": "Will The Odyssey win the Golden Globe for best drama?",
+  "topic": "honour",
+  "settles": "2027-01-11T05:00:00+01:00",
+  "yes_if": "Christopher Nolan's The Odyssey wins Best Motion Picture, Drama at the ceremony of 10 January 2027.",
+  "source": "https://variety.com/2026/film/awards/golden-globes-nominations-2027-1236963529/",
+  "asked_at": "2026-12-30T23:03:48Z",
+  "place": "Delphi, Greece",
+  "answers": {
+   "stars": {
+    "chance": 30,
+    "why": "Nothing connects Venus with Moon: no application that perfects, directly or through the Moon, no translation or collection of light, and no mutual reception by sign or exaltation."
+   },
+   "numbers": {
+    "chance": 60,
+    "why": "It leads with nine nominations. In the last three years the most nominated drama won twice and lost once. Laplace's rule for so few cases makes that 60%.",
+    "links": [
+     "https://en.wikipedia.org/wiki/81st_Golden_Globes",
+     "https://en.wikipedia.org/wiki/82nd_Golden_Globes",
+     "https://en.wikipedia.org/wiki/83rd_Golden_Globes"
+    ]
+   },
+   "machine": {
+    "chance": 42,
+    "why": "Awards watchers favour it, but after the nominations prediction markets moved to La Bola Negra, and these voters like films from outside Hollywood.",
+    "links": [
+     "https://www.actionnetwork.com/news/golden-globes-best-motion-picture-drama-odds-la-bola-negra-leads-the-odyssey-on-polymarket-and-kalshi",
+     "https://www.yahoo.com/entertainment/movies/articles/instant-golden-globe-predictions-invite-230000207.html"
+    ]
+   }
+  },
+  "chart": {
+   "verdict": "No route found",
+   "engine": "after-lilly-experimental-2.0",
+   "asker": "venus",
+   "matter": "moon",
+   "house": 10,
+   "asc": 194.45,
+   "mc": 106.46,
+   "cusps": [
+    194.45,
+    219.81,
+    250.24,
+    286.46,
+    321.32,
+    349.81,
+    14.45,
+    39.81,
+    70.24,
+    106.46,
+    141.32,
+    169.81
+   ],
+   "planets": [
+    {
+     "name": "sun",
+     "lon": 279.26,
+     "retrograde": false
+    },
+    {
+     "name": "moon",
+     "lon": 191.3,
+     "retrograde": false
+    },
+    {
+     "name": "mercury",
+     "lon": 278.24,
+     "retrograde": false
+    },
+    {
+     "name": "venus",
+     "lon": 232.46,
+     "retrograde": false
+    },
+    {
+     "name": "mars",
+     "lon": 159.75,
+     "retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "lon": 146.5,
+     "retrograde": true
+    },
+    {
+     "name": "saturn",
+     "lon": 8.29,
+     "retrograde": false
+    }
+   ],
+   "cautions": []
+  },
+  "sha256": "c45961d48163b30c2ed28090d7c9431cf9650ab245f5ae30417e3b27fa8d8867"
+ }
+]
