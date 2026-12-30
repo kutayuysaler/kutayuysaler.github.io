@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Three oracles</title>
-<meta name="claude:search" content="An experiment set at Delphi at night. The stars, the numbers and an AI each answer the same real question before anyone knows the truth, the answers are sealed, and each is marked when the truth comes. Three temple columns fill with light to show each oracle's chance of yes. Also: forecasting contest, horary astrology test, prediction scoreboard.">
+<meta name="claude:search" content="An experiment set at Delphi at night. The stars, the numbers and an AI each answer the same real question before anyone knows the truth, the answers are sealed, and each is marked when the truth comes. Three temple columns fill with light to show each oracle's chance of yes. Also: forecasting contest, horary astrology test, prediction diary where visitors ask their own question.">
 <meta name="description" content="The stars, the numbers and the machine answer the same question before anyone knows. Then each one is marked.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -21,6 +21,8 @@ h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:clamp(25px,2.7vw,36px)}p{max-wi
 .in{max-width:1180px;margin-inline:auto}.band{padding:clamp(52px,7vw,104px) max(5vw,18px)}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .soft{opacity:.8}.small{font-size:15px;line-height:1.5}svg{display:block}
+html:not(.can-ask) .asking,[hidden]{display:none!important}
+.btn,button{font:600 17px/1.1 Figtree,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;border:1px solid transparent;background:var(--stars);color:var(--ink);cursor:pointer;text-decoration:none}.btn:hover,button:hover{background:#fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -37,7 +39,7 @@ h1{font-size:clamp(36px,4.5vw,62px)}
 .open p{margin-top:20px;font-size:clamp(17px,1.35vw,20px)}
 .ask{margin-top:34px!important;padding-top:22px;border-top:1px solid #ffffff55}.ask b{display:block;margin-bottom:8px;font:400 clamp(22px,1.9vw,28px)/1.25 "GFS Didot",Didot,Georgia,serif}
 #temple{width:100%;height:auto;max-height:76vh}
-@media(max-width:860px){.open{grid-template-columns:minmax(0,1fr);gap:0}.open>div{padding-bottom:0}#temple{margin-top:12px}}
+@media(max-width:860px){.open{grid-template-columns:minmax(0,1fr);gap:0}.open>div{padding-bottom:0}#temple{margin-top:12px}header{background:radial-gradient(110% 40% at 60% 90%,#f3b7a3,#d79a92 30%,#6b7480 62%,#6b748000),linear-gradient(#081e29,#0d2f3d 60%,#16424f)}}
 </style>
 <header id="top">
 <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="sky" fill="#fff"></g>
@@ -45,13 +47,51 @@ h1{font-size:clamp(36px,4.5vw,62px)}
 <path d="M990 438 1080 500 1200 462V600H930z" fill="#0b2733" opacity=".16"/></g>
 <path d="M0 676C180 640 330 668 520 630S900 566 1200 618V760H0z" fill="#264450"/>
 <path d="M0 706C240 684 520 700 760 678S1060 668 1200 682V760H0z" fill="#132f3a"/></svg>
-<nav aria-label="Sections"><a href="#top">Three oracles</a><a href="#questions">Questions</a><a href="#score">Score</a><a href="#rules">Rules</a></nav>
+<nav aria-label="Sections"><a href="#top">Three oracles</a><a class="asking" href="#ask">Ask yours</a><a href="#questions">Questions</a><a href="#score">Score</a><a href="#rules">Rules</a></nav>
 <div class="open"><div>
 <h1>Who sees further: the stars, the numbers or the machine?</h1>
 <p>Three oracles get the same question before anyone knows the truth. Their answers are sealed. When the truth comes, each one is marked.</p>
 <p class="ask"><b id="hero-q"></b><span id="hero-when" class="soft"></span></p>
+<p class="asking"><a class="btn" href="#ask">Ask your own question</a></p>
 </div><svg id="temple" viewBox="0 0 720 640" role="img"></svg></div>
 </header>
+
+<style>
+#ask{background:var(--night)}
+.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);margin-top:38px;align-items:start}
+form{background:var(--marble);color:var(--ink);padding:clamp(20px,2.8vw,38px);border-radius:4px;display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0}legend,label.l{font-weight:600;padding:0;margin-bottom:9px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #10262e66;border-radius:4px}.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+form input[type=text],form input[type=date],form input[type=number]{font:400 17px/1.3 Figtree,system-ui,sans-serif;width:100%;min-height:50px;padding:0 14px;border:1px solid #10262e80;border-radius:4px;background:#fff;color:var(--ink);color-scheme:light}
+#a-q{font:400 22px/1.3 "GFS Didot",Didot,Georgia,serif;min-height:58px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}#a-say{font:400 26px/1.2 "GFS Didot",Didot,Georgia,serif;display:block}
+.before{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.before input{width:84px!important}form button{background:var(--ink);color:#fff;justify-self:start}form button:hover{background:#245061}
+button.plain{background:none;color:inherit;border-color:currentColor;font-weight:500;font-size:16px;min-height:44px;padding:0 16px}button.plain:hover{background:var(--ink);color:#fff}#ask .mine button.plain:hover{background:#fff;color:var(--ink)}
+#a-no{color:#a3290f;font-weight:600}#a-no:empty{display:none}#three{width:100%;height:auto}#a-out{margin-top:26px}#a-out h3{margin-bottom:10px}#a-out p+p,#a-out .btnrow+p{margin-top:14px}#a-out .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}#a-out .plain:hover{background:#fff;color:var(--ink)}
+.mine{margin-top:clamp(44px,5vw,72px)}.mine li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px 32px;align-items:center;border-top:1px solid #ffffff3d;padding-block:20px}
+.mine b{font:400 23px/1.25 "GFS Didot",Didot,Georgia,serif;display:block}.trio{display:grid;gap:5px}.trio span{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.9em;gap:10px;align-items:center;font-size:15px}.trio i{height:9px;background:#ffffff26;position:relative;border-radius:2px;overflow:hidden}.trio i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c)}
+.mine .btnrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#m-score{margin:10px 0 24px;font-size:19px}
+@media(max-width:900px){.desk,.mine li{grid-template-columns:minmax(0,1fr)}.mine .btnrow{justify-content:flex-start}}
+</style>
+<section class="band asking" id="ask"><div class="in">
+<h2>Ask your own question</h2>
+<p style="margin-top:14px">Say what you feel first. Then the stars answer, for this very second. Come back when you know the truth and see who was closer.</p>
+<div class="desk"><form id="a-form" autocomplete="off">
+<fieldset><legend>What kind of question is it?</legend><div class="chips" id="a-kinds"></div></fieldset>
+<fieldset id="a-topicbox"><legend>What is it about?</legend><div class="chips" id="a-topics"></div></fieldset>
+<div><label class="l" for="a-q">Your question</label><input type="text" id="a-q" maxlength="140" required><p style="margin-top:10px"><button type="button" class="plain" id="a-idea">Give me an idea</button></p></div>
+<div class="two" id="a-sides" hidden><div><label class="l" for="a-a">This</label><input type="text" id="a-a" maxlength="40"></div><div><label class="l" for="a-b">That</label><input type="text" id="a-b" maxlength="40"></div></div>
+<div><label class="l" for="a-you" id="a-youl">What do you feel?</label><output id="a-say" for="a-you"></output><input type="range" id="a-you" min="1" max="99" value="50"></div>
+<div id="a-pastbox"><p class="l" style="font-weight:600;margin-bottom:9px">Has it happened before? If you know.</p><div class="before"><input type="number" id="a-yes" min="0" max="999" inputmode="numeric" aria-label="How many times yes"><span>yes, out of</span><input type="number" id="a-all" min="1" max="999" inputmode="numeric" aria-label="How many times in all"><span>times</span></div></div>
+<div><label class="l" for="a-due" id="a-duel">When will you know?</label><input type="date" id="a-due" required></div>
+<p id="a-no" role="alert"></p>
+<button>Seal it and ask the stars</button>
+<p class="small soft">Your questions stay in this browser. Nobody else sees them. Not for health, danger or big money decisions.</p>
+</form>
+<div><svg id="three" viewBox="0 0 560 470" role="img" aria-label="Three columns, still dark"></svg><div id="a-out" aria-live="polite"><p class="soft" id="a-wait">Three columns, still dark. The first is you, the second the stars, the third what happened before.</p></div></div></div>
+<div class="mine" id="mine" hidden><h2 id="m-h"></h2><p id="m-score"></p><ul id="m-list"></ul></div>
+</div></section>
 
 <style>
 #questions{background:var(--sea)}
@@ -170,6 +210,47 @@ if(N){const o=[...table].sort((a,b)=>a.p-b.p),tie=o[0].p.toFixed(1)===o[1].p.toF
 $('race').innerHTML=o.map(t=>`<li><span class="name">${t.n}</span><span class="track"><i style="width:${Math.min(100,t.p)}%"></i><u></u></span><span>${t.p.toFixed(1)} points, ${t.right} of ${N} right</span></li>`).join('')}
 else{$('score-h').textContent='Nobody is ahead yet';$('none').textContent=`The first truth arrives on ${day(open[0].settles)}: ${open[0].question}`;$('race').innerHTML=table.map(t=>`<li><span class="name">${t.n}</span><span class="track"><u></u></span><span>no marks yet</span></li>`).join('')}
 if(location.hash)document.querySelector(location.hash)?.scrollIntoView()})()
+
+// ---- ask your own. Runs only where delphi.js, the horary engine, is served beside this page
+const TOPIC=[['Someone',7,'Will they write to me first?','Should I send the message?','Will we see each other this month?','Should I say how I feel?','Will they say sorry?'],['Friends',11,'Will everyone show up on Friday?','Should I go to the party?','Will we really take that trip?','Should I tell her what I heard?'],['Work',10,'Will I get the interview?','Should I say yes to the offer?','Will the boss like it?','Should I ask for more?','Will we finish on time?'],['Money',2,'Will they pay me this week?','Should I buy the coat?','Will it sell by Sunday?','Should I lend it to him?'],['A game',5,'Will my team win tonight?','Will I beat my own time?','Should I join the team?','Will it go to penalties?'],['Something I made',5,'Will people like it?','Should I show it now?','Will it pass a thousand views?','Should I start again?'],['News',3,'Will the letter come this week?','Will they announce it today?','Should I call to ask?'],['Study',9,'Will I pass?','Should I change my course?','Will I finish the book this month?'],['A journey',9,'Will the ferry leave on time?','Should I go in spring?','Will we find a room there?'],['Home',4,'Will we get the flat?','Should I move this year?','Will the neighbours calm down?'],['Lost things',2,'Will I find my keys?','Will the bag come back?','Should I keep looking?'],['Pets',6,'Will the cat come home tonight?','Should we take the second dog?','Will the parrot say it?']];
+const KIND=[['will','Will it happen?'],['should','Should I?'],['or','This or that?']],OR=[['Who will win?','Us','Them'],['Where will we end up tonight?','At home','Out'],['Which will I like more?','The sea','The mountains'],['Who will say it first?','Me','Them'],['Which one will I still wear in a year?','The black one','The red one']];
+const STOP=/\b(suicid\w*|kill\w*|die|dying|dead|death|hurt (my|him|her|them)sel\w*|cancer|tumou?r|pregnan\w*|surgery|overdose|disease|diagnos\w*)\b/i;
+const mem={get(){try{return JSON.parse(localStorage.getItem('oracles-mine')||'[]')}catch{return []}},set(v){try{localStorage.setItem('oracles-mine',JSON.stringify(v))}catch{}}};let mine=mem.get();if(!Array.isArray(mine))mine=[];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,nice=d=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long'}).format(new Date(d+'T12:00')),pick=n=>document.querySelector(`input[name=${n}]:checked`)?.value,plain=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+$('a-kinds').innerHTML=KIND.map(([v,t],i)=>`<label><input type="radio" name="a-kind" id="a-k${i}" value="${v}" ${i?'':'checked'}><span>${t}</span></label>`).join('');
+$('a-topics').innerHTML=TOPIC.map(([t],i)=>`<label><input type="radio" name="a-topic" id="a-t${i}" value="${i}" ${i?'':'checked'}><span>${t}</span></label>`).join('');
+let turn=0;const ideas=()=>{const w=pick('a-kind')==='should'?'Should':'Will';return TOPIC[+pick('a-topic')].slice(2).filter(x=>x.startsWith(w)).concat(TOPIC[+pick('a-topic')].slice(2).some(x=>x.startsWith(w))?[]:['Should I wait?'])};
+const dim=()=>{$('three').innerHTML=[110,280,450].map(x=>column(x,20,84,380,0,'#fff')).join('')+step(['You','The stars','Before'])};
+const step=n=>`<path d="M20 400Q280 390 540 400V430H20z" fill="#d6d0cd"/><path d="M0 430Q280 420 560 430V470H0z" fill="#a9a5a8"/>${n.map((t,i)=>`<text x="${[110,280,450][i]}" y="456" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="600" font-size="20" fill="#10262e">${esc(t)}</text>`).join('')}`;
+const say=()=>{const v=+$('a-you').value,k=pick('a-kind'),A=$('a-a').value||'this',B=$('a-b').value||'that';$('a-say').textContent=k==='or'?(v===50?'No idea':v>50?`${v}% ${A}`:`${100-v}% ${B}`):`${v}% ${k==='should'?'I would be glad I did':'yes'}`};
+const shape=()=>{const k=pick('a-kind');$('a-sides').hidden=k!=='or';$('a-topicbox').hidden=k==='or';$('a-pastbox').hidden=k==='or';$('a-duel').textContent=k==='should'?'When will you know if it was right?':'When will you know?';$('a-q').placeholder=k==='or'?OR[0][0]:ideas()[0];$('a-no').textContent='';say()};
+const past=(y,n)=>Math.round((y+1)/(n+2)*100),colours=['#ffffff','#ffd98a','#86dccf'];
+const words=e=>e.kind==='or'?(e.stars===50?'The two sides are equally strong. The stars will not choose.':`The stars lean to ${e.stars>50?e.a:e.b}. Its planet, ${NAME(e.stars>50?e.chart.asker:e.chart.matter)}, stands in the better place.`):({'Route found':'The way is open.','Route with obstacles':'There is a way, but something stands in it.','No route found':'The stars see no way there.',Inconclusive:'This chart cannot be read. The stars stay silent.'})[e.chart.verdict];
+const lit=e=>{$('three').setAttribute('aria-label',`You ${e.you}%, the stars ${e.stars}%${e.past==null?'':`, before ${e.past}%`}`);$('three').innerHTML=[e.you,e.stars,e.past].map((v,i)=>column([110,280,450][i],20,84,380,v??0,colours[i])+(v==null?'':`<text x="${[110,280,450][i]}" y="386" text-anchor="middle" font-family="GFS Didot,Didot,Georgia,serif" font-size="34" fill="#10262e">${v}%</text>`)).join('')+step(['You','The stars',e.past==null?'(not known)':'Before'])};
+const show=e=>{lit(e);$('a-out').innerHTML=`<h3>${esc(e.q)}</h3><p>${esc(words(e))}</p>${e.kind==='or'?`<p class="soft small">The light is the chance of ${esc(e.a)}.</p>`:''}<div style="max-width:300px;margin:22px auto 0">${wheel({...e.chart,verdict:e.kind==='or'?'Compared':e.chart.verdict})}</div><p class="small soft" style="text-align:center;margin-inline:auto">${esc(cap(NAME(e.chart.asker)))} for ${e.kind==='or'?esc(e.a):'you'}, ${esc(NAME(e.chart.matter))} for ${e.kind==='or'?esc(e.b):'the matter'}.</p><p>Sealed. The truth comes on ${nice(e.due)}.</p><div class="btnrow"><button type="button" class="plain" data-copy="${esc(e.id)}">Copy to send to a friend</button></div><p class="small soft" style="overflow-wrap:anywhere">Fingerprint ${esc(e.sha)}</p>`};
+const cost=(c,t)=>((c-(t?100:0))/100)**2*100;
+const draw=()=>{$('mine').hidden=!mine.length;const done=mine.filter(e=>e.out!=null),sum=k=>done.reduce((s,e)=>s+cost(e[k],e.out),0)/done.length;
+if(done.length){const y=sum('you'),t=sum('stars');$('m-h').textContent=Math.abs(y-t)<.5?'You and the stars are level':y<t?'You see further than the stars':'The stars see further than you';$('m-score').textContent=`After ${done.length} ${done.length===1?'answer':'answers'}: you ${y.toFixed(0)}, the stars ${t.toFixed(0)}. Lower is closer to the truth, and a coin gets 25.`}else{$('m-h').textContent='Waiting for the truth';$('m-score').textContent='When you know, say what happened. Then the marks appear.'}
+$('m-list').innerHTML=[...mine].sort((a,b)=>(a.out!=null)-(b.out!=null)||a.due.localeCompare(b.due)).map(e=>{const yes=e.kind==='or'?e.a:e.kind==='should'?'I am glad I did':'It happened',no=e.kind==='or'?e.b:e.kind==='should'?'I am not':'It did not';
+return `<li><div><b>${esc(e.q)}</b><span class="small soft">${e.out==null?(e.due<=ymd(new Date())?'You may know by now':`You will know on ${nice(e.due)}`):`The truth: ${esc(e.out?yes:no).toLowerCase()}. ${cost(e.you,e.out)<cost(e.stars,e.out)?'You were closer.':cost(e.you,e.out)>cost(e.stars,e.out)?'The stars were closer.':'Equally close.'}`}</span></div><div class="trio">${[['You',e.you],['Stars',e.stars],['Before',e.past]].map(([n,v],i)=>v==null?'':`<span>${n}<i style="--w:${v}%;--c:${colours[i]}"></i>${v}%</span>`).join('')}</div><div class="btnrow">${e.out==null?`<button type="button" class="plain" data-yes="${esc(e.id)}">${esc(yes)}</button><button type="button" class="plain" data-no="${esc(e.id)}">${esc(no)}</button>`:''}<button type="button" class="plain" data-gone="${esc(e.id)}" aria-label="Forget this question">Forget</button></div></li>`}).join('')};
+const hash=async o=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(o))))].map(b=>b.toString(16).padStart(2,'0')).join('');
+$('a-form').addEventListener('change',e=>{if(/^a-(kind|topic)$/.test(e.target.name||'')){turn=0;shape()}});$('a-form').addEventListener('input',say);
+$('a-idea').addEventListener('click',()=>{if(pick('a-kind')==='or'){const o=OR[turn++%OR.length];$('a-q').value=o[0];$('a-a').value=o[1];$('a-b').value=o[2]}else{const l=ideas();$('a-q').value=l[turn++%l.length]}say()});
+$('a-form').addEventListener('submit',async ev=>{ev.preventDefault();const kind=pick('a-kind'),q=$('a-q').value.trim(),a=$('a-a').value.trim(),b=$('a-b').value.trim(),due=$('a-due').value,y=$('a-yes').value,n=$('a-all').value,no=t=>{$('a-no').textContent=t};no('');
+if(q.length<6)return no('Write your question in full.');if(STOP.test(q))return no('The stars are the wrong place for this one. Please talk to someone you trust, or to a doctor.');
+if(kind==='or'&&(!a||!b))return no('Name both sides.');if(due<ymd(new Date()))return no('That day has passed. Pick one still to come.');
+if(mine.some(e=>plain(e.q)===plain(q)&&e.out==null))return no('You have already asked this. The first chart stands.');
+if((y!==''||n!=='')&&kind!=='or'&&(y===''||n===''||+y>+n))return no('Fill in both numbers, for example 3 out of 5.');
+const now=new Date(),got=kind==='or'?Delphi.compare(now):Delphi.cast(now,TOPIC[+pick('a-topic')][1]);
+const e={kind,q,a:kind==='or'?a:'',b:kind==='or'?b:'',due,you:+$('a-you').value,past:kind!=='or'&&n!==''?past(+y,+n):null,stars:got.stars.chance,chart:got.chart,at:now.toISOString().slice(0,19)+'Z'};e.sha=await hash(e);e.id=e.sha.slice(0,12);e.out=null;
+mine.push(e);mem.set(mine);show(e);draw();ev.target.reset();start();$('three').scrollIntoView({block:'center'})});
+$('ask').addEventListener('click',async ev=>{const d=ev.target.closest('button')?.dataset;if(!d)return;const at=id=>mine.find(e=>e.id===id);
+if(d.yes||d.no){at(d.yes||d.no).out=!!d.yes;mem.set(mine);draw()}
+if(d.gone){if(ev.target.dataset.sure){mine=mine.filter(e=>e.id!==d.gone);mem.set(mine);draw()}else{ev.target.dataset.sure=1;ev.target.textContent='Forget it for good?'}}
+if(d.copy){const e=at(d.copy),side=v=>e.kind==='or'?(v>50?`${v}% ${e.a}`:v<50?`${100-v}% ${e.b}`:'no idea'):`${v}%`;try{await navigator.clipboard.writeText(`${e.q}\nMe: ${side(e.you)}. The stars: ${side(e.stars)}.\nSealed ${nice(ymd(new Date(e.at)))}, we find out on ${nice(e.due)}.\nFingerprint ${e.sha}`);ev.target.textContent='Copied'}catch{ev.target.textContent='Copying is blocked here'}}});
+const start=()=>{const d=new Date();$('a-due').min=ymd(d);d.setDate(d.getDate()+7);if(!$('a-due').value)$('a-due').value=ymd(d);shape()};
+{const eng=document.createElement('script');eng.src='delphi.js';eng.onload=()=>{document.documentElement.classList.add('can-ask');start();dim();draw();if(location.hash==='#ask')$('ask').scrollIntoView()};document.head.append(eng)}
 }</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
