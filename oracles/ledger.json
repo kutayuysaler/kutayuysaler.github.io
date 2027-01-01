@@ -274,5 +274,392 @@
    "cautions": []
   },
   "sha256": "c45961d48163b30c2ed28090d7c9431cf9650ab245f5ae30417e3b27fa8d8867"
+ },
+ {
+  "id": "befana-lottery",
+  "question": "Will the winning ticket of Italy's Befana lottery come from Lazio?",
+  "topic": "play",
+  "settles": "2027-01-06T23:59:00+01:00",
+  "yes_if": "The first prize of the Lotteria Italia draw on the evening of 6 January 2027 goes to a ticket sold in the Lazio region, Rome included. A ticket sold online counts as no.",
+  "source": "https://www.adm.gov.it",
+  "asked_at": "2026-12-31T05:19:12Z",
+  "place": "Delphi, Greece",
+  "answers": {
+   "stars": {
+    "chance": 30,
+    "why": "Nothing connects Saturn with Venus: no application that perfects, directly or through the Moon, no translation or collection of light, and no mutual reception by sign or exaltation."
+   },
+   "numbers": {
+    "chance": 33,
+    "why": "There have been 27 first prizes since 2000. Nine of the tickets were sold in Lazio, more than in any other region. That is 33%.",
+    "links": [
+     "https://www.mattinopadova.it/italia/lotteria-italia-e-boom-venduti-9-6-milioni-di-biglietti-qdea4aw1",
+     "https://www.adnkronos.com/cronaca/lotteria-italia-2026-biglietti-vincenti-primi-5-premi_6psLcWWhYuh2TTJySfVQAz"
+    ]
+   },
+   "machine": {
+    "chance": 19,
+    "why": "The drum does not remember old winners, so the fair chance is Lazio's share of the tickets. Last winter that was 1.78 million out of 9.62 million.",
+    "links": [
+     "https://www.tusciaweb.eu/2026/01/lotteria-italia-2025-lazio-milionario-tutti-biglietti-vincenti",
+     "https://www.truenumbers.it/lotteria-italia-biglietti-venduti/"
+    ]
+   }
+  },
+  "chart": {
+   "verdict": "No route found",
+   "engine": "after-lilly-experimental-2.0",
+   "asker": "saturn",
+   "matter": "venus",
+   "house": 5,
+   "asc": 271.66,
+   "mc": 203.72,
+   "cusps": [
+    271.66,
+    306.06,
+    349.44,
+    23.72,
+    47.43,
+    67.89,
+    91.66,
+    126.06,
+    169.44,
+    203.72,
+    227.43,
+    247.89
+   ],
+   "planets": [
+    {
+     "name": "sun",
+     "lon": 279.53,
+     "retrograde": false
+    },
+    {
+     "name": "moon",
+     "lon": 194.67,
+     "retrograde": false
+    },
+    {
+     "name": "mercury",
+     "lon": 278.66,
+     "retrograde": false
+    },
+    {
+     "name": "venus",
+     "lon": 232.71,
+     "retrograde": false
+    },
+    {
+     "name": "mars",
+     "lon": 159.78,
+     "retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "lon": 146.49,
+     "retrograde": true
+    },
+    {
+     "name": "saturn",
+     "lon": 8.3,
+     "retrograde": false
+    }
+   ],
+   "cautions": [
+    "The Ascendant Is Very Early"
+   ]
+  },
+  "sha256": "68f04e0bfed36c75dc049fd84b61f115dfb4fabc12c6a11a227c63a7b76d70ef"
+ },
+ {
+  "id": "piraeus-ferries",
+  "question": "Will the wind hold the ferries in Piraeus on 3 or 4 January?",
+  "topic": "sea",
+  "settles": "2027-01-04T23:59:00+02:00",
+  "yes_if": "The Greek press reports that a ban on sailing because of the wind was in force at the port of Piraeus at any hour of Sunday 3 or Monday 4 January 2027. A ban on only some routes counts as yes. A ban only at Rafina or Lavrio, or only on hydrofoils, counts as no.",
+  "source": "https://www.eleftherostypos.gr/tag/apagoreftiko-apoplou",
+  "asked_at": "2026-12-31T18:24:26Z",
+  "place": "Delphi, Greece",
+  "answers": {
+   "stars": {
+    "chance": 30,
+    "why": "Nothing connects Sun with Mars: no application that perfects, directly or through the Moon, no translation or collection of light, and no mutual reception by sign or exaltation."
+   },
+   "numbers": {
+    "chance": 16,
+    "why": "From 1 October to 30 December ships were held in Piraeus on 10 days. That touches 14 of the 90 pairs of days in a row, or 16%.",
+    "links": [
+     "https://www.eleftherostypos.gr/tag/apagoreftiko-apoplou",
+     "https://www.enikos.gr/tag/%CE%91%CE%A0%CE%91%CE%93%CE%9F%CE%A1%CE%95%CE%A5%CE%A4%CE%99%CE%9A%CE%9F-%CE%91%CE%A0%CE%9F%CE%A0%CE%9B%CE%9F%CE%A5/"
+    ]
+   },
+   "machine": {
+    "chance": 35,
+    "why": "Strong south winds are forecast for Sunday, 7 on the open sea and perhaps 8. This autumn's bans came with 9, but Monday looks worse and is still unclear.",
+    "links": [
+     "https://www.newsbomb.gr/kairos/story/1786482/allazei-to-skiniko-tou-kairoy-me-tin-eisodo-tou-2027-i-prognosi-arnaoytoglou-mera-pros-mera",
+     "https://www.skai.gr/news/weather/kairos-me-ti-kairo-tha-ypodexthoume-to-2027-i-prognosi-gia-tin-protoxronia",
+     "https://www.efsyn.gr/ellada/1541126/kairos-me-20aria-i-eisodos-sto-2027-pote-erhontai-vrohes-kai-thyellodeis-anemoi/"
+    ]
+   }
+  },
+  "chart": {
+   "verdict": "No route found",
+   "engine": "after-lilly-experimental-2.0",
+   "asker": "sun",
+   "matter": "mars",
+   "house": 9,
+   "asc": 138.83,
+   "mc": 41.23,
+   "cusps": [
+    138.83,
+    162.25,
+    188.18,
+    221.23,
+    259.45,
+    292.74,
+    318.83,
+    342.25,
+    8.18,
+    41.23,
+    79.45,
+    112.74
+   ],
+   "planets": [
+    {
+     "name": "sun",
+     "lon": 280.08,
+     "retrograde": false
+    },
+    {
+     "name": "moon",
+     "lon": 201.66,
+     "retrograde": false
+    },
+    {
+     "name": "mercury",
+     "lon": 279.53,
+     "retrograde": false
+    },
+    {
+     "name": "venus",
+     "lon": 233.26,
+     "retrograde": false
+    },
+    {
+     "name": "mars",
+     "lon": 159.84,
+     "retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "lon": 146.46,
+     "retrograde": true
+    },
+    {
+     "name": "saturn",
+     "lon": 8.32,
+     "retrograde": false
+    }
+   ],
+   "cautions": [
+    "The Moon Is in the Via Combusta",
+    "The Ruler of the 7th Is Afflicted"
+   ]
+  },
+  "sha256": "2560c4a869f6e71dda747d0a37402e7b9de08d10f3f123508a7dacbcf7f56be9"
+ },
+ {
+  "id": "four-hills",
+  "question": "Will Marius Lindvik win the Four Hills ski jumping tour?",
+  "topic": "play",
+  "settles": "2027-01-06T21:00:00+01:00",
+  "yes_if": "Marius Lindvik is first in the men's overall standings after the last event of the 2026/27 Four Hills Tournament, planned for 6 January 2027 in Bischofshofen. A shared first place counts as yes. If the last event moves to another day, the standings after it still decide.",
+  "source": "https://www.fis-ski.com",
+  "asked_at": "2027-01-01T05:24:55Z",
+  "place": "Delphi, Greece",
+  "answers": {
+   "stars": {
+    "chance": 30,
+    "why": "Nothing connects Saturn with Venus: no application that perfects, directly or through the Moon, no translation or collection of light, and no mutual reception by sign or exaltation."
+   },
+   "numbers": {
+    "chance": 48,
+    "why": "Lindvik won the first of the four events. In the last 21 winters the winner of the first event also won the tour 10 times, once in a tie. That is 48%.",
+    "links": [
+     "https://en.wikipedia.org/wiki/Four_Hills_Tournament"
+    ]
+   },
+   "machine": {
+    "chance": 62,
+    "why": "He leads Domen Prevc by 13.9 points, which is a lot after one event. But Prevc won the qualifying in Garmisch on 31 December, Lindvik came fourth, and three hills are still to come.",
+    "links": [
+     "https://berkutschi.com/de/front/news/12568-lindvik-gewinnt-tournee-auftakt-in-oberstdorf-prevc-zweiter-embacher-dritter-geiger-bester-deutscher",
+     "https://www.skispringen.com/vierschanzentournee-domen-prevc-gewinnt-qualifikation-in-garmisch-partenkirchen-nur-ein-dsv-adler-unter-den-besten-25/"
+    ]
+   }
+  },
+  "chart": {
+   "verdict": "No route found",
+   "engine": "after-lilly-experimental-2.0",
+   "asker": "saturn",
+   "matter": "venus",
+   "house": 5,
+   "asc": 273.93,
+   "mc": 206.28,
+   "cusps": [
+    273.93,
+    309.02,
+    352.61,
+    26.28,
+    49.57,
+    69.92,
+    93.93,
+    129.02,
+    172.61,
+    206.28,
+    229.57,
+    249.92
+   ],
+   "planets": [
+    {
+     "name": "sun",
+     "lon": 280.55,
+     "retrograde": false
+    },
+    {
+     "name": "moon",
+     "lon": 207.46,
+     "retrograde": false
+    },
+    {
+     "name": "mercury",
+     "lon": 280.26,
+     "retrograde": false
+    },
+    {
+     "name": "venus",
+     "lon": 233.72,
+     "retrograde": false
+    },
+    {
+     "name": "mars",
+     "lon": 159.9,
+     "retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "lon": 146.43,
+     "retrograde": true
+    },
+    {
+     "name": "saturn",
+     "lon": 8.34,
+     "retrograde": false
+    }
+   ],
+   "cautions": [
+    "The Moon Is Late in Her Sign",
+    "The Moon Is in the Via Combusta"
+   ]
+  },
+  "sha256": "5da30ca0acdc0d5e39c0e1f2e6214b5f8e43c2a0a110ae3b63f376248f0fe383"
+ },
+ {
+  "id": "babydoll-number-one",
+  "question": "Will the song Babydoll stay at number one in Britain?",
+  "topic": "honour",
+  "settles": "2027-01-08T19:00:00+01:00",
+  "yes_if": "Jamie Miller's Babydoll is number 1 on the UK Official Singles Chart published on Friday 8 January 2027. Any other place counts as no.",
+  "source": "https://www.officialcharts.com/charts/singles-chart/",
+  "asked_at": "2027-01-01T18:21:07Z",
+  "place": "Delphi, Greece",
+  "answers": {
+   "stars": {
+    "chance": 30,
+    "why": "Nothing connects Sun with Venus: no application that perfects, directly or through the Moon, no translation or collection of light, and no mutual reception by sign or exaltation."
+   },
+   "numbers": {
+    "chance": 41,
+    "why": "Look at the first UK chart announced in each of the last 17 years. Seven times its number one was still there a week later. That is 41%.",
+    "links": [
+     "https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_2010s",
+     "https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_2020s"
+    ]
+   },
+   "machine": {
+    "chance": 86,
+    "why": "The Christmas songs are leaving, and on 30 December Babydoll had 27% more Spotify plays in the UK than the next song. Only a surprise new release could stop it.",
+    "links": [
+     "https://www.officialcharts.com/chart-news/jamie-miller-babydoll-first-number-1-single-2027/",
+     "https://kworb.net/spotify/country/gb_daily.html"
+    ]
+   }
+  },
+  "chart": {
+   "verdict": "No route found",
+   "engine": "after-lilly-experimental-2.0",
+   "asker": "sun",
+   "matter": "venus",
+   "house": 10,
+   "asc": 138.95,
+   "mc": 41.39,
+   "cusps": [
+    138.95,
+    162.38,
+    188.32,
+    221.39,
+    259.6,
+    292.87,
+    318.95,
+    342.38,
+    8.32,
+    41.39,
+    79.6,
+    112.87
+   ],
+   "planets": [
+    {
+     "name": "sun",
+     "lon": 281.1,
+     "retrograde": false
+    },
+    {
+     "name": "moon",
+     "lon": 214.21,
+     "retrograde": false
+    },
+    {
+     "name": "mercury",
+     "lon": 281.13,
+     "retrograde": false
+    },
+    {
+     "name": "venus",
+     "lon": 234.26,
+     "retrograde": false
+    },
+    {
+     "name": "mars",
+     "lon": 159.96,
+     "retrograde": false
+    },
+    {
+     "name": "jupiter",
+     "lon": 146.39,
+     "retrograde": true
+    },
+    {
+     "name": "saturn",
+     "lon": 8.36,
+     "retrograde": false
+    }
+   ],
+   "cautions": [
+    "The Moon Is in the Via Combusta",
+    "The Ruler of the 7th Is Afflicted"
+   ]
+  },
+  "sha256": "8471508774bb3ce09a94de2b562b17d8a14948b9d98c8fdac3106adc52759d55"
  }
 ]
